@@ -1,0 +1,22 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "event-logger",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-08-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "r2_buckets": [{ "binding": "LOG_BUCKET", "bucket_name": "log-bucket" }],
+  "queues": {
+    "consumers": [
+      {
+        "queue": "upload-events",
+        "max_batch_size": 100,
+        "max_batch_timeout": 5
+      }
+    ]
+  }
+}
