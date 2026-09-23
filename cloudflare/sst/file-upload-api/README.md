@@ -1,6 +1,6 @@
-# sst-api
+# sst-file-upload-api
 
-SST app that deploys an API to Cloudflare.
+SST app that deploys a Worker API for uploading objects to an R2 bucket and reading them back.
 
 ## Architecture Diagram
 

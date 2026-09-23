@@ -1,5 +1,5 @@
 {
-  "name": "sst-hono-api",
+  "name": "sst-file-upload-api",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
@@ -14,7 +14,6 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "hono": "catalog:",
     "sst": "catalog:"
   },
   "devDependencies": {

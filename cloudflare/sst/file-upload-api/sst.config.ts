@@ -3,7 +3,7 @@
 export default $config({
   app(input) {
     return {
-      name: "sst-api",
+      name: "sst-file-upload-api",
       removal: input?.stage === "production" ? "retain" : "remove",
       home: "cloudflare",
     };

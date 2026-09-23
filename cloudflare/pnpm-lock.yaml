@@ -27,9 +27,6 @@ catalogs:
     constructs:
       specifier: ~10.7.2
       version: 10.7.2
-    hono:
-      specifier: ^4.13.8
-      version: 4.13.8
     sst:
       specifier: ^4.17.1
       version: 4.17.1
@@ -191,27 +188,8 @@ importers:
         specifier: 'catalog:'
         version: 4.135.0(@cloudflare/workers-types@5.20260919.1)(@types/node@26.6.2)
 
-  sst/api:
+  sst/file-upload-api:
     dependencies:
-      sst:
-        specifier: 'catalog:'
-        version: 4.17.1
-    devDependencies:
-      '@biomejs/biome':
-        specifier: 'catalog:'
-        version: 2.5.14
-      '@cloudflare/workers-types':
-        specifier: 'catalog:'
-        version: 5.20260919.1
-      typescript:
-        specifier: 'catalog:'
-        version: 7.0.2
-
-  sst/hono-api:
-    dependencies:
-      hono:
-        specifier: 'catalog:'
-        version: 4.13.8
       sst:
         specifier: 'catalog:'
         version: 4.17.1

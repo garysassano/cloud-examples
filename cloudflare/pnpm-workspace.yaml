@@ -14,7 +14,6 @@ catalog:
   cdktn-cli: ^0.24.0
   # cdktn 0.24 peers on constructs ">=10.6.0 <10.8.0"; 0.25 widens it to ^10.6.0.
   constructs: ~10.7.2
-  hono: ^4.13.8
   sst: ^4.17.1
   tsx: ^4.23.13
   typescript: ^7.0.2
