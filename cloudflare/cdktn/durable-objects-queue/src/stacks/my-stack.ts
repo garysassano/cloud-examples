@@ -52,8 +52,8 @@ export class MyStack extends TerraformStack {
       contentFile: workerBundle.path,
       contentSha256: Fn.filesha256(workerBundle.path),
       mainModule: "index.js",
-      compatibilityDate: "2026-08-20",
-      compatibilityFlags: ["nodejs_compat"],
+      compatibilityDate: "2026-09-18",
+      compatibilityFlags: ["new_module_registry"],
       observability: {
         enabled: true,
       },

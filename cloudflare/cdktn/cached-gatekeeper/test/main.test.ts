@@ -56,7 +56,8 @@ describe("MyStack", () => {
       Testing.toHaveResourceWithProperties(synthesized, "cloudflare_workers_script", {
         script_name: "cached-gatekeeper",
         main_module: "index.js",
-        compatibility_date: "2026-08-22",
+        compatibility_date: "2026-09-18",
+        compatibility_flags: ["new_module_registry"],
       }),
     ).toBe(true);
 
@@ -85,12 +86,14 @@ describe("MyStack", () => {
       cache: { enabled: boolean };
       exports: Record<string, { type: string; cache: { enabled: boolean } }>;
       compatibility_date: string;
+      compatibility_flags: string[];
     }>(join(projectRoot, "wrangler.jsonc"));
     const script = JSON.parse(synthesized).resource.cloudflare_workers_script.Gatekeeper;
 
     expect(config.cache).toEqual(script.cache_options);
     expect(config.exports).toEqual(script.exports);
     expect(config.compatibility_date).toBe(script.compatibility_date);
+    expect(config.compatibility_flags).toEqual(script.compatibility_flags);
   });
 
   it("passes both credentials as secret bindings, never as plain text", () => {

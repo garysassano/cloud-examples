@@ -9,7 +9,7 @@ For authorization, cache, resource-routing, or entrypoint changes, read the rele
 5. **Purging runs inside `Upstream`, never the gateway.** `ctx.cache.purge()` acts on the calling entrypoint's cache, and the gateway has none, so purging there silently does nothing while reporting success.
 6. **`ctx.props` carries a digest of the caller's read scope, not their identity.** Identity would be safe but would cache nothing. Widening what goes in there changes the security boundary.
 7. **The loopback request must carry no `Authorization` or `Cookie` header.** Workers Cache bypasses requests that do, which would disable caching entirely.
-8. **`wrangler.jsonc` and `src/stacks/my-stack.ts` must agree** on cache config and compatibility date. Wrangler drives `pnpm dev`, Terraform drives the deploy. A test asserts this; keep it passing.
+8. **`wrangler.jsonc` and `src/stacks/my-stack.ts` must agree** on cache config, compatibility date, and compatibility flags. Wrangler drives `pnpm dev`, Terraform drives the deploy. A test asserts this; keep it passing.
 
 ## Validation and live proof
 

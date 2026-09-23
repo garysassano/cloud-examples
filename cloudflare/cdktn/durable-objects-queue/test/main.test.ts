@@ -29,7 +29,7 @@ describe("MyStack", () => {
       Testing.toHaveResourceWithProperties(synthesized, "cloudflare_workers_script", {
         script_name: "my-worker",
         main_module: "index.js",
-        compatibility_flags: ["nodejs_compat"],
+        compatibility_flags: ["new_module_registry"],
         observability: { enabled: true },
       }),
     ).toBe(true);

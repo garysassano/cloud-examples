@@ -14,6 +14,7 @@ export default $config({
 
     const api = new sst.cloudflare.Worker("Api", {
       handler: "index.ts",
+      compatibility: { date: "2026-09-18", flags: ["new_module_registry"] },
       url: true,
       link: [bucket],
     });

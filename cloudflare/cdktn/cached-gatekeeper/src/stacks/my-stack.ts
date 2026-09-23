@@ -88,7 +88,8 @@ export class MyStack extends TerraformStack {
       contentFile: workerBundle.path,
       contentSha256: Fn.filesha256(workerBundle.path),
       mainModule: "index.js",
-      compatibilityDate: "2026-08-22",
+      compatibilityDate: "2026-09-18",
+      compatibilityFlags: ["new_module_registry"],
       // Traces feed the Agents view in the dashboard, which is worth having on
       // a Worker whose whole job is serving agents.
       observability: {

@@ -46,7 +46,7 @@ pnpm destroy
 
 Wrangler owns the Worker **bundle**, CDKTN owns the **deployment**:
 
-1. `pnpm bundle` runs `wrangler deploy --dry-run --outdir dist`, which bundles `src/worker/index.ts` with the `nodejs_compat` polyfills that `@cloudflare/playwright` needs.
+1. `pnpm bundle` runs `wrangler deploy --dry-run --outdir dist`, which bundles `src/worker/index.ts` with the Node.js compatibility polyfills that `@cloudflare/playwright` needs (on by default from compatibility date 2026-08-04).
 2. `src/stacks/my-stack.ts` picks up `dist/index.js` as a `TerraformAsset` and uploads it through `cloudflare_workers_script` (`content_file` + `content_sha256`), with the Browser Run binding declared in Terraform.
 
 `pnpm synth`, `pnpm diff`, `pnpm run deploy`, and `pnpm test` all run the bundle step first, so the synthesized stack always matches the current source. The stack reads `dist/index.js` while it is being constructed, so nothing that instantiates it works without a bundle.
