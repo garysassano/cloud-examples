@@ -4,7 +4,7 @@ CDKTN app that takes a web page screenshot using Cloudflare Browser Run with Pla
 
 ### Related Apps
 
-- [wrangler-cloudflare-playwright-screenshot](https://github.com/garysassano/wrangler-cloudflare-playwright-screenshot) - Built with Wrangler instead of CDKTN.
+- [wrangler/playwright-screenshot](../../wrangler/playwright-screenshot) - Built with Wrangler instead of CDKTN.
 
 ## Architecture Diagram
 

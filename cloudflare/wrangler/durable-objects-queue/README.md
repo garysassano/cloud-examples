@@ -4,7 +4,7 @@ Wrangler app that uses a Durable Object to publish messages to a queue.
 
 ### Related Apps
 
-- [cdktn-cloudflare-durable-objects-queue](https://github.com/garysassano/cdktn-cloudflare-durable-objects-queue) - Built with CDKTN instead of Wrangler.
+- [cdktn/durable-objects-queue](../../cdktn/durable-objects-queue) - Built with CDKTN instead of Wrangler.
 
 ## Architecture Diagram
 

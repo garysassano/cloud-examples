@@ -4,7 +4,7 @@ CDKTN app that generates a log upon uploading a file to an R2 bucket.
 
 ### Related Apps
 
-- [wrangler-cloudflare-upload-events-logger](https://github.com/garysassano/wrangler-cloudflare-upload-events-logger) - Built with Wrangler instead of CDKTN.
+- [wrangler/upload-events-logger](../../wrangler/upload-events-logger) - Built with Wrangler instead of CDKTN.
 
 ## Architecture Diagram
 

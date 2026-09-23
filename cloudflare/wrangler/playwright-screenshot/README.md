@@ -4,7 +4,7 @@ Wrangler app that takes a web page screenshot using Browser Run with Playwright.
 
 ### Related Apps
 
-- [cdktn-cloudflare-playwright-screenshot](https://github.com/garysassano/cdktn-cloudflare-playwright-screenshot) - Built with CDKTN instead of Wrangler.
+- [cdktn/playwright-screenshot](../../cdktn/playwright-screenshot) - Built with CDKTN instead of Wrangler.
 
 ## Architecture Diagram
 
