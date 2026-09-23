@@ -1,5 +1,5 @@
 {
-  "name": "sst-cloudflare-hono-api",
+  "name": "sst-hono-api",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",

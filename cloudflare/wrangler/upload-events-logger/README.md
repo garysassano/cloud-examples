@@ -1,4 +1,4 @@
-# wrangler-cloudflare-upload-events-logger
+# wrangler-upload-events-logger
 
 Wrangler app that generates a log upon uploading a file to an R2 bucket.
 

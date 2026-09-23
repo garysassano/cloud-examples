@@ -1,4 +1,4 @@
-# sst-cloudflare-hono-api
+# sst-hono-api
 
 SST app that deploys a Hono API to Cloudflare.
 

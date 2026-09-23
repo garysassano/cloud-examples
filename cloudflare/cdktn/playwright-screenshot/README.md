@@ -1,4 +1,4 @@
-# cdktn-cloudflare-playwright-screenshot
+# cdktn-playwright-screenshot
 
 CDKTN app that takes a web page screenshot using Cloudflare Browser Run with Playwright.
 

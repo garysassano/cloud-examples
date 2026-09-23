@@ -1,4 +1,4 @@
-# wrangler-cloudflare-playwright-screenshot
+# wrangler-playwright-screenshot
 
 Wrangler app that takes a web page screenshot using Browser Run with Playwright.
 

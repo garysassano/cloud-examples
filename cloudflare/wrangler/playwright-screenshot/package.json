@@ -1,5 +1,5 @@
 {
-  "name": "wrangler-cloudflare-playwright-screenshot",
+  "name": "wrangler-playwright-screenshot",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",

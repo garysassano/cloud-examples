@@ -1,4 +1,4 @@
-# cdktn-cloudflare-durable-objects-queue
+# cdktn-durable-objects-queue
 
 CDKTN app that uses a Durable Object to publish messages to a queue.
 

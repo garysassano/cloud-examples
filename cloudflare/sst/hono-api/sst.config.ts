@@ -3,7 +3,7 @@
 export default $config({
   app(input) {
     return {
-      name: "sst-cloudflare-hono-api",
+      name: "sst-hono-api",
       removal: input?.stage === "production" ? "retain" : "remove",
       home: "cloudflare",
     };

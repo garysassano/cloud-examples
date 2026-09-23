@@ -1,5 +1,5 @@
 {
-  "name": "wrangler-cloudflare-upload-events-logger",
+  "name": "wrangler-upload-events-logger",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",

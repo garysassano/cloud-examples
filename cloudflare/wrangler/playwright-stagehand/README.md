@@ -1,4 +1,4 @@
-# wrangler-cloudflare-playwright-stagehand
+# wrangler-playwright-stagehand
 
 Wrangler app that instructs Stagehand to perform certain actions using Cloudflare Workers AI and Browser Run with Playwright.
 

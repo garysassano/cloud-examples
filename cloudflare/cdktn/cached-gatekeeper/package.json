@@ -1,5 +1,5 @@
 {
-  "name": "cdktn-cloudflare-cached-gatekeeper",
+  "name": "cdktn-cached-gatekeeper",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",

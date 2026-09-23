@@ -1,4 +1,4 @@
-# cdktn-cloudflare-cached-gatekeeper
+# cdktn-cached-gatekeeper
 
 CDKTN app that deploys a [Cloudflare OS](https://github.com/cloudflare/cloudflare-os) style Gatekeeper with [Workers Cache](https://developers.cloudflare.com/workers/cache/) underneath its capability bindings, so an agent can ask the same question two hundred times in a couple of minutes and GitHub is asked twice.
 

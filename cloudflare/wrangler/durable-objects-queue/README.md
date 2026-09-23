@@ -1,4 +1,4 @@
-# wrangler-cloudflare-durable-objects-queue
+# wrangler-durable-objects-queue
 
 Wrangler app that uses a Durable Object to publish messages to a queue.
 

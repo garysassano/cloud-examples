@@ -1,4 +1,4 @@
-# cdktn-cloudflare-upload-events-logger
+# cdktn-upload-events-logger
 
 CDKTN app that generates a log upon uploading a file to an R2 bucket.
 

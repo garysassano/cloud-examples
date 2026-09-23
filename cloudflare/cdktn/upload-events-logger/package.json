@@ -1,5 +1,5 @@
 {
-  "name": "cdktn-cloudflare-upload-events-logger",
+  "name": "cdktn-upload-events-logger",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",

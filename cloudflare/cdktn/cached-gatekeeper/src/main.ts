@@ -3,6 +3,6 @@ import { MyStack } from "./stacks/my-stack.js";
 
 const app = new App();
 
-new MyStack(app, "cdktn-cloudflare-cached-gatekeeper-dev");
+new MyStack(app, "cdktn-cached-gatekeeper-dev");
 
 app.synth();

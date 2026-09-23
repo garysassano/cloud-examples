@@ -1,5 +1,5 @@
 {
-  "name": "cdktn-cloudflare-durable-objects-queue",
+  "name": "cdktn-durable-objects-queue",
   "private": true,
   "version": "0.0.0",
   "license": "MIT",

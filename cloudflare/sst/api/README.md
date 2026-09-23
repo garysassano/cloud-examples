@@ -1,4 +1,4 @@
-# sst-cloudflare-api
+# sst-api
 
 SST app that deploys an API to Cloudflare.
 
