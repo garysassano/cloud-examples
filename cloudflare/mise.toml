@@ -1,5 +1,5 @@
 [tools]
-node = "24"
+node = "26"
 opentofu = "1"
 pnpm = "12"
 

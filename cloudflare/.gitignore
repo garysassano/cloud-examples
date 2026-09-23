@@ -4,6 +4,13 @@ dist/
 logs/
 *.log
 *.tsbuildinfo
+.env*
+!.env.example
+
+# wrangler
+.wrangler/
+.dev.vars*
+!.dev.vars.example
 
 # cdktn
 .gen/
@@ -15,9 +22,5 @@ cdktf.out/
 .terraform.lock.hcl
 terraform.tfstate.d/
 
-# wrangler
-.wrangler/
-.dev.vars*
-!.dev.vars.example
-.env*
-!.env.example
+# sst
+.sst/
