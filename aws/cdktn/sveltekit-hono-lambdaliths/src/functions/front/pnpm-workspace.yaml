@@ -4,3 +4,8 @@ packages:
 
 allowBuilds:
   esbuild: true
+
+overrides:
+  # @sveltejs/kit 2 still declares cookie ^0.6; 0.7 only adds stricter name,
+  # path, and domain validation (GHSA-pxg6-pf52-xh8x).
+  cookie: ^0.7.2
