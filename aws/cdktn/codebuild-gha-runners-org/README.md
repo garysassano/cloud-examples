@@ -1,6 +1,6 @@
 # cdktn-codebuild-gha-runners-org
 
-CDKTN app  that deploys a GitHub repository within an organization, along with an organization webhook that triggers [CodeBuild-hosted GitHub Actions runners](https://docs.aws.amazon.com/codebuild/latest/userguide/action-runner.html) when workflow jobs are queued.
+CDKTN app that deploys a GitHub repository within an organization, along with an organization webhook that triggers [CodeBuild-hosted GitHub Actions runners](https://docs.aws.amazon.com/codebuild/latest/userguide/action-runner.html) when workflow jobs are queued.
 
 ### Related Apps
 

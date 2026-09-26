@@ -10,13 +10,13 @@ This repository demonstrates a hybrid approach to optimize Node.js Lambda functi
 
 **The Hybrid Approach:** By leveraging the AWS CDK's [NodejsFunction](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_lambda_nodejs.NodejsFunction.html) construct and its built-in `esbuild` bundling capabilities, we can create Lambda functions that prioritize ESM modules while gracefully falling back to CJS when needed. This enables us to achieve the following benefits::
 
-- **Significant Size Reduction:**  Witness dramatic reductions in package size compared to traditional CJS bundling, thanks to ESM features like tree-shaking, which eliminates unused code. For instance, in the provided example, a CJS bundle reduces [from 2.9 MB to 1.3 MB](./src/assets/cjs-bundle.png), while the hybrid ESM approach achieves an even more impressive reduction [from 2.5 MB to a mere 585 KB](./src/assets/esm-bundle.png).
+- **Significant Size Reduction:** Witness dramatic reductions in package size compared to traditional CJS bundling, thanks to ESM features like tree-shaking, which eliminates unused code. For instance, in the provided example, a CJS bundle reduces [from 2.9 MB to 1.3 MB](./src/assets/cjs-bundle.png), while the hybrid ESM approach achieves an even more impressive reduction [from 2.5 MB to a mere 585 KB](./src/assets/esm-bundle.png).
 - **Faster Cold Starts:** Smaller package size directly translates to faster Lambda initialization and significantly reduced cold start latency, improving the responsiveness and efficiency of your serverless applications.
 - **Enhanced Runtime Efficiency:** ESM, with its support for top-level await and asynchronous module loading, can improve how your code executes and utilizes resources during runtime compared to CJS.
 
 **Key Benefits:**
 
-- **Minimal Effort:**  No need to refactor your existing CJS codebase, saving you time and effort.
+- **Minimal Effort:** No need to refactor your existing CJS codebase, saving you time and effort.
 - **Reduced Complexity:** Avoid the intricacies of configuring your project for full ESM adoption.
 - **Optimized Lambda Functions:** Achieve smaller package sizes and faster cold starts without sacrificing compatibility.
 

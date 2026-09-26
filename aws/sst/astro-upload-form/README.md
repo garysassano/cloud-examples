@@ -26,13 +26,17 @@ pnpm run deploy
 
 Access the website by clicking the `<CLOUDFRONT_DISTRIBUTION_URL>`:
 
-   ```sh
-   ✔  Complete
-      MyWebsite: <CLOUDFRONT_DISTRIBUTION_URL>
-   ```
+```sh
+✔  Complete
+   MyWebsite: <CLOUDFRONT_DISTRIBUTION_URL>
+```
 
 ## Cleanup
 
 ```sh
 pnpm destroy
 ```
+
+## How it works
+
+The Astro site is static. When a file is submitted, the page asks the `Presign` function, a Lambda with a function URL linked to the bucket, for a one-off presigned `PUT` URL, then uploads the file straight to S3 with it. SST passes the function's URL to the site at build time as `PUBLIC_PRESIGN_URL`.

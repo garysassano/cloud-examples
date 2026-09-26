@@ -26,10 +26,10 @@ pnpm run deploy
 
 Access the website by clicking the `<CLOUDFRONT_DISTRIBUTION_URL>`:
 
-   ```sh
-   ✔  Complete
-      MyBlog: <CLOUDFRONT_DISTRIBUTION_URL>
-   ```
+```sh
+✔  Complete
+   MyBlog: <CLOUDFRONT_DISTRIBUTION_URL>
+```
 
 ## Cleanup
 

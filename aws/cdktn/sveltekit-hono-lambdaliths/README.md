@@ -57,7 +57,7 @@ pnpm destroy
   - Port bindings:
     - `3000`
   - Endpoints:
-    - `/`  - Click counter display
+    - `/` - Click counter display
     - `/ping` - Returns static "pong" response (used for readyness check)
 
 ## Architecture Diagram

@@ -8,12 +8,10 @@ packages:
 # Shared versions. Examples reference these as `catalog:`; a dependency only one
 # example uses stays pinned in that example's package.json.
 catalog:
-  # astro-sst, the adapter SST's Astro component requires, does not support
-  # Astro 6 or later yet (sst/astro-sst#27), so the SST examples stay on Astro 5.
-  astro: ^5.18.2
+  astro: ^7.3.4
   astro-sst: ^3.1.4
   "@astrojs/check": ^0.9.10
-  "@astrojs/preact": ^4.1.3
+  "@astrojs/preact": ^6.0.5
   "@astrojs/rss": ^4.0.19
   aws-cdk: ^2.1142.0
   aws-cdk-lib: ^2.270.0
@@ -82,13 +80,6 @@ allowBuilds:
   # Prebuilt binaries arrive as optional @img/sharp-* packages; the install
   # script only matters when building sharp from source.
   sharp: false
-
-peerDependencyRules:
-  allowedVersions:
-    # Astro 5 internals declare TypeScript ^5. The SST examples run TypeScript 6,
-    # which keeps the TypeScript 5 compiler API that @astrojs/check needs.
-    "tsconfck>typescript": "6"
-    "zod-to-ts>typescript": "6"
 
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: true

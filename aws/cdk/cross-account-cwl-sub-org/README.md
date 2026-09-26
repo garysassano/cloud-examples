@@ -15,7 +15,7 @@ Set the following variables in your local environment:
 
 - `CDK_ACCOUNT_SRC` - The AWS account ID for the source stack (e.g. `123456789012`)
 - `CDK_ACCOUNT_TRG` - The AWS account ID for the target stack (e.g. `123456789012`)
-- `CDK_REGION_SHARED` - The AWS region for both source and target stacks  (e.g. `us-east-1`)
+- `CDK_REGION_SHARED` - The AWS region for both source and target stacks (e.g. `us-east-1`)
 - `AWS_ORG_ID_SHARED` - The AWS organization ID used for cross-account permissions (e.g. `o-12345abcde`)
 
 After that, complete the [CDK bootstrapping](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html) process for both the `SRC` and `TRG` accounts.

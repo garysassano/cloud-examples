@@ -14,8 +14,17 @@ export default $config({
       access: "public",
     });
 
-    new sst.aws.Astro("MyWebsite", {
+    // Issues the presigned upload URLs, so the site itself can stay static.
+    const presign = new sst.aws.Function("Presign", {
+      handler: "src/functions/presign.handler",
       link: [bucket],
+      url: true,
+    });
+
+    new sst.aws.Astro("MyWebsite", {
+      environment: {
+        PUBLIC_PRESIGN_URL: presign.url,
+      },
     });
   },
 });
