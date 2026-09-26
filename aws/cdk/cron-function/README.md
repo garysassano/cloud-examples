@@ -2,10 +2,6 @@
 
 CDK app that triggers a Lambda function at a specified regular interval.
 
-### Related Apps
-
-- [gcp-examples/cdktn/scheduled-function](https://github.com/garysassano/gcp-examples/tree/main/cdktn/scheduled-function) - Uses GCP instead of AWS; built with CDKTN instead of AWS CDK.
-
 ## Prerequisites
 
 - **_AWS:_**
