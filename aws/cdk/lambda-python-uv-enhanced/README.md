@@ -10,7 +10,7 @@ Measured in `eu-central-1` on the `python3.15` [preview runtime](https://aws.ama
 
 ### Lambda
 
-| | `UvPythonFunction` | Official `PythonFunction` |
+| | `UvPythonFunction` | `PythonFunction` |
 | --- | --- | --- |
 | Init, median of 30 forced cold starts | 347 ms | 587 ms |
 | Init, p90 of 30 forced cold starts | 487 ms | 727 ms |
@@ -38,7 +38,7 @@ The example leaves [SnapStart](https://docs.aws.amazon.com/lambda/latest/dg/snap
 
 SnapStart runs the init phase once, when a version is published, and restores later cold starts from a snapshot of it. The official construct compiles its modules during that one init, so its missing bytecode no longer slows its cold starts, and both functions restore in the same time.
 
-| | `UvPythonFunction` | Official `PythonFunction` |
+| | `UvPythonFunction` | `PythonFunction` |
 | --- | --- | --- |
 | Restore, median | 359 ms | 359 ms |
 | Restore, p90 | 400 ms | 400 ms |
@@ -58,7 +58,7 @@ For a function this small, SnapStart does not beat a package that loads fast on 
 
 ### Package
 
-| | `UvPythonFunction` | Official `PythonFunction` |
+| | `UvPythonFunction` | `PythonFunction` |
 | --- | --- | --- |
 | Deployed, zipped | 6.7 KB code + 5.8 MB layer | 3.6 MB code |
 | Unzipped | 48 KB code + 18 MB layer, bytecode included | 12 MB |
@@ -66,21 +66,26 @@ For a function this small, SnapStart does not beat a package that loads fast on 
 
 ### Build
 
-| | `UvPythonFunction` | Official `PythonFunction` |
-| --- | --- | --- |
-| Needs | uv, with Docker only as a fallback | Docker |
-| Bundling image | None | 981 MB, built from the Lambda `python3.15` base image |
-| First synth, empty uv cache or no image | 2.5 s | 138 s |
-| Synth, caches warm | 1.7 s | 5.2 s |
-| Synth after a handler-only change | 1.4 s, the code asset only | 5.1 s, the whole bundle |
+The functions target arm64, and the build host is x86_64, so Docker runs the official construct's arm64 bundling image under QEMU emulation. The last column builds the same function for x86_64, the host's own architecture, to show how much of the time emulation costs. `UvPythonFunction` installs wheels for either target on the host, so its times do not change.
+
+| | `UvPythonFunction` | `PythonFunction` | `PythonFunction` |
+| --- | --- | --- | --- |
+| Target architecture | arm64 or x86_64, same times | arm64 | x86_64 |
+| Needs | uv, with Docker only as a fallback | Docker | Docker |
+| Bundling image | None | 988 MB, built from the Lambda `python3.15` base image | 972 MB |
+| First synth, empty uv cache or no image | 2.7 s | 132 s | 27.5 s |
+| Synth, caches warm | 1.7 s | 5.0 s | 3.0 s |
+| Synth after a handler-only change | 1.8 s, the code asset only | 5.4 s, the whole bundle | 3.2 s, the whole bundle |
 
 ```mermaid
 xychart-beta
   title "First synth with empty caches (s)"
-  x-axis ["UvPythonFunction", "PythonFunction"]
+  x-axis ["UvPythonFunction", "PythonFunction arm64", "PythonFunction x86_64"]
   y-axis "Synth (s)" 0 --> 150
-  bar [2.5, 138]
+  bar [2.7, 132, 27.5]
 ```
+
+On an arm64 host, such as Apple silicon or Graviton, the emulation cost moves to the x86_64 target instead, so the official construct is fastest when the target matches the host. With a matching target here, its first synth still took ten times as long as `UvPythonFunction`'s, and every later one about twice as long.
 
 The official construct builds its bundling image from the runtime's SAM build image, and there is none for `python3.15` yet. This example gives it [its own](./src/docker/alpha-bundling/Dockerfile) instead: the Lambda base image with what the construct's Dockerfile would add.
 
