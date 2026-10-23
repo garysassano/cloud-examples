@@ -147,7 +147,10 @@ describe("MyStack", () => {
   });
 
   it("lets only the frontend's role invoke the backend, and only through its URL", () => {
-    const grant = inApp("aws_iam_role_policy", "Backend");
+    const [, grant] =
+      Object.entries(resource.aws_iam_role_policy ?? {}).find(
+        ([key, policy]) => key.startsWith("Backend_") && policy.name !== "write-logs",
+      ) ?? [];
     const backendFn = inApp("aws_lambda_function", "Backend");
     const frontendRole = inApp("aws_iam_role", "Frontend");
     const backendArn = `\${aws_lambda_function.${backendFn.key}.arn}`;

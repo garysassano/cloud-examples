@@ -17,11 +17,6 @@ describe("MyStack", () => {
 
     expect(policy.Statement[0].Principal.Service).toBe("lambda.amazonaws.com");
     expect(policy.Statement[0].Action).toBe("sts:AssumeRole");
-    expect(
-      Testing.toHaveResourceWithProperties(synthesized, "aws_iam_role_policy_attachment", {
-        policy_arn: "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
-      }),
-    ).toBe(true);
   });
 
   it("bundles the function from TypeScript source", () => {
