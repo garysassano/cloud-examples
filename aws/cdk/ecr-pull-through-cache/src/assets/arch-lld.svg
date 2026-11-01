@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1102.5" height="948" viewBox="-25 -25 1102.5 948" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1092.4" height="948" viewBox="-25 -25 1092.4 948" role="img" aria-labelledby="title description">
 <title id="title">ECR pull-through cache internals</title>
 <desc id="description">Each consumer pulls the stable-alpine tag from the cached repository in the ECR private registry and reads its own platform&#x27;s manifest from the image index. On a cache miss, ECR&#x27;s service-linked role reads the Docker Hub token from Secrets Manager and copies the index and its 16 manifests from Docker Hub.</desc>
 <metadata>{&quot;generator&quot;: &quot;aws-diagrams&quot;, &quot;icon_source&quot;: &quot;https://d1.awsstatic.com/onedam/marketing-channels/website/public/shared/architecture-icon-release/Icon-package_07312026.5846e92413caa21490223536cc97f1269e44fa92.zip&quot;, &quot;icons&quot;: {&quot;Architecture-Group-Icons_07312026/AWS-Cloud-logo_32.svg&quot;: &quot;63d73df1aac59dab323df732f82e196e359fb7b6370c0ca8e51e7b897cd350be&quot;, &quot;Architecture-Service-Icons_07312026/Arch_Compute/48/Arch_AWS-App-Runner_48.svg&quot;: &quot;6951c996d3a5df91e658700386c3e68236848f8b9f744d91b33626344a2c9976&quot;, &quot;Architecture-Service-Icons_07312026/Arch_Containers/48/Arch_AWS-Fargate_48.svg&quot;: &quot;2b1b00e6e702e9bd1a1cc8bba077e05f214889c145186b9a44c28a74943b38ce&quot;, &quot;Architecture-Service-Icons_07312026/Arch_Containers/48/Arch_Amazon-Elastic-Container-Service_48.svg&quot;: &quot;7f8b2883cd6171a42bdcafab2d20d17c3cf886d306c62846c6c555ad26463b04&quot;, &quot;Architecture-Service-Icons_07312026/Arch_Containers/64/Arch_Amazon-Elastic-Container-Registry_64.svg&quot;: &quot;bec34a867cb424de91592470a14e82556dd9b041231b5e070ca846752d1c719f&quot;, &quot;Architecture-Service-Icons_07312026/Arch_Security-Identity/48/Arch_AWS-Secrets-Manager_48.svg&quot;: &quot;0258cbde7033b45683db4e814980f5871d3e88fd8490ad9e9f3f531049fffe40&quot;, &quot;Resource-Icons_07312026/Res_Containers/Res_Amazon-Elastic-Container-Registry_Image_48.svg&quot;: &quot;0449a7b38bf15d3c9862bd08fd09f775fae56b03d643ea51aedbc962d6f3169a&quot;, &quot;Resource-Icons_07312026/Res_Containers/Res_Amazon-Elastic-Container-Registry_Registry_48.svg&quot;: &quot;977468508983159c58b9845d7837326c35130ee2a0aaa3556c6464815bc346e6&quot;}, &quot;third_party_icons&quot;: {&quot;docker/docker.svg&quot;: {&quot;sha256&quot;: &quot;d4d9c16f65081fce642d5cf575250a7e516b6a283d853e7138ef6ce356316f66&quot;, &quot;source&quot;: &quot;manual&quot;}}}</metadata>
-<rect x="-25" y="-25" width="1102.5" height="948" fill="#FFFFFF"/>
+<rect x="-25" y="-25" width="1092.4" height="948" fill="#FFFFFF"/>
 <g data-group-id="aws">
 <rect x="0" y="0" width="902.8" height="898" fill="none" stroke="#232F3E" stroke-width="1.2"/>
 <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 40 40" version="1.1" id="icon-b0fa35a8ac8d-1" x="0" y="0" preserveAspectRatio="xMidYMid meet" data-icon="" aria-hidden="true">
@@ -79,8 +79,8 @@
 </text>
 </g>
 <g data-edge-from="rule" data-edge-to="dockerhub">
-<polyline points="754,300 966.8,300" fill="none" stroke="#232F3E" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6 5"/>
-<polygon points="974.8,300 966.8,296 966.8,304" fill="#232F3E"/>
+<polyline points="754,300 949.1,300" fill="none" stroke="#232F3E" stroke-width="2" stroke-linejoin="miter" stroke-dasharray="6 5"/>
+<polygon points="957.1,300 949.1,296 949.1,304" fill="#232F3E"/>
 <text x="836.4" y="274.48" font-family="Arial, Helvetica, sans-serif" font-size="12" text-anchor="middle" fill="#232F3E" font-weight="normal">
 <tspan x="836.4" dy="0">pulls the index</tspan>
 <tspan x="836.4" dy="15">and 16 manifests</tspan>
@@ -277,15 +277,18 @@
 </text>
 </g>
 <g data-node-id="dockerhub">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" id="icon-b0fa35a8ac8d-13" x="974.8" y="272" width="56" height="56" preserveAspectRatio="xMidYMid meet" data-icon="" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" id="icon-b0fa35a8ac8d-13" x="957.1" y="272" width="56" height="56" preserveAspectRatio="xMidYMid meet" data-icon="" aria-hidden="true">
   <rect width="1024" height="1024" fill="#2560ff" />
   <g transform="translate(153.66 229.00) scale(2.11115)">
     <path fill="#fff" d="M334,110.1c-8.3-5.6-30.2-8-46.1-3.7-.9-15.8-9-29.2-24-40.8l-5.5-3.7-3.7,5.6c-7.2,11-10.3,25.7-9.2,39,.8,8.2,3.7,17.4,9.2,24.1-20.7,12-39.8,9.3-124.3,9.3H0c-.4,19.1,2.7,55.8,26,85.6,2.6,3.3,5.4,6.5,8.5,9.6,19,19,47.6,32.9,90.5,33,65.4,0,121.4-35.3,155.5-120.8,11.2.2,40.8,2,55.3-26,.4-.5,3.7-7.4,3.7-7.4l-5.5-3.7h0ZM85.2,92.7h-36.7v36.7h36.7v-36.7ZM132.6,92.7h-36.7v36.7h36.7v-36.7ZM179.9,92.7h-36.7v36.7h36.7v-36.7ZM227.3,92.7h-36.7v36.7h36.7v-36.7ZM37.8,92.7H1.1v36.7h36.7v-36.7ZM85.2,46.3h-36.7v36.7h36.7v-36.7ZM132.6,46.3h-36.7v36.7h36.7v-36.7ZM179.9,46.3h-36.7v36.7h36.7v-36.7ZM179.9,0h-36.7v36.7h36.7V0Z" />
   </g>
 </svg>
-<text x="1002.8" y="346" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#232F3E" font-weight="normal">
-<tspan x="1002.8" dy="0">Docker Hub</tspan>
-<tspan x="1002.8" dy="16"><tspan font-family="Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace">library/nginx</tspan></tspan>
+<text x="985.1" y="346" font-family="Arial, Helvetica, sans-serif" font-size="13" text-anchor="middle" fill="#232F3E" font-weight="normal">
+<tspan x="985.1" dy="0">Docker Hub</tspan>
+</text>
+<rect x="931.3" y="352" width="107.6" height="18" rx="4" fill="#EEF2F6" stroke="#AAB7C4" stroke-width="1" data-chip="api"/>
+<text x="985.1" y="365" font-family="Consolas, Menlo, DejaVu Sans Mono, Liberation Mono, monospace" font-size="12" text-anchor="middle" fill="#232F3E" font-weight="normal">
+<tspan x="985.1" dy="0">library/nginx</tspan>
 </text>
 </g>
 <g data-legend="">
