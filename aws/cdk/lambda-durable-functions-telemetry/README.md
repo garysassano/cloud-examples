@@ -123,7 +123,7 @@ aws lambda list-durable-executions-by-function --region eu-central-1 \
 pnpm destroy
 ```
 
-This removes every stack resource, including the table, the bucket with its records and Athena results, the Glue database and table, the Athena workgroup, and the function's log group. Deleting a durable function waits for its running executions to end, which takes at most 30 seconds here. Lambda creates the bucket auto-delete function's log group outside the stack, so it remains until you delete it.
+This removes every stack resource, including the table, the bucket with its records and Athena results, the Glue database and table, the Athena workgroup, and the function's log group. Lambda creates the bucket auto-delete function's log group outside the stack, so it remains until you delete it.
 
 ## Architecture Diagram
 
