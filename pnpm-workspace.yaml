@@ -12,12 +12,13 @@ packages:
 catalog:
   aws-cdk: ^2.1150.0
   aws-cdk-lib: ^2.279.0
-  # Alpha modules ship in lockstep with aws-cdk-lib; bump them together.
+  # Alpha modules and cfn-property-mixins ship in lockstep with aws-cdk-lib; bump them together.
   "@aws-cdk/aws-apprunner-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-lambda-python-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-pipes-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-pipes-sources-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-pipes-targets-alpha": 2.279.0-alpha.0
+  "@aws-cdk/cfn-property-mixins": 2.279.0
   "@aws-lambda-powertools/event-handler": ^2.35.0
   "@aws-lambda-powertools/idempotency": ^2.35.0
   "@aws-lambda-powertools/jmespath": ^2.35.0
@@ -111,6 +112,7 @@ minimumReleaseAgeExclude:
   - "@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0"
   - "@aws-cdk/aws-pipes-sources-alpha@2.279.0-alpha.0"
   - "@aws-cdk/aws-pipes-targets-alpha@2.279.0-alpha.0"
+  - "@aws-cdk/cfn-property-mixins@2.279.0"
   - "@biomejs/biome@2.6.9"
   - "@biomejs/cli-android-arm64@2.6.9"
   - "@biomejs/cli-android-x64@2.6.9"

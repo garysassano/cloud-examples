@@ -21,6 +21,9 @@ catalogs:
     '@aws-cdk/aws-pipes-targets-alpha':
       specifier: 2.279.0-alpha.0
       version: 2.279.0-alpha.0
+    '@aws-cdk/cfn-property-mixins':
+      specifier: 2.279.0
+      version: 2.279.0
     '@aws-lambda-powertools/event-handler':
       specifier: ^2.35.0
       version: 2.35.0
@@ -467,6 +470,34 @@ importers:
       '@aws-cdk/aws-apprunner-alpha':
         specifier: 'catalog:'
         version: 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+      aws-cdk-lib:
+        specifier: 'catalog:'
+        version: 2.279.0(constructs@10.8.1)
+      constructs:
+        specifier: 'catalog:'
+        version: 10.8.1
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 'catalog:'
+        version: 2.6.9
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.4
+      aws-cdk:
+        specifier: 'catalog:'
+        version: 2.1150.0
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.15
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+
+  aws/cdk/ecs-gateway:
+    dependencies:
+      '@aws-cdk/cfn-property-mixins':
+        specifier: 'catalog:'
+        version: 2.279.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: 'catalog:'
         version: 2.279.0(constructs@10.8.1)
@@ -1793,6 +1824,13 @@ packages:
     engines: {node: '>= 20.0.0'}
     peerDependencies:
       '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0
+      aws-cdk-lib: ^2.279.0
+      constructs: ^10.5.0
+
+  '@aws-cdk/cfn-property-mixins@2.279.0':
+    resolution: {integrity: sha512-bDYbwIAhGMpwi1OBbxNIoHpDlONOVWFXShnsH6BcaYT+TzxruHeXICkxY27CH9+3XhWvQ7kWqmyDV+qTG1CgWA==}
+    engines: {node: '>= 20.0.0'}
+    peerDependencies:
       aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
@@ -5827,6 +5865,11 @@ snapshots:
   '@aws-cdk/aws-pipes-targets-alpha@2.279.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
       '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
+      constructs: 10.8.1
+
+  '@aws-cdk/cfn-property-mixins@2.279.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
+    dependencies:
       aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
