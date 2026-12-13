@@ -123,7 +123,7 @@ aws lambda list-durable-executions-by-function --region eu-central-1 \
 pnpm destroy
 ```
 
-This removes every stack resource, including the table, the bucket with its records and Athena results, the Glue database and table, the Athena workgroup, and the function's log group. Deleting a durable function waits for its running executions to end, which takes at most 30 seconds here. Lambda creates the bucket auto-delete function's log group outside the stack, so it remains until you delete it.
+This removes every stack resource, including the table, the bucket with its records and Athena results, the Glue database and table, the Athena workgroup, and the function's log group. Lambda creates the bucket auto-delete function's log group outside the stack, so it remains until you delete it.
 
 ## Architecture Diagram
 
@@ -132,7 +132,7 @@ This removes every stack resource, including the table, the bucket with its reco
 ## Application Details
 
 - `durable-order-workflow`
-  - A Node.js 24 function on arm64, the newest runtime durable functions support, with `durableConfig` set, which can only be set when the function is created. Each invocation may run for 30 seconds; an execution, waits included, may run for 15 minutes.
+  - A Node.js 26 function on arm64, with `durableConfig` set, which can only be set when the function is created. Each invocation may run for 30 seconds; an execution, waits included, may run for 15 minutes.
   - Durable functions accept only qualified invocations, so `start-executions` invokes the `live` alias, which points at the latest published version. An execution stays on the version it started on, even if the alias moves while it waits.
   - The [workflow](./src/functions/order-workflow/index.ts) validates the order, reserves inventory with up to five attempts, waits 10 seconds, and charges the payment once, with no retries. During the wait, the function suspends and Lambda invokes it again when the wait ends. The SDK replays the completed steps from their checkpoints rather than running them again.
   - `start-executions` names each execution after its order ID, so starting the same order twice does not start a second execution.
