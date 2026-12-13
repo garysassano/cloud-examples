@@ -126,12 +126,8 @@ async fn telemetry_handler(
         let timestamp = event.time;
         tracing::debug!("Received event: {:?}", event);
         let parsed_event_opt = match event.record {
-            // PlatformInitStart
-            LambdaTelemetryRecord::PlatformInitStart {
-                initialization_type:_, // Not used
-                phase:_, // Not used
-                .. // Nor are the other fields, such as runtime_version
-            } => {
+            // PlatformInitStart fields (initialization_type, phase, runtime_version, etc.) are unused.
+            LambdaTelemetryRecord::PlatformInitStart { .. } => {
                 Some(ParsedPlatformEvent {
                     timestamp,
                     // PlatformInitStart has no request_id, so the event carries an empty one.

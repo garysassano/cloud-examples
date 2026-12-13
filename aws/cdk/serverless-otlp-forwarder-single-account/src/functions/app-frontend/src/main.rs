@@ -384,7 +384,9 @@ mod tests {
         assert!(html.contains("Stay hungry, &lt;stay&gt; foolish."));
         assert!(html.contains("0 minutes ago"));
         assert!(html.contains(r#"href="/quote/abc123""#));
-        assert!(html.contains(r#"class="nav-button current">Last 6 Hours"#));
+        let collapsed = html.split_whitespace().collect::<Vec<_>>().join(" ");
+        assert!(collapsed.contains(r#"href="/now" class="nav-button current""#));
+        assert!(html.contains("Last 6 Hours"));
     }
 
     #[test]
