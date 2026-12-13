@@ -1,7 +1,7 @@
 # Serverless Inference runs x86_64 containers of up to 10 GB; this image is about 0.5 GB compressed.
 FROM python:3.15-slim
 
-COPY --from=ghcr.io/astral-sh/uv:0.13.6 /uv /bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13.14 /uv /bin/uv
 
 WORKDIR /opt/program
 ENV UV_COMPILE_BYTECODE=1 \

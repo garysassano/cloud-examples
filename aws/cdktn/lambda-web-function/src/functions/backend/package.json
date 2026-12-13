@@ -8,12 +8,12 @@
     "check": "tsc --noEmit"
   },
   "dependencies": {
-    "@aws-sdk/client-dynamodb": "^3.1153.0",
+    "@aws-sdk/client-dynamodb": "^3.1188.0",
     "@hono/node-server": "^2.1.11",
     "hono": "^5.0.2"
   },
   "devDependencies": {
-    "@types/node": "^26.6.4",
+    "@types/node": "^26.6.12",
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   }

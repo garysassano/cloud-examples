@@ -9,16 +9,16 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json"
   },
   "devDependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
+    "@fontsource-variable/inter": "^5.3.1",
     "@smithy/hash-node": "^4.5.2",
     "@smithy/protocol-http": "^5.6.2",
-    "@smithy/signature-v4": "^5.7.4",
-    "@sveltejs/adapter-node": "^6.0.0",
-    "@sveltejs/kit": "^3.0.1",
-    "@sveltejs/vite-plugin-svelte": "^7.3.1",
-    "svelte": "^5.57.2",
-    "svelte-check": "^4.7.6",
+    "@smithy/signature-v4": "^5.7.6",
+    "@sveltejs/adapter-node": "^6.0.7",
+    "@sveltejs/kit": "^3.5.2",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "typescript": "^6.0.3",
-    "vite": "^8.3.3"
+    "vite": "^8.4.2"
   }
 }

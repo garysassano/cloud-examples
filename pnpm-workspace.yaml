@@ -19,25 +19,25 @@ catalog:
   "@aws-cdk/aws-pipes-sources-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-pipes-targets-alpha": 2.279.0-alpha.0
   "@aws-cdk/cfn-property-mixins": 2.279.0
-  "@aws-lambda-powertools/event-handler": ^2.35.0
-  "@aws-lambda-powertools/idempotency": ^2.35.0
+  "@aws-lambda-powertools/event-handler": ^2.37.0
+  "@aws-lambda-powertools/idempotency": ^2.37.0
   "@aws-lambda-powertools/jmespath": ^2.35.0
-  "@aws-lambda-powertools/logger": ^2.35.0
-  "@aws-lambda-powertools/parser": ^2.35.0
-  "@aws-sdk/client-bedrock-runtime": ^3.1160.0
-  "@aws-sdk/client-dynamodb": ^3.1148.0
-  "@aws-sdk/client-ecs": ^3.1148.0
-  "@aws-sdk/client-rekognition": ^3.1148.0
-  "@aws-sdk/client-s3": ^3.1148.0
-  "@aws-sdk/client-sagemaker-runtime": ^3.1148.0
-  "@aws-sdk/client-sns": ^3.1148.0
-  "@aws-sdk/client-sqs": ^3.1148.0
-  "@aws-sdk/client-ssm": ^3.1148.0
-  "@aws-sdk/lib-dynamodb": ^3.1148.0
+  "@aws-lambda-powertools/logger": ^2.37.0
+  "@aws-lambda-powertools/parser": ^2.37.0
+  "@aws-sdk/client-bedrock-runtime": ^3.1188.0
+  "@aws-sdk/client-dynamodb": ^3.1188.0
+  "@aws-sdk/client-ecs": ^3.1188.0
+  "@aws-sdk/client-rekognition": ^3.1188.0
+  "@aws-sdk/client-s3": ^3.1188.0
+  "@aws-sdk/client-sagemaker-runtime": ^3.1188.0
+  "@aws-sdk/client-sns": ^3.1188.0
+  "@aws-sdk/client-sqs": ^3.1188.0
+  "@aws-sdk/client-ssm": ^3.1188.0
+  "@aws-sdk/lib-dynamodb": ^3.1188.0
   # Pinned to the version the other @aws-sdk/client-* entries resolve to: it depends on the same
   # version of client-s3 exactly, and a newer one would install a second, incompatible client-s3.
-  "@aws-sdk/s3-presigned-post": 3.1148.0
-  "@biomejs/biome": ^2.6.9
+  "@aws-sdk/s3-presigned-post": 3.1188.0
+  "@biomejs/biome": ^2.6.10
   cargo-lambda-cdk: ^0.0.36
   cdktn: ^0.25.1
   cdktn-cli: ^0.25.1
@@ -49,24 +49,22 @@ catalog:
   "@dev7a/lambda-otel-lite": ^0.16.3
   esbuild: ^0.28.2
   "@middy/core": ^7.9.2
-  "@opentelemetry/api": ^1.9.1
-  "@opentelemetry/core": ^2.11.0
-  "@opentelemetry/exporter-trace-otlp-http": ^0.222.0
-  "@opentelemetry/instrumentation": ^0.222.0
-  "@opentelemetry/instrumentation-aws-sdk": ^0.77.0
-  "@opentelemetry/instrumentation-http": ^0.222.0
-  "@opentelemetry/instrumentation-undici": ^0.32.0
-  "@opentelemetry/otlp-exporter-base": ^0.222.0
+  # OpenTelemetry JS 2.x packages accept @opentelemetry/api below 1.10.0; 1.10 goes with 3.x.
+  "@opentelemetry/api": ~1.9.1
+  "@opentelemetry/core": ^2.12.1
+  "@opentelemetry/exporter-trace-otlp-http": ^0.223.2
+  "@opentelemetry/instrumentation": ^0.223.2
+  "@opentelemetry/instrumentation-undici": ^0.33.0
   "@opentelemetry/resource-detector-aws": ^2.22.0
-  "@opentelemetry/resources": ^2.11.0
-  "@opentelemetry/sdk-trace-base": ^2.11.0
-  "@opentelemetry/sdk-trace-node": ^2.11.0
-  "@opentelemetry/semantic-conventions": ^1.43.0
+  "@opentelemetry/resources": ^2.12.1
+  "@opentelemetry/sdk-trace-base": ^2.12.1
+  "@opentelemetry/sdk-trace-node": ^2.12.1
+  "@opentelemetry/semantic-conventions": ^1.45.0
   tsx: ^4.23.15
-  "@types/aws-lambda": ^8.10.164
-  "@types/node": ^26.6.4
+  "@types/aws-lambda": ^8.10.165
+  "@types/node": ^26.6.12
   typescript: ^7.0.2
-  vitest: ^5.0.5
+  vitest: ^5.1.2
   wrangler: ^4.149.0
   yaml: ^2.9.1
   zod: ^4.6.7
@@ -83,6 +81,10 @@ overrides:
   # @cdktn/provider-generator, and glob 13 has no fix for GHSA-3g3m-2fjr-6pw4. glob 14
   # brings minimatch 11, which fixes GHSA-g3hv-75wg-m249. Drop this once cdktn allows glob 14.
   glob: ^14.0.3
+  # @dev7a/lambda-otel-lite 0.16.3, still the latest, asks for @opentelemetry/api ^1.9.0, which now
+  # resolves to 1.10.0, while its exporter and the OpenTelemetry 2.x packages accept only below 1.10.0.
+  # Holds it on the catalog's 1.9.x, so the function and the library share one API instance.
+  "@dev7a/lambda-otel-lite>@opentelemetry/api": ~1.9.1
 
 peerDependencyRules:
   allowedVersions:
@@ -99,6 +101,8 @@ allowBuilds:
   # Its postinstall only checks versions for the optional protobufjs CLI, and
   # patches its own CommonJS shim; nothing that loads it at runtime depends on it.
   protobufjs: false
+  # Its postinstall only prints a funding message. Pulled in by the Agents SDK.
+  core-js-pure: false
 
 minimumReleaseAge: 4320
 minimumReleaseAgeStrict: true
@@ -113,17 +117,6 @@ minimumReleaseAgeExclude:
   - "@aws-cdk/aws-pipes-sources-alpha@2.279.0-alpha.0"
   - "@aws-cdk/aws-pipes-targets-alpha@2.279.0-alpha.0"
   - "@aws-cdk/cfn-property-mixins@2.279.0"
-  - "@biomejs/biome@2.6.9"
-  - "@biomejs/cli-android-arm64@2.6.9"
-  - "@biomejs/cli-android-x64@2.6.9"
-  - "@biomejs/cli-darwin-arm64@2.6.9"
-  - "@biomejs/cli-darwin-x64@2.6.9"
-  - "@biomejs/cli-linux-arm64@2.6.9"
-  - "@biomejs/cli-linux-arm64-musl@2.6.9"
-  - "@biomejs/cli-linux-x64@2.6.9"
-  - "@biomejs/cli-linux-x64-musl@2.6.9"
-  - "@biomejs/cli-win32-arm64@2.6.9"
-  - "@biomejs/cli-win32-x64@2.6.9"
 
 # mise owns the package-manager binary.
 pmOnFail: ignore

@@ -12,7 +12,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.node.json"
   },
   "dependencies": {
-    "@gomomento/sdk-web": "^1.118.1",
+    "@gomomento/sdk-web": "^1.119.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -20,15 +20,15 @@
     "@aws-sdk/client-dynamodb": "catalog:",
     "@aws-sdk/lib-dynamodb": "catalog:",
     "@biomejs/biome": "catalog:",
-    "@gomomento/sdk": "^1.118.1",
-    "@tailwindcss/vite": "^4.3.3",
+    "@gomomento/sdk": "^1.119.0",
+    "@tailwindcss/vite": "^4.3.5",
     "@types/node": "catalog:",
-    "@types/react": "^19.3.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.1.2",
-    "tailwindcss": "^4.3.3",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
     "typescript": "catalog:",
-    "vite": "^8.3.4",
+    "vite": "^8.4.2",
     "zod": "catalog:"
   }
 }
