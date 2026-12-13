@@ -4,6 +4,10 @@ CDK app that runs an order workflow as a [Lambda durable function](https://docs.
 
 The exporter is a plugin for the durable execution SDK that runs in the function's own process. When an execution ends, it writes one JSON record with the execution's status, timing, input, output, error, and every step and wait. This app sends each record to three destinations: the function's log group for CloudWatch Logs Insights, a DynamoDB table for lookups by execution, and an S3 bucket that Athena queries through a Glue table.
 
+### Related Apps
+
+- [cdk/lambda-durable-functions-otel](../lambda-durable-functions-otel) - Traces a Node.js and a Python durable function as one trace with the OpenTelemetry plugin instead of exporting records.
+
 ## Prerequisites
 
 - **_AWS:_**
