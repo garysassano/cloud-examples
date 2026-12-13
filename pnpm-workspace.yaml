@@ -23,6 +23,7 @@ catalog:
   "@aws-lambda-powertools/idempotency": ^2.37.0
   "@aws-lambda-powertools/jmespath": ^2.35.0
   "@aws-lambda-powertools/logger": ^2.37.0
+  "@aws-lambda-powertools/metrics": ^2.37.0
   "@aws-lambda-powertools/parser": ^2.37.0
   "@aws-sdk/client-bedrock-runtime": ^3.1194.0
   "@aws-sdk/client-dynamodb": ^3.1194.0
