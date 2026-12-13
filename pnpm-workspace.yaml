@@ -19,11 +19,12 @@ catalog:
   "@aws-cdk/aws-pipes-sources-alpha": 2.279.0-alpha.0
   "@aws-cdk/aws-pipes-targets-alpha": 2.279.0-alpha.0
   "@aws-cdk/cfn-property-mixins": 2.279.0
-  "@aws-lambda-powertools/event-handler": ^2.35.0
-  "@aws-lambda-powertools/idempotency": ^2.35.0
-  "@aws-lambda-powertools/jmespath": ^2.35.0
-  "@aws-lambda-powertools/logger": ^2.35.0
-  "@aws-lambda-powertools/parser": ^2.35.0
+  "@aws-lambda-powertools/event-handler": ^2.37.0
+  "@aws-lambda-powertools/idempotency": ^2.37.0
+  "@aws-lambda-powertools/jmespath": ^2.37.0
+  "@aws-lambda-powertools/logger": ^2.37.0
+  "@aws-lambda-powertools/metrics": ^2.37.0
+  "@aws-lambda-powertools/parser": ^2.37.0
   "@aws-sdk/client-bedrock-runtime": ^3.1160.0
   "@aws-sdk/client-dynamodb": ^3.1148.0
   "@aws-sdk/client-ecs": ^3.1148.0
@@ -50,7 +51,7 @@ catalog:
   esbuild: ^0.28.2
   "@middy/core": ^7.9.2
   "@opentelemetry/api": ^1.9.1
-  "@opentelemetry/core": ^2.11.0
+  "@opentelemetry/core": ^2.12.1
   "@opentelemetry/exporter-trace-otlp-http": ^0.222.0
   "@opentelemetry/instrumentation": ^0.222.0
   "@opentelemetry/instrumentation-aws-sdk": ^0.77.0
@@ -58,9 +59,9 @@ catalog:
   "@opentelemetry/instrumentation-undici": ^0.32.0
   "@opentelemetry/otlp-exporter-base": ^0.222.0
   "@opentelemetry/resource-detector-aws": ^2.22.0
-  "@opentelemetry/resources": ^2.11.0
-  "@opentelemetry/sdk-trace-base": ^2.11.0
-  "@opentelemetry/sdk-trace-node": ^2.11.0
+  "@opentelemetry/resources": ^2.12.1
+  "@opentelemetry/sdk-trace-base": ^2.12.1
+  "@opentelemetry/sdk-trace-node": ^2.12.1
   "@opentelemetry/semantic-conventions": ^1.43.0
   tsx: ^4.23.15
   "@types/aws-lambda": ^8.10.164
