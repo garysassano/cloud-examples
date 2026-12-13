@@ -174,7 +174,7 @@ export class LambdaWebApp extends Construct {
         codeConfig: {
           s3Object: { bucket: code.bucket, key: code.key, versionId: code.versionId },
         },
-        runtimeConfig: { runtime: "nodejs24.x" },
+        runtimeConfig: { runtime: "nodejs26.x" },
       },
       serviceConfig: {
         executionRoleArn: this.role.arn,

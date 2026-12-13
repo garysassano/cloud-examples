@@ -94,7 +94,7 @@ Both examples run the same Node servers unchanged. This example wraps them in co
 | ------------------------ | ------------------------------------------------------- | ------------------------------------------------------------------------------- |
 | Requests per environment | One at a time                                           | Many at once, up to `maxConcurrencyPerEnvironment` (64 by default, 128 at most) |
 | Billing                  | Each request's duration, at the configured memory       | Active CPU time, plus memory for the environment's lifetime                     |
-| Runtimes                 | Any, since the adapter runs inside your image           | Node.js 24 only                                                                 |
+| Runtimes                 | Any, since the adapter runs inside your image           | Node.js 24 and 26, and Python 3.15 in preview                                   |
 | Memory                   | Configurable, 128 MB to 10,240 MB                       | 2 GB                                                                            |
 | Architecture             | arm64 or x86_64                                         | arm64                                                                           |
 | Packaging                | Container image in ECR (`.zip` with a layer also works) | `.zip` in a versioned S3 bucket                                                 |

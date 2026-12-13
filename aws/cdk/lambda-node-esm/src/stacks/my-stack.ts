@@ -49,7 +49,7 @@ export class MyStack extends Stack {
     for (const { id, functionName, bundling } of variants) {
       const fn = new NodejsFunction(this, id, {
         functionName,
-        runtime: Runtime.NODEJS_24_X,
+        runtime: Runtime.NODEJS_26_X,
         entry: path.join(import.meta.dirname, "..", "functions", "shared", "index.ts"),
         loggingFormat: LoggingFormat.JSON,
         memorySize: 1024,

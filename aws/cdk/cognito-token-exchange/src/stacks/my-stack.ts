@@ -31,7 +31,7 @@ import type { Construct } from "constructs";
 import { ORDERS_RESOURCE_SERVER } from "../constants.js";
 
 const functionDefaults: Partial<NodejsFunctionProps> = {
-  runtime: Runtime.NODEJS_24_X,
+  runtime: Runtime.NODEJS_26_X,
   architecture: Architecture.ARM_64,
   loggingFormat: LoggingFormat.JSON,
   bundling: {

@@ -34,7 +34,7 @@ export class OtlpSenderStack extends Stack {
     const spanProducer = new NodejsFunction(this, "SpanProducer", {
       functionName: "span-producer",
       entry: join(import.meta.dirname, "../functions/span-producer", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 1024,
       timeout: Duration.minutes(1),

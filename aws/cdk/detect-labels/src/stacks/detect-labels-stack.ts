@@ -190,7 +190,7 @@ export function onSubscribe(ctx) {
     const presignLambda = new NodejsFunction(this, "PresignLambda", {
       functionName: `presign-lambda-${uniqueId}`,
       entry: join(import.meta.dirname, "..", "functions", "presign", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       timeout: Duration.seconds(10),
       memorySize: 256,
@@ -368,7 +368,7 @@ export function onSubscribe(ctx) {
     return new NodejsFunction(this, "DetectLabelsLambda", {
       functionName: `detect-labels-lambda-${uniqueId}`,
       entry: join(import.meta.dirname, "..", "functions", "detect-labels", options.entry),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       timeout: options.timeout,
       memorySize: 512,

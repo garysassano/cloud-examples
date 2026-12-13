@@ -26,7 +26,7 @@ export class MyStack extends Stack {
       functionName: "otel-hello-lambda",
       entry: join(import.meta.dirname, "../functions/hello", "index.ts"),
       layers: [otelCollectorLayer, otelNodeLayer],
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       timeout: Duration.minutes(1),
       memorySize: 1024,

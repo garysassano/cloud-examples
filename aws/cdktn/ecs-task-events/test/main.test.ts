@@ -62,9 +62,9 @@ describe("MyStack", () => {
     const pkg = data["node-lambda-packager_package"].TaggerPackage;
     const fn = resource.aws_lambda_function.Tagger;
 
-    expect(pkg.args).toContain("--target=node24");
+    expect(pkg.args).toContain("--target=node26");
     expect(pkg.entrypoint).toMatch(/src\/functions\/tagger\/index\.ts$/);
-    expect(fn).toMatchObject({ runtime: "nodejs24.x", architectures: ["arm64"] });
+    expect(fn).toMatchObject({ runtime: "nodejs26.x", architectures: ["arm64"] });
     expect(fn.logging_config).toMatchObject({ log_format: "JSON", system_log_level: "WARN" });
   });
 });

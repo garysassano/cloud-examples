@@ -1,4 +1,4 @@
-FROM public.ecr.aws/lambda/python:3.14
+FROM public.ecr.aws/lambda/python:3.15
 
 # A real import workload: thousands of small files and several large shared libraries.
 RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu torch

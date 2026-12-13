@@ -7,20 +7,20 @@ settings:
 catalogs:
   default:
     '@aws-cdk/aws-apprunner-alpha':
-      specifier: 2.275.0-alpha.0
-      version: 2.275.0-alpha.0
+      specifier: 2.279.0-alpha.0
+      version: 2.279.0-alpha.0
     '@aws-cdk/aws-lambda-python-alpha':
-      specifier: 2.275.0-alpha.0
-      version: 2.275.0-alpha.0
+      specifier: 2.279.0-alpha.0
+      version: 2.279.0-alpha.0
     '@aws-cdk/aws-pipes-alpha':
-      specifier: 2.275.0-alpha.0
-      version: 2.275.0-alpha.0
+      specifier: 2.279.0-alpha.0
+      version: 2.279.0-alpha.0
     '@aws-cdk/aws-pipes-sources-alpha':
-      specifier: 2.275.0-alpha.0
-      version: 2.275.0-alpha.0
+      specifier: 2.279.0-alpha.0
+      version: 2.279.0-alpha.0
     '@aws-cdk/aws-pipes-targets-alpha':
-      specifier: 2.275.0-alpha.0
-      version: 2.275.0-alpha.0
+      specifier: 2.279.0-alpha.0
+      version: 2.279.0-alpha.0
     '@aws-lambda-powertools/event-handler':
       specifier: ^2.35.0
       version: 2.35.0
@@ -118,11 +118,11 @@ catalogs:
       specifier: ^26.6.4
       version: 26.6.4
     aws-cdk:
-      specifier: ^2.1146.1
-      version: 2.1146.1
+      specifier: ^2.1150.0
+      version: 2.1150.0
     aws-cdk-lib:
-      specifier: ^2.275.0
-      version: 2.275.0
+      specifier: ^2.279.0
+      version: 2.279.0
     cargo-lambda-cdk:
       specifier: ^0.0.36
       version: 0.0.36
@@ -174,10 +174,10 @@ importers:
     dependencies:
       '@open-constructs/aws-cdk':
         specifier: ^0.2.0
-        version: 0.2.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 0.2.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -193,7 +193,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -208,7 +208,7 @@ importers:
         version: 3.1161.0
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -224,7 +224,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -254,7 +254,7 @@ importers:
         version: 8.10.164
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -267,7 +267,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -310,7 +310,7 @@ importers:
         version: 3.1169.0
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -326,7 +326,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -380,7 +380,7 @@ importers:
         version: 8.10.164
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -396,7 +396,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -466,10 +466,10 @@ importers:
     dependencies:
       '@aws-cdk/aws-apprunner-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -482,7 +482,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -494,7 +494,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -507,7 +507,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -522,16 +522,16 @@ importers:
     dependencies:
       '@aws-cdk/aws-pipes-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       '@aws-cdk/aws-pipes-sources-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       '@aws-cdk/aws-pipes-targets-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -544,7 +544,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -636,7 +636,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -649,7 +649,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -709,7 +709,7 @@ importers:
         version: 4.2.4
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -722,7 +722,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -743,7 +743,7 @@ importers:
         version: 2.35.0(@aws-lambda-powertools/jmespath@2.35.0)(@middy/core@7.9.2)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -759,7 +759,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -774,7 +774,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -799,7 +799,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -811,7 +811,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -824,7 +824,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -836,7 +836,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -849,7 +849,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -885,7 +885,7 @@ importers:
         version: 3.1148.0(@aws-sdk/client-dynamodb@3.1148.0)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -901,7 +901,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -916,7 +916,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -929,7 +929,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -974,7 +974,7 @@ importers:
         version: 8.10.164
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -987,7 +987,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1005,10 +1005,10 @@ importers:
     dependencies:
       '@aws-cdk/aws-lambda-python-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1021,7 +1021,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -1039,7 +1039,7 @@ importers:
         version: 2.4.0
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1055,7 +1055,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1079,10 +1079,10 @@ importers:
         version: 8.10.164
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       cargo-lambda-cdk:
         specifier: 'catalog:'
-        version: 0.0.36(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 0.0.36(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1098,7 +1098,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1113,7 +1113,7 @@ importers:
     dependencies:
       '@aws-cdk/aws-lambda-python-alpha':
         specifier: 'catalog:'
-        version: 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       '@dev7a/lambda-otel-lite':
         specifier: 'catalog:'
         version: 0.16.3(@opentelemetry/otlp-transformer@0.222.0(@opentelemetry/api@1.9.1))
@@ -1131,10 +1131,10 @@ importers:
         version: 8.10.164
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       cargo-lambda-cdk:
         specifier: 'catalog:'
-        version: 0.0.36(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
+        version: 0.0.36(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1150,7 +1150,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1165,7 +1165,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1178,7 +1178,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2
@@ -1196,7 +1196,7 @@ importers:
     dependencies:
       aws-cdk-lib:
         specifier: 'catalog:'
-        version: 2.275.0(constructs@10.8.1)
+        version: 2.279.0(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1
@@ -1227,7 +1227,7 @@ importers:
         version: 26.6.4
       aws-cdk:
         specifier: 'catalog:'
-        version: 2.1146.1
+        version: 2.1150.0
       tsx:
         specifier: 'catalog:'
         version: 4.23.15
@@ -1753,51 +1753,51 @@ packages:
   '@anthropic-ai/sdk@0.39.0':
     resolution: {integrity: sha512-eMyDIPRZbt1CCLErRCi3exlAvNkBtRe+kW5vvJyef93PmNr/clstYgHhtvmkxN82nlKgzyGPCyGxrm0JQ1ZIdg==}
 
-  '@aws-cdk/asset-awscli-v1@2.2.292':
-    resolution: {integrity: sha512-d4aMFsAFj19FtxVyw8IzlUKv5Zu4sIvgnEjI2IU6IWBJgVbJ4aFnadANqYa+6MwB1CQbGOg0jh8WE77M+Nb/9A==}
+  '@aws-cdk/asset-awscli-v1@2.2.298':
+    resolution: {integrity: sha512-RdZtjdGvEU2LXxjtXWKpWgaacFELzUzr/dLv+a7CdlfVqEtieDPDJi29XhxRlNkLk0pKt3N23dBFLE1ELZkbLA==}
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3':
     resolution: {integrity: sha512-98We1QWfin9vtuuQtNFhIIAEWb8CreyYTAP0Vn8HqSBoNiFJM9nZgifJeQawT9Wq0NX1HCNFlxCyTccIrK1PSA==}
 
-  '@aws-cdk/aws-apprunner-alpha@2.275.0-alpha.0':
-    resolution: {integrity: sha512-aI6jipLYH0RlyN+pXynXImtnLWWGegXeY0MY11S2gz+BKtGB4gLT/RwNoVuEDSX198thb5oww1DOXnNpZJHQRw==}
+  '@aws-cdk/aws-apprunner-alpha@2.279.0-alpha.0':
+    resolution: {integrity: sha512-e1QPU1HNxcCVRrishAzzcOZWdmTZiznimmog4d/bF1gT13R8H9vKbkyGuquW6BkEn4TZKjC81EZUM11r73eQyQ==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
-      aws-cdk-lib: ^2.275.0
+      aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
-  '@aws-cdk/aws-lambda-python-alpha@2.275.0-alpha.0':
-    resolution: {integrity: sha512-dKgtyG3HPyOAI1tNB1/eBKDfUYgm5vMN+yf6iLrx8fIQduC1eGwxvI2tLgkplcfi6G/onYA7SJov31uZRZbBDA==}
+  '@aws-cdk/aws-lambda-python-alpha@2.279.0-alpha.0':
+    resolution: {integrity: sha512-mKrbxBZd2JivmMfCsl3Ql71xftIZD4NIDXYC8cneXPbnpr2wmlGJ4RXuw70Ha3owXBBzuP1N9Ywz5Q1i0hGPGg==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
-      aws-cdk-lib: ^2.275.0
+      aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
-  '@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0':
-    resolution: {integrity: sha512-9cPgmD6sarofhrKOTk7S41w3woZB+41FOrOdoi3Ug3TX/XY0XCglc1nTCtCzJ8omdjbyamoo3lJx7DCMrKdY9A==}
+  '@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0':
+    resolution: {integrity: sha512-tkM2kYntgsmAN/N9shxHydIQM+te6fPri4QcJcxTqaaZDvaQVwFTE9k6CZTbtUhNA0UtlEEkA4MteC8Rihs/dg==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
-      aws-cdk-lib: ^2.275.0
+      aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
-  '@aws-cdk/aws-pipes-sources-alpha@2.275.0-alpha.0':
-    resolution: {integrity: sha512-QezGxrPGhaqKDW/KnlXtF9Airi9oWMgUZBfOfXsKakqHM+V6KG6puod5pBeHXMW1PchldZOfmzt00hadmcG9Kw==}
+  '@aws-cdk/aws-pipes-sources-alpha@2.279.0-alpha.0':
+    resolution: {integrity: sha512-XvnMd3VTnhD+vENH1vh3mfAdASesefY420E4Tr1t/IN43KT79XJ01w943keksVrHFgnwSqSIYkQZz2/6MEzc/Q==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
-      '@aws-cdk/aws-pipes-alpha': 2.275.0-alpha.0
-      aws-cdk-lib: ^2.275.0
+      '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0
+      aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
-  '@aws-cdk/aws-pipes-targets-alpha@2.275.0-alpha.0':
-    resolution: {integrity: sha512-9gmGbUBJvokOF7HgB40yOCehfXgX/DepjP3cKjCbvLD/PEGVTHHBiojMVzKZHO54EyolUBFAA8io+wC+tf9e4A==}
+  '@aws-cdk/aws-pipes-targets-alpha@2.279.0-alpha.0':
+    resolution: {integrity: sha512-1sF9nX/Fs7Tcpy+iVMywX01lMtBfAcVTN2AUAGlvG3HEmrZ0s2mxW+XlM1FtGlTBCLauCoEKkASASF7RCO6arw==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
-      '@aws-cdk/aws-pipes-alpha': 2.275.0-alpha.0
-      aws-cdk-lib: ^2.275.0
+      '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0
+      aws-cdk-lib: ^2.279.0
       constructs: ^10.5.0
 
-  '@aws-cdk/cloud-assembly-schema@55.2.0':
-    resolution: {integrity: sha512-DHfYrZdyJZwWlI5sOK97X7SDc5Ow+uH3w3/qnB/ZYtY530lEsLObOoq/Z8BcJM6bAwJI6ozIgg9VYg2ot+A1jQ==}
+  '@aws-cdk/cloud-assembly-schema@55.7.0':
+    resolution: {integrity: sha512-sgGkFDggs9mKQgUrpnMgCDq/suZ6mVpT1925rpemR1M8wempVtVtbT6WeEWsS15jZoxKY9a9xqSQbyG+BdT5aA==}
     engines: {node: '>= 18.0.0'}
     bundledDependencies:
       - jsonschema
@@ -3778,8 +3778,8 @@ packages:
     resolution: {integrity: sha512-wvUjBtSGN7+7SjNpq/9M2Tg350UZD3q62IFZLbRAR1bSMlCo1ZaeW+BJ+D090e4hIIZLBcTDWe4Mh4jvUDajzQ==}
     engines: {node: '>= 0.4'}
 
-  aws-cdk-lib@2.275.0:
-    resolution: {integrity: sha512-Gjj1tM3dQedhsI7MdwMvULF1PzgEO/zX0KFHU9xwZskkSL9057IZB4fJWm9nL+aaNU3TU+lNt8uB6d8QcZtUpQ==}
+  aws-cdk-lib@2.279.0:
+    resolution: {integrity: sha512-beYzen9rzw7GAtLypYJAC3jEGlH9jLtI0bx/dHt2EP74nZhvd3dJGSsUGSfxYRPzMo1ZngxMQKQEd/7/opUDNg==}
     engines: {node: '>= 20.0.0'}
     peerDependencies:
       constructs: ^10.5.0
@@ -3797,9 +3797,9 @@ packages:
       - yaml
       - mime-types
 
-  aws-cdk@2.1146.1:
-    resolution: {integrity: sha512-Sb3RHuPt8yLP4BPFNl+D2li5wI9h4UL/+NYVq8FCxmDfUJwayzEOc/Tgb4wcixB8naOmPOLzhWkdbFx17tuhSg==}
-    engines: {node: '>= 18.0.0'}
+  aws-cdk@2.1150.0:
+    resolution: {integrity: sha512-As5zs8aeIaBmrX3vFroo1C+oKVAPL0fAmupF9A1uc3oBiRPArQbkdTEEnc6ojcpHx0f7J4U/xKO9nqgV1+l6fQ==}
+    engines: {node: '>= 22.0.0'}
     hasBin: true
 
   balanced-match@4.0.4:
@@ -5799,38 +5799,38 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
-  '@aws-cdk/asset-awscli-v1@2.2.292': {}
+  '@aws-cdk/asset-awscli-v1@2.2.298': {}
 
   '@aws-cdk/asset-node-proxy-agent-v6@2.1.3': {}
 
-  '@aws-cdk/aws-apprunner-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk/aws-apprunner-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
-  '@aws-cdk/aws-lambda-python-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk/aws-lambda-python-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
-  '@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
-  '@aws-cdk/aws-pipes-sources-alpha@2.275.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk/aws-pipes-sources-alpha@2.279.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      '@aws-cdk/aws-pipes-alpha': 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
-  '@aws-cdk/aws-pipes-targets-alpha@2.275.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@aws-cdk/aws-pipes-targets-alpha@2.279.0-alpha.0(@aws-cdk/aws-pipes-alpha@2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1))(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      '@aws-cdk/aws-pipes-alpha': 2.275.0-alpha.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      '@aws-cdk/aws-pipes-alpha': 2.279.0-alpha.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
-  '@aws-cdk/cloud-assembly-schema@55.2.0': {}
+  '@aws-cdk/cloud-assembly-schema@55.7.0': {}
 
   '@aws-crypto/sha256-js@5.2.0':
     dependencies:
@@ -7148,9 +7148,9 @@ snapshots:
       '@nodelib/fs.scandir': 2.1.5
       fastq: 1.20.3
 
-  '@open-constructs/aws-cdk@0.2.0(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1)':
+  '@open-constructs/aws-cdk@0.2.0(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)':
     dependencies:
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
   '@opentelemetry/api-logs@0.220.0':
@@ -7841,14 +7841,14 @@ snapshots:
     dependencies:
       possible-typed-array-names: 1.1.0
 
-  aws-cdk-lib@2.275.0(constructs@10.8.1):
+  aws-cdk-lib@2.279.0(constructs@10.8.1):
     dependencies:
-      '@aws-cdk/asset-awscli-v1': 2.2.292
+      '@aws-cdk/asset-awscli-v1': 2.2.298
       '@aws-cdk/asset-node-proxy-agent-v6': 2.1.3
-      '@aws-cdk/cloud-assembly-schema': 55.2.0
+      '@aws-cdk/cloud-assembly-schema': 55.7.0
       constructs: 10.8.1
 
-  aws-cdk@2.1146.1: {}
+  aws-cdk@2.1150.0: {}
 
   balanced-match@4.0.4: {}
 
@@ -7908,9 +7908,9 @@ snapshots:
 
   camelcase@6.3.0: {}
 
-  cargo-lambda-cdk@0.0.36(aws-cdk-lib@2.275.0(constructs@10.8.1))(constructs@10.8.1):
+  cargo-lambda-cdk@0.0.36(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1):
     dependencies:
-      aws-cdk-lib: 2.275.0(constructs@10.8.1)
+      aws-cdk-lib: 2.279.0(constructs@10.8.1)
       constructs: 10.8.1
 
   case@1.6.3: {}

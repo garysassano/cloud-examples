@@ -14,7 +14,7 @@ export class MyStack extends Stack {
     const eventsFunction = new NodejsFunction(this, "EventsFunction", {
       functionName: "events-function",
       entry: join(import.meta.dirname, "../functions/events", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 256,
       timeout: Duration.seconds(10),

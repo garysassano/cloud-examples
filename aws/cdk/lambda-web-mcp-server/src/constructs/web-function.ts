@@ -108,7 +108,7 @@ export class WebFunction extends Construct {
       bundle: true,
       platform: "node",
       format: "esm",
-      target: "node24",
+      target: "node26",
       mainFields: ["module", "main"],
       minify: true,
       sourcemap: true,
@@ -135,7 +135,7 @@ export class WebFunction extends Construct {
             versionId: Fn.select(0, code.objectVersionIds),
           },
         },
-        runtimeConfig: { runtime: "nodejs24.x" },
+        runtimeConfig: { runtime: "nodejs26.x" },
       },
       serviceConfig: {
         executionRoleArn: this.role.roleArn,

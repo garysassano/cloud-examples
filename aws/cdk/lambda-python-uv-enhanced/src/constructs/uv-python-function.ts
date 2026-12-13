@@ -30,7 +30,7 @@ export interface UvPythonFunctionProps extends FunctionOptions {
   readonly entry: string;
   /** Handler in `module.function` form, importable from the installed project. */
   readonly handler: string;
-  /** @default Runtime.PYTHON_3_14 */
+  /** @default Runtime.PYTHON_3_15 */
   readonly runtime?: Runtime;
   /** @default Architecture.ARM_64 */
   readonly architecture?: Architecture;
@@ -53,7 +53,7 @@ export class UvPythonFunction extends LambdaFunction {
       entry,
       compileBytecode = true,
       uvVersion = DEFAULT_UV_VERSION,
-      runtime = Runtime.PYTHON_3_14,
+      runtime = Runtime.PYTHON_3_15,
       architecture = Architecture.ARM_64,
       ...functionProps
     } = props;

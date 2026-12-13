@@ -14,7 +14,7 @@ export class MyStack extends Stack {
     new NodejsFunction(this, "OtelHelloLambda", {
       functionName: "otel-hello-lambda",
       entry: join(import.meta.dirname, "../functions/hello", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       timeout: Duration.seconds(1),
       memorySize: 1024,
