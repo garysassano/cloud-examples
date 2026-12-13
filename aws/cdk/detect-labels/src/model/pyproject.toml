@@ -1,7 +1,7 @@
 [project]
 name = "detect-labels-model"
 version = "0.0.0"
-requires-python = ">=3.13,<3.14"
+requires-python = ">=3.15,<3.16"
 dependencies = [
   "boto3==1.43.120",
   "pillow==13.0.0",

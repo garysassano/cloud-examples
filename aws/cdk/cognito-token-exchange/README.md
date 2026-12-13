@@ -146,4 +146,4 @@ This removes every stack resource, including the user pool with its users and do
 - Orders API (HTTP API)
   - `GET /orders` uses a JWT authorizer whose audience is `orders`, which only exchanged tokens carry as `aud`, and requires the scope `orders/read`.
   - The [orders function](./src/functions/orders/index.ts) returns sample orders with the user's `sub` and the actor's `sub`. API Gateway passes nested claims such as `act` to the function as flattened strings, so it reads them from the verified token instead.
-- Functions run on Node.js 24 on Arm with JSON logs, and the stack owns their log groups.
+- Functions run on Node.js 26 on Arm with JSON logs, and the stack owns their log groups.

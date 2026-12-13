@@ -17,7 +17,7 @@ const entry = join(import.meta.dirname, "../functions/app");
 // construct's bundling image.
 const uvVersion = "0.13.0";
 const shared = {
-  runtime: Runtime.PYTHON_3_14,
+  runtime: Runtime.PYTHON_3_15,
   architecture: Architecture.ARM_64,
   memorySize: 512,
   timeout: Duration.seconds(10),

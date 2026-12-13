@@ -16,7 +16,7 @@ export class LambdaStack extends Stack {
     const crossHelloLambda = new NodejsFunction(this, `CrossHelloLambda`, {
       functionName: `cross-hello-lambda`,
       entry: join(import.meta.dirname, "../functions/cross-hello", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 1024,
       timeout: Duration.minutes(1),

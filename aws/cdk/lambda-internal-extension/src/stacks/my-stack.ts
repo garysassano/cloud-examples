@@ -8,14 +8,7 @@ import {
   Role,
   ServicePrincipal,
 } from "aws-cdk-lib/aws-iam";
-import {
-  Code,
-  Function,
-  LayerVersion,
-  LoggingFormat,
-  Runtime,
-  RuntimeFamily,
-} from "aws-cdk-lib/aws-lambda";
+import { Code, Function, LayerVersion, LoggingFormat, Runtime } from "aws-cdk-lib/aws-lambda";
 import { StringListParameter } from "aws-cdk-lib/aws-ssm";
 import {
   CfnDeletionPolicy,
@@ -26,9 +19,6 @@ import {
 } from "aws-cdk-lib/core";
 import type { Construct } from "constructs";
 import { getMaintenanceWindow } from "../utils/maintenance-window.js";
-
-// Public preview runtime; aws-cdk-lib has no Runtime.PYTHON_3_15 constant yet.
-const PYTHON_3_15 = new Runtime("python3.15", RuntimeFamily.PYTHON);
 
 export class MyStack extends Stack {
   constructor(scope: Construct, id: string, props: StackProps = {}) {
@@ -58,7 +48,7 @@ export class MyStack extends Stack {
       code: Code.fromAsset(join(import.meta.dirname, "../layers/maintenance-window"), {
         exclude: ["**/__pycache__"],
       }),
-      compatibleRuntimes: [PYTHON_3_15],
+      compatibleRuntimes: [Runtime.PYTHON_3_15],
       removalPolicy: RemovalPolicy.DESTROY,
     });
 
@@ -95,7 +85,7 @@ export class MyStack extends Stack {
       description: "Returns the current time, behind the maintenance-window gate",
       code: Code.fromAsset(join(import.meta.dirname, "../functions/current-time")),
       handler: "index.handler",
-      runtime: PYTHON_3_15,
+      runtime: Runtime.PYTHON_3_15,
       role: currentTimeRole,
       // The gate's SDK calls take at most about 6 seconds before failing open.
       timeout: Duration.seconds(15),

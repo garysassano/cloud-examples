@@ -2,8 +2,6 @@
 
 CDK app that deploys a Lambda internal extension to modify the standard behaviour of AWS Lambda.
 
-The `current-time` function runs on the `python3.15` [preview runtime](https://aws.amazon.com/blogs/compute/introducing-public-preview-runtimes-on-aws-lambda-starting-with-node-js-26-and-python-3-15/), which is not covered by the Lambda SLA and should not be used for production workloads.
-
 ## Prerequisites
 
 - **_AWS:_**

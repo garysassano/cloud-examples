@@ -95,7 +95,7 @@ This removes every stack resource, including the code bucket with every version 
 ## Application Details
 
 - `lambda-web-mcp-server` (endpoint auth: `IamAuth`)
-  - A Node.js 24 Web Function with a 5-minute request timeout. Its `live` endpoint is a `HomeRegion` endpoint that sends all traffic to the latest revision.
+  - A Node.js 26 Web Function with a 5-minute request timeout. Its `live` endpoint is a `HomeRegion` endpoint that sends all traffic to the latest revision.
   - The [server](./src/functions/mcp-server/index.ts) answers `POST /mcp` with server-sent events, so progress notifications reach the client before the result. `GET` and `DELETE`, which serve MCP sessions, return `405`, and other paths return `404`.
   - Tools:
     - `get_environment` - Reports the ID, Region, age, requests served, and requests in flight of the execution environment that served the call.

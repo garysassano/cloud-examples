@@ -107,7 +107,7 @@ describe("MyStack", () => {
     expect(revision.function_name).toBe(
       ref("awscc_lambda_web_function", fn.address, "function_name"),
     );
-    expect(revision.build_config.runtime_config.runtime).toBe("nodejs24.x");
+    expect(revision.build_config.runtime_config.runtime).toBe("nodejs26.x");
     expect(revision.build_config.code_config.s3_object.version_id).toBe(
       ref("aws_s3_object", code.address, "version_id"),
     );

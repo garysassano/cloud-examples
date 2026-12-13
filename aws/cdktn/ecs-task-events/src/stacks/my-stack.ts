@@ -153,7 +153,7 @@ export class MyStack extends TerraformStack {
         "--minify",
         "--sourcemap",
         "--platform=node",
-        "--target=node24",
+        "--target=node26",
         // Pin the function's tsconfig; esbuild otherwise walks up to the app's.
         `--tsconfig=${join(taggerDir, "tsconfig.json")}`,
       ],
@@ -165,7 +165,7 @@ export class MyStack extends TerraformStack {
       functionName: `${name}-tagger`,
       description: "Slims ECS task error events and adds the task definition's tags",
       role: taggerRole.arn,
-      runtime: "nodejs24.x",
+      runtime: "nodejs26.x",
       architectures: ["arm64"],
       memorySize: 256,
       timeout: 10,

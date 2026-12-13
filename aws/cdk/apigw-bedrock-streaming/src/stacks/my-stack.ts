@@ -40,7 +40,7 @@ export class MyStack extends Stack {
     const bedrockStreamingFunction = new NodejsFunction(this, "BedrockStreamingFunction", {
       functionName: "bedrock-streaming-function",
       entry: join(import.meta.dirname, "../functions/bedrock-streaming", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 512,
       timeout: STREAM_TIMEOUT,

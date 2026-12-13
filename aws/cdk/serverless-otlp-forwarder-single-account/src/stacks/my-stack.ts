@@ -126,7 +126,7 @@ export class MyStack extends Stack {
     const clientNode = new NodejsFunction(this, "ClientNode", {
       functionName: "client-node",
       entry: join(import.meta.dirname, "../functions/client-node", "index.ts"),
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 1024,
       timeout: Duration.minutes(1),
@@ -154,7 +154,7 @@ export class MyStack extends Stack {
       entry: join(import.meta.dirname, "../functions/client-python"),
       index: "index.py",
       handler: "handler",
-      runtime: Runtime.PYTHON_3_14,
+      runtime: Runtime.PYTHON_3_15,
       architecture: Architecture.ARM_64,
       memorySize: 1024,
       timeout: Duration.minutes(1),

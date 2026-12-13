@@ -1,6 +1,6 @@
 # Build stage: pnpm's official image, with Node pinned to the runtime's major.
 FROM ghcr.io/pnpm/pnpm:12 AS build
-RUN pnpm runtime set node 24 -g
+RUN pnpm runtime set node 26 -g
 WORKDIR /app
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN --mount=type=cache,id=pnpm,target=/var/cache/pnpm \
@@ -10,7 +10,7 @@ COPY . .
 RUN pnpm build
 
 # Runtime stage: Node plus the Lambda Web Adapter extension, no node_modules.
-FROM public.ecr.aws/docker/library/node:24-slim
+FROM public.ecr.aws/docker/library/node:26-slim
 COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
 WORKDIR /app
 COPY --from=build /app/dist/index.mjs /app/dist/index.mjs.map ./
