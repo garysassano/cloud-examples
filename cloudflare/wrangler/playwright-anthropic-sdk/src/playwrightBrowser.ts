@@ -358,6 +358,7 @@ export class PlaywrightBrowser extends BetaAbstractBrowserToolset20260801 {
     _ctx: BetaToolsetCallContext,
     input: BetaBrowserGetPageTextInput,
   ): Promise<string> {
+    // biome-ignore lint/performance/useDomNodeTextContent: the agent reads the page as rendered, like a user would.
     return this.#page(input.tab_id).locator("body").innerText();
   }
 
