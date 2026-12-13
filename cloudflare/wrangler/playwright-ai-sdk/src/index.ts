@@ -1,6 +1,6 @@
 import { type Browser, launch } from "@cloudflare/playwright";
+import { createAI } from "agents/models/ai-sdk";
 import { generateText, hasToolCall, isStepCount, tool } from "ai";
-import { createWorkersAI } from "workers-ai-provider";
 import { z } from "zod";
 import { browserTools } from "./browserTools";
 
@@ -61,7 +61,7 @@ export default {
       });
 
       const result = await generateText({
-        model: createWorkersAI({ binding: env.AI })(MODEL, { reasoning_effort: REASONING_EFFORT }),
+        model: createAI({ binding: env.AI })(MODEL, { reasoningEffort: REASONING_EFFORT }),
         prompt: TASK,
         tools: {
           ...browserTools(page),

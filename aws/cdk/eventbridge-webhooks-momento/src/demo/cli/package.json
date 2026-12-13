@@ -13,7 +13,7 @@
   "dependencies": {
     "@aws-sdk/client-dynamodb": "catalog:",
     "@aws-sdk/lib-dynamodb": "catalog:",
-    "@gomomento/sdk": "^1.118.1"
+    "@gomomento/sdk": "^1.119.0"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

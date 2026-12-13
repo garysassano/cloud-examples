@@ -3,11 +3,11 @@ name = "detect-labels-model"
 version = "0.0.0"
 requires-python = ">=3.15,<3.16"
 dependencies = [
-  "boto3==1.43.120",
+  "boto3==1.44.22",
   "pillow==13.0.0",
-  "torch==2.14.1",
-  "torchvision==0.29.1",
-  "transformers==5.21.0",
+  "torch==2.15.0",
+  "torchvision==0.29.2",
+  "transformers==5.27.0",
 ]
 
 [tool.uv]

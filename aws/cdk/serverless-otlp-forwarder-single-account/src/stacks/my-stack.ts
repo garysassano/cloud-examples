@@ -160,7 +160,7 @@ export class MyStack extends Stack {
       timeout: Duration.minutes(1),
       loggingFormat: LoggingFormat.JSON,
       bundling: {
-        buildArgs: { UV_VERSION: "0.13.0" },
+        buildArgs: { UV_VERSION: "0.13.14" },
         assetExcludes: [".venv"],
       },
       environment: {
