@@ -73,7 +73,7 @@ With `-c ingress=all` the app includes both stacks, so this removes whichever yo
    - Each service has a gateway connector that names its container port `web`. When the service deploys, ECS acts with the gateway's infrastructure role, which carries the AWS managed policy `AmazonECSInfrastructureRoleForGatewayHostSharedALB`.
 
 5. **Creating the ingress**
-   - For the first service that connects, ECS creates the load balancer, its HTTPS listener and its security group. For each service it creates a gateway route: a random hostname, an ACM certificate for it, a host-header listener rule and a target group with the connector's health check. The stack then reads each route's URL with `ecs:ListGatewayRoutes` and `ecs:DescribeGatewayRoute`.
+   - For the first service that connects, ECS creates the load balancer, its HTTPS listener and its security group. For each service it creates a gateway route: a random hostname, an ACM certificate for it, a host-header listener rule and a target group with the connector's health check.
 
 ## Application Details
 
