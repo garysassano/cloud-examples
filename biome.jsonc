@@ -39,6 +39,11 @@
   "linter": {
     "enabled": true,
     "rules": {
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "useAwaitThenable": "error"
+      },
       "preset": "recommended",
       "suspicious": {
         "noShadowRestrictedNames": "off"
