@@ -82,7 +82,7 @@ overrides:
   # cdktn-cli 0.25.1, still the latest, asks for glob ^13 through @cdktn/hcl2cdk and
   # @cdktn/provider-generator, and glob 13 has no fix for GHSA-3g3m-2fjr-6pw4. glob 14
   # brings minimatch 11, which fixes GHSA-g3hv-75wg-m249. Drop this once cdktn allows glob 14.
-  glob: ^14.0.3
+  glob: ^14.0.6
 
 peerDependencyRules:
   allowedVersions:
