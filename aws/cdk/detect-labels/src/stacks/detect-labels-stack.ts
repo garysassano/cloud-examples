@@ -128,6 +128,7 @@ export class DetectLabelsStack extends Stack {
       },
     });
     const subscribeKey = eventApi.apiKeys.SubscribeKey;
+    if (!subscribeKey) throw new Error("The Event API has no SubscribeKey");
 
     // The API key is public, so the unguessable upload ID in the channel name is what keeps a
     // result private. This handler only lets a client subscribe to one exact `/results/<uploadId>`

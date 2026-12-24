@@ -255,9 +255,11 @@ async function runLmiColdStart(variant: string): Promise<Sample> {
 function summarize(variant: string, samples: Sample[]) {
   const byReady = samples.toSorted((a, b) => a.ready - b.ready);
   const run = byReady[(byReady.length - 1) >> 1];
+  const fastest = byReady[0];
+  if (!run || !fastest) throw new Error(`${variant} has no runs`);
   const row: Record<string, string> = { variant };
   for (const [phase, value] of Object.entries(run)) row[phase] = value.toFixed(1);
-  row.range = `${byReady[0].ready.toFixed(1)}-${byReady.at(-1)?.ready.toFixed(1)}`;
+  row.range = `${fastest.ready.toFixed(1)}-${byReady.at(-1)?.ready.toFixed(1)}`;
   return row;
 }
 

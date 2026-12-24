@@ -261,12 +261,13 @@ export class PlaywrightBrowser extends BetaAbstractBrowserToolset20260801 {
   ): Promise<void> {
     const page = this.#page(input.tab_id);
     const px = (input.scroll_amount ?? 3) * NOTCH_PX;
-    const [dx, dy] = {
+    const deltas = {
       up: [0, -px],
       down: [0, px],
       left: [-px, 0],
       right: [px, 0],
-    }[input.scroll_direction];
+    } satisfies Record<string, [number, number]>;
+    const [dx, dy] = deltas[input.scroll_direction];
     await page.mouse.move(input.target.x, input.target.y);
     await page.mouse.wheel(dx, dy);
   }
@@ -324,8 +325,10 @@ export class PlaywrightBrowser extends BetaAbstractBrowserToolset20260801 {
 
     if (input.ref) {
       const start = lines.findIndex((line) => line.includes(`[${input.ref}]`));
-      if (start < 0) throw new ToolError(`${input.ref} is not on the page; read the page again`);
-      const rootIndent = indentOf(lines[start]);
+      const root = lines[start];
+      if (root === undefined)
+        throw new ToolError(`${input.ref} is not on the page; read the page again`);
+      const rootIndent = indentOf(root);
       const end = lines.findIndex((line, i) => i > start && indentOf(line) <= rootIndent);
       lines = lines.slice(start, end < 0 ? undefined : end);
     }
@@ -358,7 +361,7 @@ export class PlaywrightBrowser extends BetaAbstractBrowserToolset20260801 {
     _ctx: BetaToolsetCallContext,
     input: BetaBrowserGetPageTextInput,
   ): Promise<string> {
-    // biome-ignore lint/performance/useDomNodeTextContent: the agent reads the page as rendered, like a user would.
+    // The agent reads the page as rendered, like a user would.
     return this.#page(input.tab_id).locator("body").innerText();
   }
 

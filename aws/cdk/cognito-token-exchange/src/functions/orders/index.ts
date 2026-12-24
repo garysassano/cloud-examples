@@ -11,7 +11,7 @@ export const handler = async (
 ): Promise<APIGatewayProxyResultV2> => {
   // API Gateway flattens nested claims such as `act` into strings, so read them from the token.
   const token = event.headers.authorization?.replace(/^Bearer /i, "") as string;
-  const { sub, act } = JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString());
+  const { sub, act } = JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString());
   return {
     statusCode: 200,
     headers: { "content-type": "application/json" },

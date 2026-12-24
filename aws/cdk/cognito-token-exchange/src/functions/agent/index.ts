@@ -37,7 +37,9 @@ interface TokenResponse {
 }
 
 // Both grants go to the token endpoint, authenticated as the agent client (client_secret_basic).
-async function requestToken(params: Record<string, string>): Promise<TokenResponse> {
+async function requestToken(
+  params: Record<string, string> & { grant_type: string },
+): Promise<TokenResponse> {
   const response = await fetch(TOKEN_ENDPOINT, {
     method: "POST",
     headers: {
@@ -65,7 +67,7 @@ async function actorToken(): Promise<string> {
 
 // For the response only: API Gateway verifies the token when the orders API receives it.
 function decodeClaims(token: string): Record<string, unknown> {
-  return JSON.parse(Buffer.from(token.split(".")[1], "base64url").toString());
+  return JSON.parse(Buffer.from(token.split(".")[1] ?? "", "base64url").toString());
 }
 
 function json(statusCode: number, body: unknown): APIGatewayProxyResultV2 {

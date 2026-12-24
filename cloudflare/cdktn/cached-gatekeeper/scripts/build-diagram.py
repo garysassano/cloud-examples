@@ -29,7 +29,7 @@ import sys
 SKILL = pathlib.Path.home() / ".agents/skills/cloudflare-diagrams/assets"
 sys.path.insert(0, str(SKILL))
 
-from cfdiagram import LABEL_PX, Diagram, Flow, Node  # noqa: E402
+from cfdiagram import LABEL_PX, Diagram, Flow, Node
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "src/assets"
 GK, CACHE, UP = 0, 1, 2
@@ -37,12 +37,31 @@ GK, CACHE, UP = 0, 1, 2
 
 def nodes():
     return [
-        Node("gk", "workers", "Gatekeeper", "export: default",
-             badge="cache: off", badge_kind="ink"),
-        Node("cache", "cache", "Workers Cache", "canonical URL",
-             badge="cache-tag", badge_kind="cf", dashed=True),
-        Node("up", "workers", "Upstream", "export: Upstream",
-             badge="cache: on", badge_kind="ok"),
+        Node(
+            "gk",
+            "workers",
+            "Gatekeeper",
+            "export: default",
+            badge="cache: off",
+            badge_kind="ink",
+        ),
+        Node(
+            "cache",
+            "cache",
+            "Workers Cache",
+            "canonical URL",
+            badge="cache-tag",
+            badge_kind="cf",
+            dashed=True,
+        ),
+        Node(
+            "up",
+            "workers",
+            "Upstream",
+            "export: Upstream",
+            badge="cache: on",
+            badge_kind="ok",
+        ),
         Node("gh", "github", "GitHub API", inside=False, external=True),
     ]
 
@@ -52,18 +71,39 @@ FLOWS = [
     Flow(CACHE, UP, "MISS only", "1 of 25"),
     Flow(UP, 3, "fetch", "+ token"),
     # A hit returns from the cache without Upstream ever executing.
-    Flow(CACHE, GK, "HIT: Upstream never runs, the token is never touched",
-         route="above", offset=20, dashed=True, tone="ok", annotation=True),
+    Flow(
+        CACHE,
+        GK,
+        "HIT: Upstream never runs, the token is never touched",
+        route="above",
+        offset=20,
+        dashed=True,
+        tone="ok",
+        annotation=True,
+    ),
     # A write purges by tag from inside Upstream, over RPC so it is never cached.
-    Flow(UP, CACHE, "purge by tag, from inside Upstream",
-         route="below", offset=18, dashed=True, annotation=True),
+    Flow(
+        UP,
+        CACHE,
+        "purge by tag, from inside Upstream",
+        route="below",
+        offset=18,
+        dashed=True,
+        annotation=True,
+    ),
 ]
 
 
-
 def build(theme):
-    d = Diagram(nodes(), FLOWS, theme, per_row=4, band_top=34, band_bot=32,
-                boundary_note="Worker cached-gatekeeper: Gatekeeper and Upstream exports")
+    d = Diagram(
+        nodes(),
+        FLOWS,
+        theme,
+        per_row=4,
+        band_top=34,
+        band_bot=32,
+        boundary_note="Worker cached-gatekeeper: Gatekeeper and Upstream exports",
+    )
     d.render()
 
     # Both ways in: the service binding it is designed for, and the explorer.
@@ -76,5 +116,7 @@ for theme in ("light", "dark"):
     d = build(theme)
     path = OUT / f"arch-diagram{'' if theme == 'light' else '-dark'}.svg"
     path.write_text(d.finish())
-    print(f"  {path.name}: {d.W:.0f}x{d.H:.0f} aspect {d.W / d.H:.2f} "
-          f"label {LABEL_PX * 830 / d.W:.1f}px at README width")
+    print(
+        f"  {path.name}: {d.W:.0f}x{d.H:.0f} aspect {d.W / d.H:.2f} "
+        f"label {LABEL_PX * 830 / d.W:.1f}px at README width"
+    )

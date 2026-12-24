@@ -18,6 +18,7 @@ let next = 0;
 const worker = async () => {
   while (next < orders.length) {
     const order = orders[next++];
+    if (!order) break;
     await lambda.send(
       new InvokeCommand({
         FunctionName: FUNCTION_NAME,

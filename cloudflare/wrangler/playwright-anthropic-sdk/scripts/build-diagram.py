@@ -18,9 +18,11 @@ pinned kits, so it takes the neutral globe Octicon used for external services.
 import pathlib
 import sys
 
-sys.path.insert(0, str(pathlib.Path.home() / ".agents/skills/cloudflare-diagrams/assets"))
+sys.path.insert(
+    0, str(pathlib.Path.home() / ".agents/skills/cloudflare-diagrams/assets")
+)
 
-from cfdiagram import render_model  # noqa: E402
+from cfdiagram import render_model
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / "src/assets"
 
@@ -31,20 +33,53 @@ MODEL = {
         "and the Worker performs it with Playwright on a Browser Run session."
     ),
     "nodes": [
-        {"key": "claude", "icon": "globe", "title": "Claude API", "sub": "claude-opus-5-5",
-         "inside": False, "external": True, "position": [0, 0]},
-        {"key": "worker", "icon": "workers", "title": "Workers", "sub": "anthropic-sdk-example",
-         "position": [1, 0]},
-        {"key": "browser", "icon": "browser-run", "title": "Browser Run", "sub": "Headless Chrome",
-         "position": [2, 0]},
-        {"key": "page", "icon": "globe", "title": "Web page", "inside": False, "external": True,
-         "position": [3, 0]},
+        {
+            "key": "claude",
+            "icon": "globe",
+            "title": "Claude API",
+            "sub": "claude-opus-5-5",
+            "inside": False,
+            "external": True,
+            "position": [0, 0],
+        },
+        {
+            "key": "worker",
+            "icon": "workers",
+            "title": "Workers",
+            "sub": "anthropic-sdk-example",
+            "position": [1, 0],
+        },
+        {
+            "key": "browser",
+            "icon": "browser-run",
+            "title": "Browser Run",
+            "sub": "Headless Chrome",
+            "position": [2, 0],
+        },
+        {
+            "key": "page",
+            "icon": "globe",
+            "title": "Web page",
+            "inside": False,
+            "external": True,
+            "position": [3, 0],
+        },
     ],
     "flows": [
-        {"from": "worker", "to": "claude", "label": "browser toolset", "sub": ["calls, results"],
-         "arrow": "both"},
+        {
+            "from": "worker",
+            "to": "claude",
+            "label": "browser toolset",
+            "sub": ["calls, results"],
+            "arrow": "both",
+        },
         {"from": "worker", "to": "browser", "label": "Playwright", "sub": "over CDP"},
-        {"from": "browser", "to": "page", "label": "navigates", "sub": ["read_page, click,", "type"]},
+        {
+            "from": "browser",
+            "to": "page",
+            "label": "navigates",
+            "sub": ["read_page, click,", "type"],
+        },
     ],
 }
 

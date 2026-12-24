@@ -32,7 +32,7 @@ async function readOnlyObject() {
   const listed = await env.LOG_BUCKET.list();
   expect(listed.objects).toHaveLength(1);
 
-  const key = listed.objects[0].key;
+  const key = listed.objects[0]?.key as string;
   const written = await env.LOG_BUCKET.get(key);
   if (!written) throw new Error(`${key} was listed but could not be read`);
 

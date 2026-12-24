@@ -175,11 +175,13 @@ async function wake(FunctionName: string): Promise<{ wake: Wake; servedAt: Date 
 function summarize(variant: Variant, wakes: Wake[], idles: Idle[]) {
   const byReady = wakes.toSorted((a, b) => a.ready - b.ready);
   const run = byReady[(byReady.length - 1) >> 1];
+  const fastest = byReady[0];
+  if (!run || !fastest) throw new Error(`${variant} has no runs`);
   const row: Record<string, string> = { variant };
   for (const [phase, value] of Object.entries(run)) row[phase] = value.toFixed(1);
-  row.range = `${byReady[0].ready.toFixed(1)}-${byReady.at(-1)?.ready.toFixed(1)}`;
+  row.range = `${fastest.ready.toFixed(1)}-${byReady.at(-1)?.ready.toFixed(1)}`;
   const idle = idles.map(({ environment }) => environment).sort((a, b) => a - b);
-  row.idle = idle.length ? `${idle[0].toFixed(0)}-${idle.at(-1)?.toFixed(0)}` : "-";
+  row.idle = idle.length ? `${idle[0]?.toFixed(0)}-${idle.at(-1)?.toFixed(0)}` : "-";
   return row;
 }
 
