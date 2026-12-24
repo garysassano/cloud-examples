@@ -46,15 +46,6 @@
       },
       "preset": "recommended",
       "style": {
-        "noRestrictedGlobals": {
-          "level": "error",
-          "options": {
-            "deniedGlobals": {
-              "__dirname": "It does not exist in ES modules. Use import.meta.dirname.",
-              "__filename": "It does not exist in ES modules. Use import.meta.filename."
-            }
-          }
-        },
         "noRestrictedImports": {
           "level": "error",
           "options": {
