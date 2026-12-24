@@ -45,6 +45,31 @@
         "useAwaitThenable": "error"
       },
       "preset": "recommended",
+      "style": {
+        "noRestrictedGlobals": {
+          "level": "error",
+          "options": {
+            "deniedGlobals": {
+              "__dirname": "It does not exist in ES modules. Use import.meta.dirname.",
+              "__filename": "It does not exist in ES modules. Use import.meta.filename."
+            }
+          }
+        },
+        "noRestrictedImports": {
+          "level": "error",
+          "options": {
+            "paths": {
+              "aws-cdk-lib": "The root loads every service and slows tsc. Import from aws-cdk-lib/core or aws-cdk-lib/aws-<service>."
+            },
+            "patterns": [
+              {
+                "group": ["@cdktn/provider-*", "@cdktn/provider-*/**"],
+                "message": "Pin the provider in terraformProviders in cdktf.json, run pnpm gen and import from .gen/."
+              }
+            ]
+          }
+        }
+      },
       "suspicious": {
         "noShadowRestrictedNames": "off"
       }
