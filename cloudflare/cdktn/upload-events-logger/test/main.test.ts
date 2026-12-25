@@ -20,11 +20,13 @@ describe("MyStack", () => {
     expect(
       Testing.toHaveResourceWithProperties(synthesized, "cloudflare_r2_bucket", {
         name: "upload-bucket",
+        force_destroy: true,
       }),
     ).toBe(true);
     expect(
       Testing.toHaveResourceWithProperties(synthesized, "cloudflare_r2_bucket", {
         name: "log-bucket",
+        force_destroy: true,
       }),
     ).toBe(true);
   });

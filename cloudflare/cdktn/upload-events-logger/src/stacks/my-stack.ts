@@ -37,12 +37,14 @@ export class MyStack extends TerraformStack {
     const uploadBucket = new R2Bucket(this, "UploadBucket", {
       accountId: mainAccountId,
       name: "upload-bucket",
+      forceDestroy: true,
     });
 
     // The Worker writes one JSON file per consumed batch here.
     const logBucket = new R2Bucket(this, "LogBucket", {
       accountId: mainAccountId,
       name: "log-bucket",
+      forceDestroy: true,
     });
 
     //==============================================================================
