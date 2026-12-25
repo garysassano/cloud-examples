@@ -15,7 +15,7 @@ import { UvPythonFunction } from "../constructs/uv-python-function.js";
 const entry = join(import.meta.dirname, "../functions/app");
 // The uv version mise.toml pins, for UvPythonFunction's Docker fallback and the official
 // construct's bundling image.
-const uvVersion = "0.13.0";
+const uvVersion = "0.13.14";
 const shared = {
   runtime: Runtime.PYTHON_3_15,
   architecture: Architecture.ARM_64,

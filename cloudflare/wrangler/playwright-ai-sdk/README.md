@@ -110,7 +110,7 @@ flowchart LR
 | Model calls per run | a few, fixed by the script | one per step, chosen by the model |
 | Predictability | same steps on every run | the model can wander or stop early |
 | Unexpected pages, such as a cookie banner | the run fails unless the script handles them | the model can deal with them first |
-| How the model reaches the browser | Stagehand's own prompts, through `WorkersAIClient` | standard tool calling, through `workers-ai-provider` |
+| How the model reaches the browser | Stagehand's own prompts, through `WorkersAIClient` | standard tool calling, through the Agents SDK's `createAI` |
 | Structured result | `extract({ schema })` | the `report_movie` tool's schema |
 | Dependencies | Stagehand 2.5 and Zod 3, the newest Browser Run supports | current AI SDK and Zod 4 |
 

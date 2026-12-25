@@ -14,7 +14,7 @@ import { type BundlingOptions, DockerImage, type ILocalBundling } from "aws-cdk-
 import type { Construct } from "constructs";
 
 // Matches the uv version mise installs, so both bundling paths install with the same uv.
-const DEFAULT_UV_VERSION = "0.13.0";
+const DEFAULT_UV_VERSION = "0.13.14";
 
 // Lambda's Python 3.12+ runtimes run on Amazon Linux 2023, which ships glibc 2.34.
 const MANYLINUX = "manylinux_2_34";
