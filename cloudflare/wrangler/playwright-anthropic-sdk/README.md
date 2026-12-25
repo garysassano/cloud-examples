@@ -7,7 +7,6 @@ Wrangler app that lets Claude drive a Cloudflare Browser Run session through the
 
 ### Related Apps
 
-- [wrangler/playwright-stagehand](../../wrangler/playwright-stagehand) - Scripts the steps with Stagehand on Workers AI instead of letting Claude drive.
 - [wrangler/playwright-ai-sdk](../../wrangler/playwright-ai-sdk) - Uses a Workers AI model with Vercel AI SDK tools instead of Claude's browser toolset.
 
 ## Architecture Diagram
@@ -86,7 +85,5 @@ Two checks keep Claude on the demo's host. The SDK runs a URL policy on every `n
 `read_page` and `find` use Playwright's AI snapshot, the accessibility tree Playwright MCP serves, which tags each element with a ref that a later click or `form_input` can target. That method is private in Playwright (`page._snapshotForAI()`), so a Playwright upgrade can change it. `find` matches the query's words against snapshot lines rather than asking a model.
 
 The final answer uses structured outputs, so Claude's last message is JSON that matches `MovieInfo`. The model is `claude-opus-5-5` at `medium` effort. If a safety classifier declines a request, `fallbacks: "default"` reruns it on a fallback model.
-
-Unlike `wrangler/playwright-stagehand`, this example isn't pinned to Stagehand 2.5 or Zod 3, and it needs no adapter between Stagehand's model calls and Workers AI. The bundle is also about 40% smaller. In exchange, every run calls the paid Claude API instead of Workers AI.
 
 On the Workers Free plan, Browser Run allows 10 minutes of browser time per day and one new browser every 20 seconds. Past either limit, runs fail with a `429` until the allowance resets.

@@ -71,10 +71,6 @@ catalog:
   zod: ^4.6.7
 
 overrides:
-  # Clears GHSA-33vc-wfww-vjfv in the diff formatter, reached only through
-  # @browserbasehq/stagehand -> ai -> jsondiffpatch (cloudflare/wrangler/playwright-stagehand).
-  # The fix is semver-compatible.
-  jsondiffpatch: ">=0.7.4"
   # Keeps one copy of the API: @dev7a/lambda-otel-lite would otherwise install 1.10, which its own
   # OpenTelemetry SDK packages reject. Drop this once they accept API 1.10.
   "@opentelemetry/api": "catalog:"
@@ -82,10 +78,6 @@ overrides:
 allowBuilds:
   esbuild: true
   workerd: true
-  # Neither install script produces anything the Worker bundle needs:
-  # @google/genai fetches optional native helpers. Pulled in by Stagehand.
-  "@google/genai": false
-  sharp: false
   # Its postinstall only checks versions for the optional protobufjs CLI, and
   # patches its own CommonJS shim; nothing that loads it at runtime depends on it.
   protobufjs: false

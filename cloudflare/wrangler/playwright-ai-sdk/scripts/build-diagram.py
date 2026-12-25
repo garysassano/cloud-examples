@@ -2,7 +2,7 @@
 
     python3 scripts/build-diagram.py
 
-Laid out like wrangler/playwright-stagehand's. User and Web page are the two Octicons in the picture, outside the boundary
+User and Web page are the two Octicons in the picture, outside the boundary
 at either end of the top row. Workers AI sits below the Worker, inside the
 boundary: the Worker consults it on every step rather than passing traffic
 through it. That connector is bidirectional because each step is a round

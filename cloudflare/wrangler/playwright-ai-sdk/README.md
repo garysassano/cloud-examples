@@ -4,7 +4,6 @@ Wrangler app in which a Workers AI model drives a Cloudflare Browser Run session
 
 ### Related Apps
 
-- [wrangler/playwright-stagehand](../../wrangler/playwright-stagehand) - Scripts the steps with Stagehand instead of letting the model drive.
 - [wrangler/playwright-anthropic-sdk](../../wrangler/playwright-anthropic-sdk) - Uses Claude's browser toolset and the paid Claude API instead of Workers AI.
 
 ## Architecture Diagram
@@ -81,39 +80,3 @@ A Playwright route refuses every page-level navigation off `ALLOWED_HOSTS`, whet
 The model is `@cf/google/gemma-4-26b-a4b-it`. It is available on the Workers Free plan, has a 256k token context for the page snapshots, and uses a small fraction of the 10,000-neuron daily free allowance per run. Any Workers AI model with tool calling works; change `MODEL` in `src/index.ts`. Open models are less reliable than frontier models at multi-step browsing, so expect some runs to stop without a report.
 
 On the Workers Free plan, Browser Run allows 10 minutes of browser time per day and one new browser every 20 seconds. Past either limit, runs fail with a `429` until the allowance resets.
-
-## Code-driven or model-driven
-
-This example lets the model plan the steps. [`wrangler/playwright-stagehand`](../../wrangler/playwright-stagehand) runs the same task the other way round: its code scripts the steps and asks the model only how to perform each one. [`wrangler/playwright-anthropic-sdk`](../../wrangler/playwright-anthropic-sdk) is model-driven too, with Claude's browser toolset and the paid Claude API.
-
-```mermaid
-flowchart LR
-  subgraph S["playwright-stagehand: code-driven"]
-    direction TB
-    C1["Code fixes the steps:<br/>goto, search, click result, extract"] --> Q1["Ask the model one<br/>narrow question per step"]
-    Q1 --> A1["Stagehand performs the answer"]
-    A1 --> N1{"More steps<br/>in the script?"}
-    N1 -- yes --> Q1
-    N1 -- no --> R1["Return the extracted JSON"]
-  end
-  subgraph M["playwright-ai-sdk: model-driven"]
-    direction TB
-    C2["Code gives the goal<br/>and a set of tools"] --> Q2["Model picks the next tool call"]
-    Q2 --> A2["Worker runs it with Playwright<br/>and returns a fresh snapshot"]
-    A2 --> N2{"Did the model call<br/>report_movie?"}
-    N2 -- no --> Q2
-    N2 -- yes --> R2["Return the report as JSON"]
-  end
-```
-
-| | `playwright-stagehand` | `playwright-ai-sdk` |
-| --- | --- | --- |
-| Who plans the steps | the code | the model |
-| Model calls per run | a few, fixed by the script | one per step, chosen by the model |
-| Predictability | same steps on every run | the model can wander or stop early |
-| Unexpected pages, such as a cookie banner | the run fails unless the script handles them | the model can deal with them first |
-| How the model reaches the browser | Stagehand's own prompts, through `WorkersAIClient` | standard tool calling, through the Agents SDK's `createAI` |
-| Structured result | `extract({ schema })` | the `report_movie` tool's schema |
-| Dependencies | Stagehand 2.5 and Zod 3, the newest Browser Run supports | current AI SDK and Zod 4 |
-
-Scripted steps suit a fixed, known flow like this one. A model-driven agent suits tasks where the goal is clear but the exact steps aren't. Stagehand 3 supports both styles, but Browser Run supports only Stagehand 2.5.
