@@ -6,6 +6,7 @@ Wrangler app in which a Workers AI model drives a Cloudflare Browser Run session
 
 - [wrangler/playwright-anthropic-sdk](../../wrangler/playwright-anthropic-sdk) - Uses Claude's browser toolset and the paid Claude API instead of Workers AI.
 - [wrangler/kitesurf-quick-actions](../../wrangler/kitesurf-quick-actions) - Zero-dependency one-shot extraction, accessibility trees, Markdown, and screenshots with Kitesurf Quick Actions instead of Playwright.
+- [wrangler/webmcp-ai-sdk](../../wrangler/webmcp-ai-sdk) - Drives WebMCP-enabled sites over raw CDP on Chrome Lab with Workers AI, without bundling Playwright.
 
 ## Architecture Diagram
 

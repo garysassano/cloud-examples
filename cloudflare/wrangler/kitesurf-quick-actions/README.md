@@ -5,6 +5,7 @@ Zero-dependency Wrangler app that calls Cloudflare Browser Run's typed `env.BROW
 ### Related Apps
 
 - [wrangler/playwright-ai-sdk](../playwright-ai-sdk) - Uses `@cloudflare/playwright` and Workers AI for multi-step interactive browsing on Chromium.
+- [wrangler/webmcp-ai-sdk](../webmcp-ai-sdk) - Drives WebMCP-enabled sites over raw CDP on Chrome Lab with Workers AI, without bundling Playwright.
 - [wrangler/playwright-anthropic-sdk](../playwright-anthropic-sdk) - Uses `@cloudflare/playwright` and Claude's browser toolset on Chromium.
 - [wrangler/playwright-screenshot](../playwright-screenshot) - Drives a multi-step TodoMVC flow with Playwright and returns a PNG screenshot.
 

@@ -17,11 +17,11 @@
     "types": "wrangler types"
   },
   "dependencies": {
-    "@ai-sdk/provider": "^4.0.43",
+    "@ai-sdk/provider": "catalog:",
     "@cloudflare/playwright": "catalog:",
-    "agents": "^0.37.1",
-    "ai": "^7.1.16",
-    "zod": "^4.6.7"
+    "agents": "catalog:",
+    "ai": "catalog:",
+    "zod": "catalog:"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

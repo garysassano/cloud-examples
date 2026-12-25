@@ -10,6 +10,9 @@ packages:
 # Shared versions. Examples reference these as `catalog:`; a dependency only one
 # example uses stays pinned in that example's package.json.
 catalog:
+  "@ai-sdk/provider": ^4.0.43
+  agents: ^0.37.1
+  ai: ^7.1.16
   aws-cdk: ^2.1151.0
   aws-cdk-lib: ^2.279.0
   # Alpha modules and cfn-property-mixins ship in lockstep with aws-cdk-lib; bump them together.

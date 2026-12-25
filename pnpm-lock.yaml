@@ -6,6 +6,9 @@ settings:
 
 catalogs:
   default:
+    '@ai-sdk/provider':
+      specifier: ^4.0.43
+      version: 4.0.43
     '@aws-cdk/aws-apprunner-alpha':
       specifier: 2.279.0-alpha.0
       version: 2.279.0-alpha.0
@@ -120,6 +123,12 @@ catalogs:
     '@types/node':
       specifier: ^26.6.12
       version: 26.6.12
+    agents:
+      specifier: ^0.37.1
+      version: 0.37.1
+    ai:
+      specifier: ^7.1.16
+      version: 7.1.16
     aws-cdk:
       specifier: ^2.1151.0
       version: 2.1151.0
@@ -1636,19 +1645,19 @@ importers:
   cloudflare/wrangler/playwright-ai-sdk:
     dependencies:
       '@ai-sdk/provider':
-        specifier: ^4.0.43
+        specifier: 'catalog:'
         version: 4.0.43
       '@cloudflare/playwright':
         specifier: 'catalog:'
         version: 1.5.0
       agents:
-        specifier: ^0.37.1
+        specifier: 'catalog:'
         version: 0.37.1(@ai-sdk/provider@4.0.43)(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@modelcontextprotocol/client@2.4.0)(ai@7.1.16(zod@4.6.7))(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
       ai:
-        specifier: ^7.1.16
+        specifier: 'catalog:'
         version: 7.1.16(zod@4.6.7)
       zod:
-        specifier: ^4.6.7
+        specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
       '@biomejs/biome':
@@ -1710,6 +1719,34 @@ importers:
       '@cloudflare/vitest-plugin':
         specifier: 'catalog:'
         version: 1.13.2(@types/node@26.6.12)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      vitest:
+        specifier: 'catalog:'
+        version: 5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))
+      wrangler:
+        specifier: 'catalog:'
+        version: 4.176.2(@types/node@26.6.12)(vitest@5.1.2(@opentelemetry/api@1.9.1)(@types/node@26.6.12)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1)))
+
+  cloudflare/wrangler/webmcp-ai-sdk:
+    dependencies:
+      '@ai-sdk/provider':
+        specifier: 'catalog:'
+        version: 4.0.43
+      agents:
+        specifier: 'catalog:'
+        version: 0.37.1(@ai-sdk/provider@4.0.43)(@babel/core@8.1.9)(@babel/runtime@7.29.20)(@modelcontextprotocol/client@2.4.0)(ai@7.1.16(zod@4.6.7))(react@19.3.1)(rolldown@1.5.1)(vite@8.4.5(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.16)(yaml@2.9.1))(zod@4.6.7)
+      ai:
+        specifier: 'catalog:'
+        version: 7.1.16(zod@4.6.7)
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 'catalog:'
+        version: 2.6.11
       typescript:
         specifier: 'catalog:'
         version: 7.1.2
