@@ -1,32 +1,10 @@
 import { Logger } from "@aws-lambda-powertools/logger";
 import { parse } from "@aws-lambda-powertools/parser";
 import { EventBridgeEnvelope } from "@aws-lambda-powertools/parser/envelopes/eventbridge";
+import { EcsTaskStateChangeDetailSchema } from "@aws-lambda-powertools/parser/schemas/ecs";
+import type { EcsTaskStateChangeDetail } from "@aws-lambda-powertools/parser/types";
 import { DescribeTaskDefinitionCommand, ECSClient } from "@aws-sdk/client-ecs";
 import type { Context } from "aws-lambda";
-import { z } from "zod";
-
-/**
- * The fields of an ECS Task State Change event's `detail` that the tagger reads, optional
- * where the `aws.ecs@ECSTaskStateChange` schema in the EventBridge schema registry says so.
- * Powertools ships no ECS schema, so this extends its EventBridge envelope.
- */
-const TaskStateChange = z.object({
-  clusterArn: z.string(),
-  /** `service:<name>` for a service's tasks, `family:<name>` for a standalone task. */
-  group: z.string().optional(),
-  taskArn: z.string(),
-  taskDefinitionArn: z.string(),
-  stopCode: z.string().optional(),
-  stoppedReason: z.string().optional(),
-  containers: z.array(
-    z.object({
-      name: z.string(),
-      exitCode: z.number().optional(),
-      reason: z.string().optional(),
-    }),
-  ),
-});
-type TaskStateChange = z.infer<typeof TaskStateChange>;
 
 const ecs = new ECSClient();
 const logger = new Logger();
@@ -58,13 +36,13 @@ const getTags = async (taskDefinition: string) => {
  */
 const ERROR_CATEGORY = /\b([A-Z][A-Za-z]*(?:Error|Exception)):/;
 
-const getErrorCode = ({ stopCode, stoppedReason = "" }: TaskStateChange) =>
+const getErrorCode = ({ stopCode, stoppedReason = "" }: EcsTaskStateChangeDetail) =>
   ERROR_CATEGORY.exec(stoppedReason)?.[1] ?? stopCode;
 
 export const handler = async (event: unknown, context: Context): Promise<void> => {
   logger.addContext(context);
 
-  const detail = parse(event, EventBridgeEnvelope, TaskStateChange);
+  const detail = parse(event, EventBridgeEnvelope, EcsTaskStateChangeDetailSchema);
   const [groupType, groupName] = detail.group?.split(":", 2) ?? [];
 
   logger.info("ECS task stopped with an error", {
