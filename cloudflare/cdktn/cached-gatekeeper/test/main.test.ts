@@ -56,7 +56,7 @@ describe("MyStack", () => {
       Testing.toHaveResourceWithProperties(synthesized, "cloudflare_workers_script", {
         script_name: "cached-gatekeeper",
         main_module: "index.js",
-        compatibility_date: "2026-09-18",
+        compatibility_date: "2026-12-24",
         compatibility_flags: ["new_module_registry"],
       }),
     ).toBe(true);
