@@ -37,7 +37,7 @@ The Hono backend in `src/functions/backend` and the SvelteKit frontend in `src/f
 pnpm run deploy
 ```
 
-Each package is uploaded, and its function gets a new revision, only when the package's contents change. SvelteKit names each build after a hash of its source rather than the time, so an unchanged frontend builds a byte-identical package.
+Each package is built at synth through `TerraformAsset`'s bundler, hashed from its source files (excluding `node_modules`, `dist`, and `.svelte-kit`). Unchanged source reuses the staged archive without rebuilding and uploads no new object version or revision. SvelteKit also names its build after that asset hash rather than the time, so a clean build from the same source stays deterministic.
 
 ## Cleanup
 
