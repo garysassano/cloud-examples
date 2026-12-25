@@ -62,7 +62,7 @@ MODEL = {
             "key": "ai",
             "icon": "workers-ai",
             "title": "Workers AI",
-            "sub": "qwen3.8-27b",
+            "sub": "gemma-4-26b-a4b-it",
             "position": [1, 1],
         },
     ],

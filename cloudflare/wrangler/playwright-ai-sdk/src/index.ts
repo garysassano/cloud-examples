@@ -12,12 +12,11 @@ const MOVIES_APP_URL = "https://debs-obrien.github.io/playwright-movies-app/";
 // pages make themselves are not restricted.
 const ALLOWED_HOSTS = ["debs-obrien.github.io"];
 
-// Any Workers AI model with tool calling works here. Qwen 3.8 27B is available
-// on the Workers Free plan, has a 262k token context, and is tuned for agent
-// work. Its default reasoning effort is xhigh; low keeps each step quick and
-// cheap, since every step only picks the next tool call.
-const MODEL = "@cf/qwen/qwen3.8-27b";
-const REASONING_EFFORT = "low";
+// Any Workers AI model with tool calling works here. Gemma 4 26B A4B is
+// available on the Workers Free plan, has a 256k token context, and costs
+// 9,091 neurons per million input tokens, so a full run uses only a small
+// fraction of the 10,000-neuron daily free allowance.
+const MODEL = "@cf/google/gemma-4-26b-a4b-it";
 
 // Each step is one model call; this bounds the whole run.
 const MAX_STEPS = 20;
@@ -83,7 +82,7 @@ export default {
       });
 
       const result = await generateText({
-        model: createAI({ binding: env.AI })(MODEL, { reasoningEffort: REASONING_EFFORT }),
+        model: createAI({ binding: env.AI })(MODEL),
         prompt: TASK,
         tools: {
           ...browserTools(page),
