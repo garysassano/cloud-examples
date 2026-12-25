@@ -5,9 +5,8 @@ import { ORDERS_RESOURCE_SERVER } from "../../constants.js";
 // from their groups.
 export const handler: PreTokenGenerationV2TriggerHandler = async (event) => {
   // Token exchange invokes this trigger too. Leave those tokens alone: an exchange can't add scopes,
-  // and its requested scopes already decide what the issued token carries. `@types/aws-lambda`
-  // doesn't list this trigger source yet, hence the cast.
-  if ((event.triggerSource as string) === "TokenGeneration_TokenExchange") return event;
+  // and its requested scopes already decide what the issued token carries.
+  if (event.triggerSource === "TokenGeneration_TokenExchange") return event;
 
   event.response = {
     claimsAndScopeOverrideDetails: {
