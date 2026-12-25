@@ -41,6 +41,7 @@ catalog:
   "@aws-sdk/client-sns": ^3.1194.0
   "@aws-sdk/client-sqs": ^3.1194.0
   "@aws-sdk/client-ssm": ^3.1194.0
+  "@aws-sdk/credential-provider-env": ^3.972.88
   "@aws-sdk/lib-dynamodb": ^3.1194.0
   # Pinned to the version the other @aws-sdk/client-* entries resolve to: it depends on the same
   # version of client-s3 exactly, and a newer one would install a second, incompatible client-s3.
@@ -64,6 +65,7 @@ catalog:
   "@opentelemetry/exporter-trace-otlp-http": ^0.223.2
   "@opentelemetry/instrumentation": ^0.223.2
   "@opentelemetry/instrumentation-undici": ^0.33.0
+  "@opentelemetry/otlp-transformer": ^0.223.2
   "@opentelemetry/resource-detector-aws": ^2.23.0
   "@opentelemetry/resources": ^2.12.2
   "@opentelemetry/sdk-trace-base": ^2.12.2

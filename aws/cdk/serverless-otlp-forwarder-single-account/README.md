@@ -7,6 +7,7 @@ The sample functions export their spans as gzipped OTLP protobuf in JSON lines, 
 ### Related Apps
 
 - [cdk/serverless-otlp-forwarder-cross-account](../serverless-otlp-forwarder-cross-account) - Uses a forwarder in another account instead of the same account, comparing three cross-account transports.
+- [cdk/cloudwatch-logs-otlp-delivery](../cloudwatch-logs-otlp-delivery) - Streams CloudWatch Logs and Transaction Search spans (`aws/spans`) directly to an external OTLP/HTTP endpoint using native subscription filter OTLP delivery, with no forwarder Lambda.
 
 ## Prerequisites
 
