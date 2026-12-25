@@ -5,6 +5,7 @@ Wrangler app that takes a web page screenshot using Browser Run with Playwright.
 ### Related Apps
 
 - [cdktn/playwright-screenshot](../../cdktn/playwright-screenshot) - Built with CDKTN instead of Wrangler.
+- [wrangler/kitesurf-quick-actions](../kitesurf-quick-actions) - Takes screenshots (and extracts JSON, Markdown, or accessibility trees) with `env.BROWSER.quickAction()` on Kitesurf or Chromium without bundling Playwright.
 
 ## Architecture Diagram
 
