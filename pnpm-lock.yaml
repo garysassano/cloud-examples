@@ -939,6 +939,9 @@ importers:
       aws-cdk-lib:
         specifier: 'catalog:'
         version: 2.279.0(constructs@10.8.1)
+      cargo-lambda-cdk:
+        specifier: 'catalog:'
+        version: 0.0.36(aws-cdk-lib@2.279.0(constructs@10.8.1))(constructs@10.8.1)
       constructs:
         specifier: 'catalog:'
         version: 10.8.1

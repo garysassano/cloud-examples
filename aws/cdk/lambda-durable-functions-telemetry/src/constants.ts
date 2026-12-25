@@ -1,7 +1,8 @@
 export const REGION = "eu-central-1";
 export const STACK_NAME = "cdk-lambda-durable-functions-telemetry-dev";
 
-export const FUNCTION_NAME = "durable-order-workflow";
+export const ORDER_FUNCTION_NAME = "durable-order-workflow";
+export const PAYMENT_FUNCTION_NAME = "durable-payment-workflow";
 // Durable functions only accept qualified invocations; the alias pins each execution to a version.
 export const ALIAS_NAME = "live";
 

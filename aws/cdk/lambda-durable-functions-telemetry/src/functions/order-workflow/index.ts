@@ -1,7 +1,6 @@
 import { randomUUID } from "node:crypto";
 import {
   type DurableContext,
-  StepSemantics,
   createRetryStrategy,
   withDurableExecution,
 } from "@aws/durable-execution-sdk-js";
@@ -12,9 +11,9 @@ import {
   durableExecutionTelemetry,
 } from "@aws/durable-execution-sdk-js-telemetry-exporter";
 
-const { TELEMETRY_TABLE_NAME, TELEMETRY_BUCKET_NAME } = process.env;
-if (!TELEMETRY_TABLE_NAME || !TELEMETRY_BUCKET_NAME) {
-  throw new Error("Missing TELEMETRY_TABLE_NAME or TELEMETRY_BUCKET_NAME");
+const { TELEMETRY_TABLE_NAME, TELEMETRY_BUCKET_NAME, PAYMENT_FUNCTION } = process.env;
+if (!TELEMETRY_TABLE_NAME || !TELEMETRY_BUCKET_NAME || !PAYMENT_FUNCTION) {
+  throw new Error("Missing TELEMETRY_TABLE_NAME, TELEMETRY_BUCKET_NAME or PAYMENT_FUNCTION");
 }
 
 interface Order {
@@ -22,8 +21,9 @@ interface Order {
   amount: number;
 }
 
-class PaymentError extends Error {
-  override name = "PaymentError";
+interface Payment {
+  authorizationId: string;
+  captureId: string;
 }
 
 // One record per execution when it ends, sent to every exporter in parallel.
@@ -62,24 +62,19 @@ export const handler = withDurableExecution(
       },
     );
 
-    // The function suspends here and Lambda invokes it again when the wait ends,
-    // replaying the steps above from their checkpoints instead of running them again.
-    await context.wait("fraud-check-window", { seconds: 10 });
+    // Starts the Rust payment workflow as its own durable execution and suspends this one,
+    // without compute, until it ends. Lambda then invokes this function again with its result.
+    let payment: Payment;
+    try {
+      payment = await context.invoke<Order, Payment>("charge-payment", PAYMENT_FUNCTION, order);
+    } catch {
+      // A declined payment fails the Rust execution (which writes a FAILED telemetry record).
+      // Release the stock here and complete the order workflow as declined.
+      await context.step("release-inventory", async () => reservationId);
+      return { orderId: order.orderId, status: "declined" };
+    }
 
-    // Charging is not idempotent, so it runs at most once and a decline fails the execution.
-    const chargeId = await context.step(
-      "charge-payment",
-      async () => {
-        if (order.amount > 1000) throw new PaymentError(`card declined for ${order.amount}`);
-        return randomUUID();
-      },
-      {
-        semantics: StepSemantics.AtMostOncePerRetry,
-        retryStrategy: () => ({ shouldRetry: false }),
-      },
-    );
-
-    return { orderId: order.orderId, reservationId, chargeId, status: "completed" };
+    return { orderId: order.orderId, reservationId, ...payment, status: "completed" };
   },
   { plugins: [telemetry] },
 );

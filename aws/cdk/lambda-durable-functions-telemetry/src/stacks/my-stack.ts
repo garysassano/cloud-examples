@@ -2,17 +2,25 @@ import path from "node:path";
 import { CfnWorkGroup } from "aws-cdk-lib/aws-athena";
 import { AttributeType, TableV2 } from "aws-cdk-lib/aws-dynamodb";
 import { CfnDatabase, CfnTable } from "aws-cdk-lib/aws-glue";
-import { Alias, Architecture, LoggingFormat, Runtime } from "aws-cdk-lib/aws-lambda";
+import {
+  Alias,
+  Architecture,
+  type DurableConfig,
+  LoggingFormat,
+  Runtime,
+} from "aws-cdk-lib/aws-lambda";
 import { NodejsFunction, OutputFormat } from "aws-cdk-lib/aws-lambda-nodejs";
 import { Bucket } from "aws-cdk-lib/aws-s3";
 import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from "aws-cdk-lib/core";
+import { RustFunction } from "cargo-lambda-cdk";
 import type { Construct } from "constructs";
 import {
   ALIAS_NAME,
   ATHENA_WORKGROUP_NAME,
-  FUNCTION_NAME,
   GLUE_DATABASE_NAME,
   GLUE_TABLE_NAME,
+  ORDER_FUNCTION_NAME,
+  PAYMENT_FUNCTION_NAME,
   TELEMETRY_PREFIX,
   TELEMETRY_TABLE_NAME,
 } from "../constants.js";
@@ -142,9 +150,46 @@ export class MyStack extends Stack {
       },
     });
 
-    // The durable function
-    const fn = new NodejsFunction(this, "OrderWorkflow", {
-      functionName: FUNCTION_NAME,
+    // Also swaps each role's basic execution policy for AWSLambdaBasicDurableExecutionRolePolicy,
+    // which adds the checkpoint and state permissions.
+    const durableConfig: DurableConfig = {
+      executionTimeout: Duration.minutes(15),
+      retentionPeriod: Duration.days(1),
+    };
+
+    // Rust payment workflow
+    const paymentFn = new RustFunction(this, "PaymentWorkflow", {
+      functionName: PAYMENT_FUNCTION_NAME,
+      manifestPath: path.join(
+        import.meta.dirname,
+        "..",
+        "functions",
+        "payment-workflow",
+        "Cargo.toml",
+      ),
+      architecture: Architecture.ARM_64,
+      memorySize: 1024,
+      // Bounds each invocation; the execution as a whole, waits included, gets executionTimeout.
+      timeout: Duration.seconds(30),
+      loggingFormat: LoggingFormat.JSON,
+      durableConfig,
+      environment: {
+        TELEMETRY_TABLE_NAME: table.tableName,
+        TELEMETRY_BUCKET_NAME: bucket.bucketName,
+      },
+      bundling: { cargoLambdaFlags: ["--quiet"] },
+    });
+    table.grant(paymentFn, "dynamodb:PutItem");
+    bucket.grantPut(paymentFn, `${TELEMETRY_PREFIX}*`);
+
+    const paymentAlias = new Alias(this, "PaymentLiveAlias", {
+      aliasName: ALIAS_NAME,
+      version: paymentFn.currentVersion,
+    });
+
+    // Node.js order workflow
+    const orderFn = new NodejsFunction(this, "OrderWorkflow", {
+      functionName: ORDER_FUNCTION_NAME,
       entry: path.join(import.meta.dirname, "..", "functions", "order-workflow", "index.ts"),
       runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
@@ -152,15 +197,12 @@ export class MyStack extends Stack {
       // Bounds each invocation; the execution as a whole, waits included, gets executionTimeout.
       timeout: Duration.seconds(30),
       loggingFormat: LoggingFormat.JSON,
-      // Also swaps the role's basic execution policy for AWSLambdaBasicDurableExecutionRolePolicy,
-      // which adds the checkpoint and state permissions.
-      durableConfig: {
-        executionTimeout: Duration.minutes(15),
-        retentionPeriod: Duration.days(1),
-      },
+      durableConfig,
       environment: {
         TELEMETRY_TABLE_NAME: table.tableName,
         TELEMETRY_BUCKET_NAME: bucket.bucketName,
+        // Chained invokes need a qualified ARN; the alias pins each payment to a version.
+        PAYMENT_FUNCTION: paymentAlias.functionArn,
       },
       bundling: {
         format: OutputFormat.ESM,
@@ -173,14 +215,16 @@ export class MyStack extends Stack {
         bundleAwsSDK: true,
       },
     });
+    // The durable backend invokes the payment workflow on the order workflow's behalf.
+    paymentAlias.grantInvoke(orderFn);
 
     // Exactly what the two exporters call
-    table.grant(fn, "dynamodb:PutItem");
-    bucket.grantPut(fn, `${TELEMETRY_PREFIX}*`);
+    table.grant(orderFn, "dynamodb:PutItem");
+    bucket.grantPut(orderFn, `${TELEMETRY_PREFIX}*`);
 
-    new Alias(this, "LiveAlias", {
+    new Alias(this, "OrderLiveAlias", {
       aliasName: ALIAS_NAME,
-      version: fn.currentVersion,
+      version: orderFn.currentVersion,
     });
 
     new CfnOutput(this, "TelemetryBucketName", { value: bucket.bucketName });

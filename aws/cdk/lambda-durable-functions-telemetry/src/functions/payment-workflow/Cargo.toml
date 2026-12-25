@@ -1,0 +1,37 @@
+[package]
+name = "payment-workflow"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.94.1"
+
+[dependencies]
+aws-durable-execution-sdk = "1.2"
+aws-durable-execution-sdk-telemetry-exporter = { version = "1", features = ["dynamodb", "s3"] }
+rand = "0.10"
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+uuid = { version = "1", features = ["v4"] }
+
+[dev-dependencies]
+aws-durable-execution-sdk = { version = "1.2", features = ["test-util"] }
+
+[lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[lints.clippy]
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+
+[lints.cargo]
+unused_dependencies = "deny"
+
+[profile.dev.package."*"]
+debug = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+panic = "abort"

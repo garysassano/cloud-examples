@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import { InvokeCommand, LambdaClient } from "@aws-sdk/client-lambda";
-import { ALIAS_NAME, FUNCTION_NAME, REGION } from "../constants.js";
+import { ALIAS_NAME, ORDER_FUNCTION_NAME, REGION } from "../constants.js";
 
 const COUNT = Number(process.argv[2] ?? 100);
 const CONCURRENCY = 50;
@@ -21,7 +21,7 @@ const worker = async () => {
     if (!order) break;
     await lambda.send(
       new InvokeCommand({
-        FunctionName: FUNCTION_NAME,
+        FunctionName: ORDER_FUNCTION_NAME,
         Qualifier: ALIAS_NAME,
         // Asynchronous, so each call returns once the execution has started.
         InvocationType: "Event",
@@ -39,4 +39,4 @@ const declined = orders.filter((order) => order.amount > 1000).length;
 console.log(
   `Started ${COUNT} executions in ${seconds.toFixed(1)} s (${(COUNT / seconds).toFixed(0)} per second); ${declined} will be declined.`,
 );
-console.log("Each takes at least 10 seconds, plus up to about 20 seconds of inventory retries.");
+console.log("Each takes at least 5 seconds, plus up to about 20 seconds of retries.");
