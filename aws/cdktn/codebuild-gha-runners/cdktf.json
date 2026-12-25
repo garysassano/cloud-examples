@@ -12,7 +12,7 @@
     "opentofu": ">=1.11.0"
   },
   "sendUsageTelemetry": "false",
-  "terraformProviders": ["hashicorp/aws@~> 6.72.0", "integrations/github@~> 6.13.0"],
+  "terraformProviders": ["hashicorp/aws@~> 6.75.0", "integrations/github@~> 6.13.0"],
   "context": {
     "failOnConstructsOutsideOfStacks": "true",
     "canonicalAssetHashes": "true"

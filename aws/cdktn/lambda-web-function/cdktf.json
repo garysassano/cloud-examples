@@ -8,11 +8,11 @@
   "projectId": "8ca2d7ec-9dbb-46a2-affb-b96dbe43ee85",
   "sendCrashReports": "false",
   "targetVersions": {
-    "terraform": ">=1.5.7",
-    "opentofu": ">=1.6.0"
+    "terraform": ">=1.11.0",
+    "opentofu": ">=1.11.0"
   },
   "sendUsageTelemetry": "false",
-  "terraformProviders": ["hashicorp/aws@~> 6.72.0", "hashicorp/awscc@~> 1.109.0"],
+  "terraformProviders": ["hashicorp/aws@~> 6.75.0", "hashicorp/awscc@~> 1.109.0"],
   "context": {
     "failOnConstructsOutsideOfStacks": "true",
     "canonicalAssetHashes": "true"
