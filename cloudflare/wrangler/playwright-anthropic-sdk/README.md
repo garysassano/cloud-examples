@@ -8,6 +8,7 @@ Wrangler app that lets Claude drive a Cloudflare Browser Run session through the
 ### Related Apps
 
 - [wrangler/playwright-ai-sdk](../../wrangler/playwright-ai-sdk) - Uses a Workers AI model with Vercel AI SDK tools instead of Claude's browser toolset.
+- [wrangler/kitesurf-quick-actions](../kitesurf-quick-actions) - Zero-dependency Worker using Browser Run's typed `quickAction()` binding on Kitesurf or Chromium for one-shot extraction, accessibility trees, Markdown, and screenshots.
 
 ## Architecture Diagram
 
