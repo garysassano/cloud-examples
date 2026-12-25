@@ -78,7 +78,7 @@ Before each step, every page snapshot except the latest is replaced with a one-l
 
 A Playwright route refuses every page-level navigation off `ALLOWED_HOSTS`, whether the model typed the URL, clicked a link, or followed a redirect. Images and API requests that the page makes itself are not checked.
 
-The model is `@cf/qwen/qwen3.8-27b` at low reasoning effort. It is available on the Workers Free plan and has a 262k token context for the page snapshots. Any Workers AI model with tool calling works; change `MODEL` in `src/index.ts`. Open models are less reliable than frontier models at multi-step browsing, so expect some runs to stop without a report.
+The model is `@cf/google/gemma-4-26b-a4b-it`. It is available on the Workers Free plan, has a 256k token context for the page snapshots, and uses a small fraction of the 10,000-neuron daily free allowance per run. Any Workers AI model with tool calling works; change `MODEL` in `src/index.ts`. Open models are less reliable than frontier models at multi-step browsing, so expect some runs to stop without a report.
 
 On the Workers Free plan, Browser Run allows 10 minutes of browser time per day and one new browser every 20 seconds. Past either limit, runs fail with a `429` until the allowance resets.
 
