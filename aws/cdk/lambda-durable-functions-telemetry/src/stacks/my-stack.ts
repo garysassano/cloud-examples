@@ -146,8 +146,7 @@ export class MyStack extends Stack {
     const fn = new NodejsFunction(this, "OrderWorkflow", {
       functionName: FUNCTION_NAME,
       entry: path.join(import.meta.dirname, "..", "functions", "order-workflow", "index.ts"),
-      // nodejs24.x is the newest runtime durable functions support.
-      runtime: Runtime.NODEJS_24_X,
+      runtime: Runtime.NODEJS_26_X,
       architecture: Architecture.ARM_64,
       memorySize: 1024,
       // Bounds each invocation; the execution as a whole, waits included, gets executionTimeout.
