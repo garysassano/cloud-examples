@@ -13,7 +13,7 @@ resolver = "3"
 [workspace.package]
 version = "1.0.0"
 edition = "2024"
-rust-version = "1.94.1"
+rust-version = "1.100.1"
 
 [workspace.dependencies]
 # Serverless OTLP forwarder libraries. They build on OpenTelemetry 0.32, which
