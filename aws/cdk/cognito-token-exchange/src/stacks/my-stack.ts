@@ -1,9 +1,9 @@
 import path from "node:path";
+import { CfnUserPoolClientPropsMixin } from "@aws-cdk/cfn-property-mixins/aws-cognito";
 import { HttpApi, HttpMethod } from "aws-cdk-lib/aws-apigatewayv2";
 import { HttpJwtAuthorizer } from "aws-cdk-lib/aws-apigatewayv2-authorizers";
 import { HttpLambdaIntegration } from "aws-cdk-lib/aws-apigatewayv2-integrations";
 import {
-  type CfnUserPoolClient,
   FeaturePlan,
   LambdaVersion,
   ManagedLoginVersion,
@@ -97,9 +97,12 @@ export class MyStack extends Stack {
     });
     // The L2 construct has no option for the token-exchange flows yet, and the CloudFormation
     // Validate schemas bundled with aws-cdk-lib don't list them.
-    const cfnAgentClient = agentClient.node.defaultChild as CfnUserPoolClient;
-    cfnAgentClient.explicitAuthFlows = ["ALLOW_TOKEN_EXCHANGE_DELEGATION"];
-    Validations.of(cfnAgentClient).acknowledge({
+    agentClient.with(
+      new CfnUserPoolClientPropsMixin({
+        explicitAuthFlows: ["ALLOW_TOKEN_EXCHANGE_DELEGATION"],
+      }),
+    );
+    Validations.of(agentClient).acknowledge({
       id: "CloudFormation-Validate::W3030",
       reason: "The bundled schemas predate the token-exchange flows",
     });

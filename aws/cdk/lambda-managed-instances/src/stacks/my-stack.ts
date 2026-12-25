@@ -1,5 +1,12 @@
 import { join } from "node:path";
-import { InstanceType, SecurityGroup, SubnetType, Vpc } from "aws-cdk-lib/aws-ec2";
+import {
+  InstanceClass,
+  InstanceSize,
+  InstanceType,
+  SecurityGroup,
+  SubnetType,
+  Vpc,
+} from "aws-cdk-lib/aws-ec2";
 import {
   Architecture,
   CapacityProvider,
@@ -27,9 +34,14 @@ export class MyStack extends Stack {
       subnets: defaultVpc.selectSubnets({ subnetType: SubnetType.PUBLIC }).subnets,
       securityGroups: [defaultSg],
       architectures: [Architecture.ARM_64],
-      // aws-cdk-lib has no InstanceClass for Graviton5 (C9G) yet
-      instanceTypeFilter: InstanceTypeFilter.allow([new InstanceType("c9g.xlarge")]),
+      instanceTypeFilter: InstanceTypeFilter.allow([
+        InstanceType.of(InstanceClass.C9G, InstanceSize.XLARGE),
+      ]),
       maxVCpuCount: 64,
+      // Lambda would otherwise create this log group outside the stack
+      logGroup: new LogGroup(this, "LMICapacityProviderLogGroup", {
+        logGroupName: "/aws/lambda/capacity-provider/lmi-capacity-provider",
+      }),
     });
 
     const lmiFunction = new NodejsFunction(this, "LMIFunction", {

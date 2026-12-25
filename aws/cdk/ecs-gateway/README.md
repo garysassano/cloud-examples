@@ -77,7 +77,7 @@ With `-c ingress=all` the app includes both stacks, so this removes whichever yo
 
 ## Application Details
 
-- **CloudFormation resources, no L2 construct.** `aws-cdk-lib` has `CfnGateway` and `CfnGatewayClusterAssociations`, and `CfnService` takes gateway connectors, but there is no L2 support yet ([aws/aws-cdk#39445](https://github.com/aws/aws-cdk/issues/39445)). The services are `FargateService` constructs, and a `CfnServicePropsMixin` from `@aws-cdk/cfn-property-mixins` adds the gateway connector.
+- **CloudFormation resources, no L2 construct.** `aws-cdk-lib` has `CfnGateway` and `CfnGatewayClusterAssociations`, and `CfnService` takes gateway connectors, but there is no L2 support yet. The services are `FargateService` constructs, and a `CfnServicePropsMixin` from `@aws-cdk/cfn-property-mixins` adds the gateway connector.
 - **Deletion protection off.** A gateway has deletion protection on by default and passes it to its load balancers, so `cdk destroy` would fail on it.
 - **IPv4 only.** A gateway's load balancers are dual-stack by default, which needs subnets with IPv6 ranges, and the default VPC has none.
 - **An association before the services.** ECS rejects a gateway connector unless an association between the gateway and the cluster is already active, so each service depends on it.

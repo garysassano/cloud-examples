@@ -1,4 +1,5 @@
 import { join } from "node:path";
+import { CfnEventBus, CfnSubscriber } from "aws-cdk-lib/aws-eventsv2";
 import { ManagedPolicy, Role, ServicePrincipal } from "aws-cdk-lib/aws-iam";
 import { Stream } from "aws-cdk-lib/aws-kinesis";
 import {
@@ -13,15 +14,7 @@ import { CfnAccountPolicy, CfnDestination } from "aws-cdk-lib/aws-logs";
 import { CfnOrganizationCentralizationRule } from "aws-cdk-lib/aws-observabilityadmin";
 import { CfnResourceShare } from "aws-cdk-lib/aws-ram";
 import { Queue } from "aws-cdk-lib/aws-sqs";
-import {
-  CfnOutput,
-  CfnResource,
-  Duration,
-  RemovalPolicy,
-  Stack,
-  type StackProps,
-  Validations,
-} from "aws-cdk-lib/core";
+import { CfnOutput, Duration, RemovalPolicy, Stack, type StackProps } from "aws-cdk-lib/core";
 import {
   AwsCustomResource,
   AwsCustomResourcePolicy,
@@ -213,16 +206,11 @@ export class OtlpReceiverStack extends Stack {
         break;
       }
       case "event-bus": {
-        // aws-cdk-lib models the AWS::EventsV2 resources from 2.272.0; until then they are
-        // declared as plain CloudFormation resources.
-        const eventBus = new CfnResource(this, "OtlpEventBus", {
-          type: "AWS::EventsV2::EventBus",
-          properties: {
-            Name: EVENT_BUS_NAME,
-            StorageConfiguration: { RetentionPeriodInDays: 1 },
-          },
+        const eventBus = new CfnEventBus(this, "OtlpEventBus", {
+          name: EVENT_BUS_NAME,
+          storageConfiguration: { retentionPeriodInDays: 1 },
         });
-        const eventBusArn = eventBus.getAtt("EventBusArn").toString();
+        const eventBusArn = eventBus.attrEventBusArn;
 
         // Lets every account in the organization publish to the bus. The managed
         // permission grants nothing else, such as subscribing.
@@ -245,33 +233,22 @@ export class OtlpReceiverStack extends Stack {
         otlpForwarder.grantInvoke(subscriberRole);
         deadLetterQueue.grantSendMessages(subscriberRole);
 
-        const subscriber = new CfnResource(this, "OtlpSubscriber", {
-          type: "AWS::EventsV2::Subscriber",
-          properties: {
-            Name: FORWARDER_NAME,
-            EventBusArn: eventBusArn,
-            // EVENT hands each batch to Lambda's asynchronous queue, which absorbs
-            // throttling when the forwarder runs out of concurrency. The bus then sees
-            // only failures to queue, so the dead-letter queue holds events that never
-            // reached the forwarder, not batches the forwarder failed to export.
-            InvokeConfiguration: {
-              TargetArn: otlpForwarder.functionArn,
-              RoleArn: subscriberRole.roleArn,
-              LambdaParameters: { InvocationType: "EVENT" },
-            },
-            // Matches the batches the Kinesis transport delivers.
-            BatchConfiguration: { MaxBatchSize: 100, MaxBatchWindowInSeconds: 5 },
-            OnFailureConfiguration: { Arn: deadLetterQueue.queueArn },
+        const subscriber = new CfnSubscriber(this, "OtlpSubscriber", {
+          name: FORWARDER_NAME,
+          eventBusArn,
+          // EVENT hands each batch to Lambda's asynchronous queue, which absorbs
+          // throttling when the forwarder runs out of concurrency. The bus then sees
+          // only failures to queue, so the dead-letter queue holds events that never
+          // reached the forwarder, not batches the forwarder failed to export.
+          invokeConfiguration: {
+            targetArn: otlpForwarder.functionArn,
+            roleArn: subscriberRole.roleArn,
+            lambdaParameters: { invocationType: "EVENT" },
           },
+          // Matches the batches the Kinesis transport delivers.
+          batchConfiguration: { maxBatchSize: 100, maxBatchWindowInSeconds: 5 },
+          onFailureConfiguration: { arn: deadLetterQueue.queueArn },
         });
-        // The resource types are newer than the validator that ships with aws-cdk-lib 2.270.
-        for (const resource of [eventBus, subscriber]) {
-          Validations.of(resource).acknowledge({
-            id: "CloudFormation-Validate::F3006",
-            reason:
-              "AWS::EventsV2 is registered in CloudFormation but not yet known to this validator",
-          });
-        }
         // The role needs its policy before EventBridge validates the target.
         subscriber.node.addDependency(subscriberRole);
 

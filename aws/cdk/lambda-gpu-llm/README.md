@@ -91,10 +91,7 @@ Both tags carry a SOCI index, so Lambda starts the container before the whole im
 
 ### GPU settings
 
-The function asks for one GPU with at least 24 GB of memory per execution environment, which on `g6.2xlarge` is the whole L4. `aws-cdk-lib` doesn't model GPUs yet, so `src/stacks/variant-stack.ts` sets them as CloudFormation overrides:
-
-- `AcceleratorConfig` requests the GPU. The schemas bundled with the CDK predate it, so the stack acknowledges the `CloudFormation-Validate::F3002` warning.
-- `EphemeralStorage` is 16 GiB, more than the 10 GiB `aws-cdk-lib` allows, so the `hub` variant has room in `/tmp` for its download.
+The function requests one GPU with at least 24 GB of memory per execution environment (`acceleratorConfig` with `AcceleratorMemorySize.GIB_24`), which on `g6.2xlarge` is the whole L4, and 16 GiB of ephemeral storage (`ephemeralStorageSize`) so the `hub` variant has room in `/tmp` for its download.
 
 The capacity provider allows only `g6.2xlarge` and caps the fleet at 12 vCPUs, the lowest value Lambda accepts, which still fits only one 8-vCPU instance. The function scales between 0 and 1 execution environments, and each takes 16 GiB of memory at 4 GiB per vCPU.
 

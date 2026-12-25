@@ -14,12 +14,12 @@ export class MyStack extends Stack {
     const otelCollectorLayer = LayerVersion.fromLayerVersionArn(
       this,
       "OtelCollectorLayer",
-      `arn:aws:lambda:${this.region}:184161586896:layer:opentelemetry-collector-arm64-0_19_0:1`,
+      `arn:aws:lambda:${this.region}:184161586896:layer:opentelemetry-collector-arm64-0_25_0:1`,
     );
     const otelNodeLayer = LayerVersion.fromLayerVersionArn(
       this,
       "OtelNodeLayer",
-      `arn:aws:lambda:${this.region}:184161586896:layer:opentelemetry-nodejs-0_19_0:1`,
+      `arn:aws:lambda:${this.region}:184161586896:layer:opentelemetry-nodejs-0_26_0:1`,
     );
 
     new NodejsFunction(this, "OtelHelloLambda", {

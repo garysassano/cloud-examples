@@ -8,9 +8,9 @@ import {
 } from "aws-cdk-lib/aws-ec2";
 import type { IRepository } from "aws-cdk-lib/aws-ecr";
 import {
+  AcceleratorMemorySize,
   Architecture,
   CapacityProvider,
-  type CfnFunction,
   Code,
   Handler,
   InstanceTypeFilter,
@@ -20,7 +20,7 @@ import {
 } from "aws-cdk-lib/aws-lambda";
 import { LogGroup } from "aws-cdk-lib/aws-logs";
 import type { IBucket } from "aws-cdk-lib/aws-s3";
-import { Duration, Size, Stack, type StackProps, Validations } from "aws-cdk-lib/core";
+import { Duration, Size, Stack, type StackProps } from "aws-cdk-lib/core";
 import type { Construct } from "constructs";
 import {
   BASE_TAG,
@@ -96,6 +96,10 @@ export class VariantStack extends Stack {
       runtime: Runtime.FROM_IMAGE,
       architecture: Architecture.X86_64,
       memorySize: 16_384,
+      // Room in /tmp for the Hugging Face download, over the 10 GiB non-GPU functions get
+      ephemeralStorageSize: Size.gibibytes(16),
+      // One GPU with at least this much memory per execution environment
+      acceleratorConfig: { acceleratorMemorySize: AcceleratorMemorySize.GIB_24 },
       // Also the initialization timeout, which includes loading the model
       timeout: Duration.minutes(15),
       loggingFormat: LoggingFormat.JSON,
@@ -103,17 +107,6 @@ export class VariantStack extends Stack {
       // must exist before the function; CDK's default one is created after it, too late to log.
       logGroup: new LogGroup(this, "LogGroup", { logGroupName: `/aws/lambda/${name}` }),
       environment,
-    });
-
-    // aws-cdk-lib has neither GPU settings nor the GPU limits yet
-    const cfnFunction = llmFunction.node.defaultChild as CfnFunction;
-    // One GPU with at least this much memory per execution environment
-    cfnFunction.addPropertyOverride("AcceleratorConfig", { AcceleratorMemorySize: 24 });
-    // Room in /tmp for the Hugging Face download, over the 10 GiB other functions get
-    cfnFunction.addPropertyOverride("EphemeralStorage.Size", Size.gibibytes(16).toMebibytes());
-    Validations.of(cfnFunction).acknowledge({
-      id: "CloudFormation-Validate::F3002",
-      reason: "The bundled schemas predate AcceleratorConfig",
     });
 
     if (variant === "s3") modelBucket.grantRead(llmFunction);

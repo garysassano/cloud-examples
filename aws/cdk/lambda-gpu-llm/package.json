@@ -24,10 +24,10 @@
     "constructs": "catalog:"
   },
   "devDependencies": {
-    "@aws-sdk/client-cloudwatch-logs": "^3.1194.0",
-    "@aws-sdk/client-codebuild": "^3.1194.0",
-    "@aws-sdk/client-ec2": "^3.1194.0",
-    "@aws-sdk/client-lambda": "^3.1194.0",
+    "@aws-sdk/client-cloudwatch-logs": "catalog:",
+    "@aws-sdk/client-codebuild": "catalog:",
+    "@aws-sdk/client-ec2": "catalog:",
+    "@aws-sdk/client-lambda": "catalog:",
     "@biomejs/biome": "catalog:",
     "@types/node": "catalog:",
     "aws-cdk": "catalog:",
