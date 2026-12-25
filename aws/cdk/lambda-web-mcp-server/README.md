@@ -17,7 +17,7 @@ The server is a plain Node HTTP server that uses the MCP TypeScript SDK over sta
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages the required toolchain.
 - **_uv:_**
-  - [Install uv](https://docs.astral.sh/uv/getting-started/installation/), whose `uvx` runs MCP Proxy for AWS 1.7.0 or later for your MCP client.
+  - [Install uv](https://docs.astral.sh/uv/getting-started/installation/), whose `uvx` runs MCP Proxy for AWS 2.0.0 or later for your MCP client.
 
 ## Installation
 
@@ -48,17 +48,15 @@ The stack outputs `McpServerUrl`, the server's MCP endpoint, and `InvokePolicyAr
 
 ## Usage
 
-Add the server to Claude Code through the proxy, replacing `<McpServerUrl>` and `<region>`:
+Add the server to Claude Code through the proxy, replacing `<McpServerUrl>`:
 
 ```sh
 claude mcp add lambda-web-mcp -- uvx mcp-proxy-for-aws-cli@latest <McpServerUrl> \
-  --service lambda --region <region> \
   --header x-amz-content-sha256=UNSIGNED-PAYLOAD
 ```
 
-- `--service lambda` names the SigV4 service. The proxy can't infer it from a Web Function domain, such as `<id>.<cell>.lambda-web.<region>.on.aws`.
 - `--header x-amz-content-sha256=UNSIGNED-PAYLOAD` adds a header that Lambda requires on every signed request and takes as the payload hash. The proxy doesn't send it by default, and every request fails with `403 Forbidden` without it.
-- The proxy signs with the default credential chain. Add `--profile <name>` to the proxy arguments, or `-e AWS_PROFILE=<name>` before `--`, to use a named profile.
+- The proxy infers the `lambda` service and Region from the Web Function domain (`*.lambda-web.<region>.on.aws`) and signs with the default credential chain. Add `--profile <name>` to the proxy arguments, or `-e AWS_PROFILE=<name>` before `--`, to use a named profile.
 
 The credentials must allow `lambda:InvokeWebFunctionEndpoint` on the endpoint. Administrators of the account already have it; attach the `InvokePolicyArn` policy to any other role or user. Other MCP clients use the same command and arguments in their own configuration.
 
@@ -100,9 +98,7 @@ This removes every stack resource, including the code bucket with every version 
   - Tools:
     - `get_environment` - Reports the ID, Region, age, requests served, and requests in flight of the execution environment that served the call.
     - `count_primes` - Counts the primes up to `limit` (20,000,000 by default, 100,000,000 at most) by trial division. It sends a progress notification every 10% when the client passes a `progressToken`, and stops when the client cancels the call or disconnects.
-  - Logs go to `/aws/lambda/web/lambda-web-mcp-server.local` in each Region that serves traffic, and Lambda copies them to `/aws/lambda/web/lambda-web-mcp-server`. The stack declares both with one week's retention, and the execution role may write to them but not create them.
-- [`WebFunction`](./src/constructs/web-function.ts) construct
-  - `aws-cdk-lib` has only L1 constructs for Web Functions (`CfnWebFunction`, `CfnWebFunctionRevision`, and `CfnWebFunctionEndpoint`). The construct wraps them with an execution role, log groups, and code packaging.
-  - Web Functions take code only as a `.zip` in a versioned S3 bucket that Lambda reads as its own service principal, so the bootstrap asset bucket can't hold it. esbuild bundles the server at synth, and a `BucketDeployment` copies the asset unextracted into the construct's own versioned bucket. The revision pins the object's key and version ID, and the bucket policy lets Lambda read only for this function's revisions.
-  - A revision is immutable, so a changed bundle or setting replaces it. CloudFormation creates the new revision and points the endpoint at it before it deletes the old one.
-  - The CloudFormation Validate schemas bundled with `aws-cdk-lib` 2.275.0 predate Web Functions, so the construct acknowledges `CloudFormation-Validate::F3006` on its three Web Function resources.
+  - Logs go to `/aws/lambda/web/lambda-web-mcp-server`, declared in the stack with one week's retention; `DenyLogGroupCreation` stops the execution role from recreating it after destroy.
+- `WebFunction` L2 construct (`aws-cdk-lib/aws-lambda`)
+  - esbuild bundles the server at synth into a temporary directory, and `WebFunctionCode.fromAssetToManagedBucket` stages the archive into a CDK-managed versioned S3 bucket with the service-principal read policy and copies each revision's code object into place via a custom resource.
+  - A revision is immutable, so a changed bundle or setting replaces it. CloudFormation creates the new revision and points the endpoint at it before deleting the old one and its code object.
