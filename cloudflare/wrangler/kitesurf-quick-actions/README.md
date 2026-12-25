@@ -1,6 +1,6 @@
 # wrangler-kitesurf-quick-actions
 
-Zero-dependency Wrangler app that calls Cloudflare Browser Run's typed `env.BROWSER.quickAction()` binding on [Kitesurf](https://developers.cloudflare.com/browser-run/kitesurf/) (Cloudflare's stateless, Workers-native browser for AI agents) or Chromium to extract structured JSON, accessibility trees, Markdown, and screenshots from a page without bundling Playwright or Puppeteer.
+Zero-dependency Wrangler app that calls Cloudflare Browser Run's typed `env.BROWSER.quickAction()` binding on [Kitesurf](https://github.com/cloudflare/kitesurf) (Cloudflare's stateless, Workers-native browser for AI agents) or Chromium to extract structured JSON, accessibility trees, Markdown, and screenshots from a page without bundling Playwright or Puppeteer.
 
 ### Related Apps
 
@@ -71,7 +71,7 @@ pnpm wrangler delete
 ## Application Details
 
 - **No browser automation library.** The Worker has zero runtime dependencies (`3.45 KiB` upload / `1.33 KiB` gzipped, compared to `~6 MiB` for `@cloudflare/playwright`) because it calls `env.BROWSER.quickAction()` directly on the `BrowserRun` binding.
-- **Kitesurf by default.** Passing `browser: "kitesurf"` routes the quick action to Cloudflare's stateless Workers-native engine instead of Chromium. Leaving `browser` unset (`?browser=chromium`) uses Browser Run's standard Chromium pool.
+- **Kitesurf by default.** Passing `browser: "kitesurf"` routes the quick action to [Kitesurf on Browser Run](https://developers.cloudflare.com/browser-run/kitesurf/) instead of Chromium. Leaving `browser` unset (`?browser=chromium`) uses Browser Run's standard Chromium pool.
 - **Structured extraction (`/json`).** Calls `env.BROWSER.quickAction("json", ...)` with a prompt and JSON Schema (`MovieInfo`), which renders the page at `waitUntil: "networkidle0"` and extracts the JSON via Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast` by default).
 - **Allowlist.** Only `GET` requests to hosts in `ALLOWED_HOSTS` are accepted so the Worker cannot be used as an open proxy.
 
