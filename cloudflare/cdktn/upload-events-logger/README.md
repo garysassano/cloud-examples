@@ -42,6 +42,8 @@ pnpm run deploy
 pnpm destroy
 ```
 
+Both R2 buckets have `force_destroy` enabled, so destroy permanently deletes every object in `upload-bucket` and `log-bucket` before removing the buckets.
+
 ## How it works
 
 A `PutObject` on `upload-bucket` raises an R2 event notification onto `upload-events`. The `event-logger` Worker consumes that queue in batches of up to 100 messages (or every 5 seconds) and writes each batch to `log-bucket` as a single JSON file.

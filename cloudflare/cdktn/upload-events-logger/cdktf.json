@@ -11,5 +11,6 @@
     "terraform": ">=1.5.7",
     "opentofu": ">=1.6.0"
   },
-  "terraformProviders": ["cloudflare/cloudflare@~> 5.26.0"]
+  "terraformProviders": ["cloudflare/cloudflare@~> 5.30.0"],
+  "sendUsageTelemetry": false
 }
