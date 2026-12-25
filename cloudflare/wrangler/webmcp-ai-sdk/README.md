@@ -5,7 +5,6 @@ Wrangler app that drives a [WebMCP](https://developers.cloudflare.com/browser-ru
 ### Related Apps
 
 - [wrangler/playwright-ai-sdk](../playwright-ai-sdk) - Uses `@cloudflare/playwright` and accessibility-tree snapshots to drive sites that do not expose WebMCP tools.
-- [wrangler/kitesurf-quick-actions](../kitesurf-quick-actions) - Zero-dependency Worker using `env.BROWSER.quickAction()` on Kitesurf or Chromium for one-shot extraction, Markdown, accessibility trees, and screenshots.
 - [wrangler/playwright-anthropic-sdk](../playwright-anthropic-sdk) - Uses `@cloudflare/playwright` and Claude's browser toolset on Browser Run.
 
 ## Prerequisites
