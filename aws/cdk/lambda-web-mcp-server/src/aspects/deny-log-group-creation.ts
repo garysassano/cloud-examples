@@ -1,5 +1,5 @@
 import { type CfnRole, Role } from "aws-cdk-lib/aws-iam";
-import { Function as LambdaFunction } from "aws-cdk-lib/aws-lambda";
+import { Function as LambdaFunction, WebFunction } from "aws-cdk-lib/aws-lambda";
 import { ArnFormat, type IAspect, Stack, Token } from "aws-cdk-lib/core";
 import type { IConstruct } from "constructs";
 
@@ -20,7 +20,11 @@ const POLICY_NAME = "deny-log-group-creation";
  */
 export class DenyLogGroupCreation implements IAspect {
   visit(node: IConstruct): void {
-    if (!(node instanceof LambdaFunction) || !(node.role instanceof Role)) return;
+    if (
+      !(node instanceof LambdaFunction || WebFunction.isWebFunction(node)) ||
+      !(node.role instanceof Role)
+    )
+      return;
     const cfnRole = node.role.node.defaultChild as CfnRole;
     const policies = cfnRole.policies ?? [];
     if (Token.isUnresolved(policies) || !Array.isArray(policies)) {
