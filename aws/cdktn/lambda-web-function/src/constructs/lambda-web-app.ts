@@ -1,6 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { AssetHash, AssetType, TerraformAsset } from "cdktn";
+import {
+  AssetType,
+  type BundleOptions,
+  BundleResult,
+  BundlerKey,
+  type IAssetBundler,
+  TerraformAsset,
+} from "cdktn";
 import { Construct } from "constructs";
 import { CloudwatchLogGroup } from "../../.gen/providers/aws/cloudwatch-log-group/index.js";
 import { IamRole } from "../../.gen/providers/aws/iam-role/index.js";
@@ -56,18 +63,23 @@ export class LambdaWebApp extends Construct {
   constructor(scope: Construct, id: string, props: LambdaWebAppProps) {
     super(scope, id);
 
-    // Web Functions take only a .zip in S3, so the package is built at synth, as
-    // NodejsFunction bundles in AWS CDK. The source hash versions the SvelteKit build,
-    // so unchanged source builds a byte-identical package and nothing is redeployed.
-    run("pnpm", ["install", "--frozen-lockfile"], props.codeDir);
-    // Installed and generated files are left out, because the source determines them.
-    const sourceHash = AssetHash.of(props.codeDir, {
-      exclude: ["node_modules", "dist", ".svelte-kit"],
-    });
-    run("pnpm", ["build"], props.codeDir, { APP_VERSION: sourceHash });
+    // Web Functions take only a .zip in S3, so TerraformAsset bundles the pnpm project at
+    // synth and hashes the source (excluding installed and generated files). Unchanged source
+    // reuses the already-staged archive without rebuilding or uploading a new object version.
+    const bundler: IAssetBundler = {
+      bundlerKey: BundlerKey.of("pnpm-build").toString(),
+      bundle(options: BundleOptions): BundleResult {
+        const projectDir = options.originalSource ?? options.source;
+        run("pnpm", ["install", "--frozen-lockfile"], projectDir);
+        run("pnpm", ["build"], projectDir, { APP_VERSION: pkg.assetHash });
+        return BundleResult.directory(join(projectDir, "dist"));
+      },
+    };
     const pkg = new TerraformAsset(this, "Package", {
-      path: join(props.codeDir, "dist"),
+      path: props.codeDir,
       type: AssetType.ARCHIVE,
+      exclude: ["node_modules", "dist", ".svelte-kit"],
+      bundler,
     });
 
     this.role = new IamRole(this, "ExecutionRole", {
