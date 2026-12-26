@@ -79,7 +79,7 @@ Measured on 2026-12-26 (and 2026-12-25 for Quick Actions) on a test Cloudflare a
 | --- | --- | --- | --- |
 | `wrangler/webmcp-ai-sdk` | Chrome Lab (raw CDP + WebMCP) | 1,462 KiB (259 KiB) | `/tools`: 2.97s (3 tools); `/`: returned `Montmartre Suites` ($160/night, breakfast); back-to-back hit Free-tier 429 |
 | `wrangler/webmcp-ai-sdk` (`?browser=kitesurf`) | Kitesurf (raw CDP + WebMCP) | 1,462 KiB (259 KiB) | `/tools`: 2.41s–2.99s (3 tools, no 429s); `/`: 49.6s, 7 steps, 86 Neurons, returned `Montmartre Suites` ($160/night, breakfast) |
-| `wrangler/playwright-ai-sdk` | Chromium (`@cloudflare/playwright`) | 6,073 KiB (1,195 KiB) | `/`: 9.4s–12.7s, 7 calls, 25–26 Neurons (`clef-flash` + `gemma-4-26b-a4b-it`) on the Playwright movies demo |
+| `wrangler/playwright-ai-sdk` | Chromium (`@cloudflare/playwright`) | 6,073 KiB (1,195 KiB) | `/`: 10.3s median (3 runs), 7 calls, 25 Neurons (`clef-flash` + `gemma-4-26b-a4b-it`) on the Playwright movies demo |
 | `wrangler/kitesurf-quick-actions` | Kitesurf (`env.BROWSER.quickAction`) | 3.45 KiB (1.33 KiB) | `/tree`: 5.57s; `/json`: 10.16s (one-shot, no multi-step agent loop) |
 
 Use `wrangler/webmcp-ai-sdk` when target sites expose structured `document.modelContext` tools. Use [`wrangler/playwright-ai-sdk`](../playwright-ai-sdk) for multi-step interaction on conventional sites without WebMCP, and [`wrangler/kitesurf-quick-actions`](../kitesurf-quick-actions) for one-shot extraction or screenshots from a known URL.

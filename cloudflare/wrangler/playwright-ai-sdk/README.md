@@ -56,15 +56,15 @@ pnpm wrangler delete
 
 ## Comparison
 
-Measured on 2026-12-26 (and 2026-10-07 to 2026-12-25 for earlier models) on a test Cloudflare account (Workers Free plan, single `GET /` runs against the Playwright movies demo; usage read from Cloudflare's GraphQL Analytics API `aiInferenceAdaptiveGroups`), sorted fastest to slowest. In the hybrid runs, the Clef decision model chooses every browser action while Gemma 4 only supplies text to type and extracts the final JSON; single-model runs use the same model for everything (`—`).
+Measured on 2026-12-26 (earlier single-model runs from 2026-10-07 to 2026-12-25) on a test Cloudflare account on the Workers Free plan, calling `GET /` against the Playwright movies demo and reading usage from Workers AI GraphQL Analytics (multi-run rows show the median). Hybrid rows use a Clef decision model for browser actions and Gemma 4 only to type search text and extract the final JSON.
 
-| Action model | Text model | Reasoning | Page input | Time | Neurons | Calls | Input tokens | Output tokens |
-| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| `@cf/cloudflare/clef-2` | `@cf/google/gemma-4-26b-a4b-it` | off (text) | Interactive controls (2 runs) | 7.8s–10.2s | 104 | 7 | 5,121 | 108 |
-| `@cf/cloudflare/clef-flash` | `@cf/google/gemma-4-26b-a4b-it` | off (text) | Interactive controls (3 runs) | 9.4s–12.7s | 25–26 | 7 | 5,121–5,159 | 99–126 |
-| `@cf/google/gemma-4-26b-a4b-it` | — | default | Trimmed ARIA tree | 29.8s | 135 | 8 | 9,384 | 1,919 |
-| `@cf/google/gemma-4-26b-a4b-it` | — | default | Full ARIA tree | 49.0s | 240 | 14 | 22,378 | 1,917 |
-| `@cf/google/gemma-4-26b-a4b-it` | — | default | Interactive controls + `read_page` | 56.2s | 190 | 10 | 16,238 | 1,558 |
-| `@cf/qwen/qwen3.8-27b` | — | low | Full ARIA tree | 59.5s | 5,389 | 9 | 126,599 | 723 |
-| `@cf/nvidia/nemotron-3-120b-a12b` | — | default | Full ARIA tree | 1m46s | 13,034 | 12 | 279,931 | 3,217 |
-| `@cf/zai-org/glm-4.7-flash` | — | default | Trimmed ARIA tree | 2m50s | 141 | 12 | 17,456 | 1,233 |
+| Action model | Text model | Reasoning | Page input | Runs | Time | Neurons | Calls | Input tokens | Output tokens |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `@cf/cloudflare/clef-2` | `@cf/google/gemma-4-26b-a4b-it` | off (text) | Interactive controls | 2 | 9.0s | 104 | 7 | 5,121 | 108 |
+| `@cf/cloudflare/clef-flash` | `@cf/google/gemma-4-26b-a4b-it` | off (text) | Interactive controls | 3 | 10.3s | 25 | 7 | 5,121 | 99 |
+| `@cf/google/gemma-4-26b-a4b-it` | same | default | Trimmed ARIA tree | 1 | 29.8s | 135 | 8 | 9,384 | 1,919 |
+| `@cf/google/gemma-4-26b-a4b-it` | same | default | Full ARIA tree | 1 | 49.0s | 240 | 14 | 22,378 | 1,917 |
+| `@cf/google/gemma-4-26b-a4b-it` | same | default | Interactive controls + `read_page` | 1 | 56.2s | 190 | 10 | 16,238 | 1,558 |
+| `@cf/qwen/qwen3.8-27b` | same | low | Full ARIA tree | 1 | 59.5s | 5,389 | 9 | 126,599 | 723 |
+| `@cf/nvidia/nemotron-3-120b-a12b` | same | default | Full ARIA tree | 1 | 1m46s | 13,034 | 12 | 279,931 | 3,217 |
+| `@cf/zai-org/glm-4.7-flash` | same | default | Trimmed ARIA tree | 1 | 2m50s | 141 | 12 | 17,456 | 1,233 |
