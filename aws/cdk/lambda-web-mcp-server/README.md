@@ -150,19 +150,18 @@ The endpoint uses `ApplicationManaged` auth and delegates sign-in to Amazon Cogn
 ## Application Details
 
 - `lambda-web-mcp-server`
-  - A Node.js 26 Web Function with a 5-minute request timeout. Its `live` endpoint is a `HomeRegion` endpoint that sends all traffic to the latest revision, using `IamAuth` in IAM mode or `ApplicationManaged` in OAuth mode.
-  - The [server](./src/functions/mcp-server/index.ts) answers `POST /mcp` over stateless Streamable HTTP, streaming server-sent events so progress notifications reach the client before the result. `GET` and `DELETE` return `405`, and other paths return `404`.
-  - In OAuth mode (`CONFIG_PARAM_NAME` set), [auth.ts](./src/functions/mcp-server/auth.ts) reads `/<stack-name>/cognito-config` from SSM Parameter Store on first request, fetches Cognito's OIDC discovery document, and initializes a remote JWKS verifier with `jose`. The server additionally serves `/.well-known/oauth-protected-resource/mcp` (and `/.well-known/oauth-protected-resource` as a fallback), `/.well-known/oauth-authorization-server`, and `/cimd/demo-client.json`, and verifies every `/mcp` Bearer token (`iss`, `aud`, `exp`, `token_use === "access"`, and `<McpServerUrl>/read` scope) via `@modelcontextprotocol/server`'s `verifyBearerToken` and `bearerAuthChallengeResponse`.
+  - A Node.js 26 Web Function with a 5-minute timeout and a `live` home-Region endpoint (`IamAuth` in IAM mode, `ApplicationManaged` in OAuth mode).
+  - The [server](./src/functions/mcp-server/index.ts) serves stateless Streamable HTTP on `POST /mcp`, streaming SSE progress notifications before the result (`GET` and `DELETE` return `405`; other paths return `404`).
+  - In OAuth mode, [auth.ts](./src/functions/mcp-server/auth.ts) loads the Cognito issuer and MCP resource URL from SSM Parameter Store on cold start, fetches Cognito's OIDC discovery metadata and JWKS, serves the `.well-known` OAuth discovery documents and `/cimd/demo-client.json`, and verifies each Bearer access token's signature, issuer, audience, expiry, token type, and scope with `jose` and `@modelcontextprotocol/server`.
   - Tools:
     - `get_environment` - Reports the ID, Region, age, requests served, and requests in flight of the execution environment that served the call.
-    - `count_primes` - Counts the primes up to `limit` (20,000,000 by default, 100,000,000 at most) by trial division. It sends a progress notification every 10% when the client passes a `progressToken`, and stops when the client cancels the call or disconnects.
-    - `whoami` (OAuth mode only) - Reports the verified Cognito `username`, `sub`, `clientId`, client registration type (`dcr`, `cimd`, or `regular`), RFC 8707 `audience`, granted `scopes`, and expiry.
-  - Logs go to `/aws/lambda/web/lambda-web-mcp-server`, declared in the stack with one week's retention; `DenyLogGroupCreation` stops the execution role from recreating it after destroy.
-- `WebFunction` L2 construct (`aws-cdk-lib/aws-lambda`)
-  - esbuild bundles the server at synth into a temporary directory, and `WebFunctionCode.fromAssetToManagedBucket` stages the archive into a CDK-managed versioned S3 bucket with the service-principal read policy and copies each revision's code object into place via a custom resource.
-  - A revision is immutable, so a changed bundle or setting replaces it. CloudFormation creates the new revision and points the endpoint at it before deleting the old one and its code object.
+    - `count_primes` - Counts the primes up to `limit` (20,000,000 by default, 100,000,000 at most) by trial division, sending a progress notification every 10% and stopping on cancellation or disconnect.
+    - `whoami` (OAuth mode only) - Reports the verified Cognito user, client ID, registration type (DCR, CIMD, or regular), audience, scopes, and expiry.
+  - Logs go to `/aws/lambda/web/lambda-web-mcp-server` with one week's retention; `DenyLogGroupCreation` stops the execution role from recreating the log group after destroy.
+- `WebFunction` L2 construct
+  - esbuild bundles the server at synth into a temporary directory, and `WebFunctionCode.fromAssetToManagedBucket` stages each immutable revision into a CDK-managed versioned S3 bucket before shifting the endpoint to it.
 - Amazon Cognito user pool (OAuth mode only)
-  - On the Essentials feature plan, with self sign-up disabled and a managed login (version 2) prefix domain `mcp-oauth-<suffix>`.
-  - Enables `DcrConfiguration` through `CfnUserPoolPropsMixin` (`openDcrEnabled: true`, `openDcrGrantTypes: ["code"]`, `authenticatedGrantTypes: []`, `allowedScopes: ["<McpServerUrl>/read"]`).
-  - Declares a `UserPoolResourceServer` whose identifier is `McpServerUrl` with the `read` scope, a public `UserPoolClient` with a default `CfnManagedLoginBranding` style (required for managed login pages on regular app clients; dynamically registered clients get the default style automatically), and an `AWS::Cognito::CIMDPolicy` covering `https://<endpoint>/cimd/*` plus any patterns passed via `-c cimdUrlPatterns`.
-  - Acknowledges `CloudFormation-Validate::F3002` (`DcrConfiguration`) and `CloudFormation-Validate::F3006` (`AWS::Cognito::CIMDPolicy`) because the schemas bundled with `aws-cdk-lib` predate them, and `Annotation::@aws-cdk/aws-lambda:webFunctionPublicEndpoint` because the server enforces OAuth Bearer verification itself.
+  - Runs on the Essentials plan with self sign-up disabled and a managed login v2 domain (`mcp-oauth-<suffix>`).
+  - Enables open DCR (through `CfnUserPoolPropsMixin`) for authorization-code clients only, scoped to `<McpServerUrl>/read` on a resource server matching the MCP endpoint URL.
+  - Pairs a public app client and Cognito's default managed login branding with a CIMD policy covering `https://<endpoint>/cimd/*` plus any extra patterns from `-c cimdUrlPatterns`.
+  - Acknowledges the bundled CloudFormation Validate schema gaps for Cognito DCR and CIMD, plus the CDK warning for the intentionally public OAuth endpoint.
