@@ -1,0 +1,26 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "cloudwatch-otlp-direct",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["new_module_registry"],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": false,
+      "destinations": ["cloudwatch-logs"]
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": false,
+      "destinations": ["cloudwatch-traces"]
+    }
+  },
+  "vars": {
+    "SERVICE_ENV": "demo",
+    "TRACE_UPSTREAM_URL": "https://cloudflare.com/cdn-cgi/trace"
+  }
+}
