@@ -1,0 +1,27 @@
+{
+  "name": "wrangler-federated-credentials-aws",
+  "private": true,
+  "version": "0.0.0",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "bundle": "wrangler deploy --dry-run --outdir dist",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm bundle",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev",
+    "format": "biome format --write .",
+    "lint": "biome check .",
+    "lint:fix": "biome check --write .",
+    "start": "wrangler dev",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "wrangler": "catalog:"
+  }
+}
