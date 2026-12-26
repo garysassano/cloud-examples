@@ -13,7 +13,7 @@ CDK app that runs a remote [MCP](https://modelcontextprotocol.io/) server as an 
 - **_IAM mode (`-c auth=iam`):_**
   - [Install uv](https://docs.astral.sh/uv/getting-started/installation/), whose `uvx` runs MCP Proxy for AWS 2.0.0 or later for your MCP client.
 - **_OAuth mode (`-c auth=oauth`):_**
-  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), `curl`, and [jq](https://jqlang.org/download/) for creating a demo user and inspecting discovery documents, plus an OAuth-capable MCP client such as Claude Code.
+  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) for creating a demo user, plus an OAuth-capable MCP client such as Claude Code.
 
 ## Configuration
 
@@ -87,36 +87,27 @@ HTTP/1.1 403 Forbidden
 
 ### OAuth mode
 
-Read the stack outputs into your shell (replace `<region>` with the Region you deployed to):
+Create a user in `<UserPoolId>` with a permanent password (at least 8 characters with an uppercase letter, a lowercase letter, a number, and a symbol):
 
 ```sh
-REGION='<region>'
-output() {
-  aws cloudformation describe-stacks --region "$REGION" \
-    --stack-name cdk-lambda-web-mcp-server-dev \
-    --query "Stacks[0].Outputs[?OutputKey=='$1'].OutputValue" --output text
-}
-MCP_URL=$(output McpServerUrl)
-PRM_URL=$(output ProtectedResourceMetadataUrl)
-USER_POOL_ID=$(output UserPoolId)
-OIDC_URL=$(output OidcDiscoveryUrl)
-CIMD_CLIENT_ID=$(output DemoCimdClientId)
-```
-
-Create a user with a permanent password (at least 8 characters with an uppercase letter, a lowercase letter, a number, and a symbol):
-
-```sh
-PASSWORD='<password>'
-aws cognito-idp admin-create-user --region "$REGION" --user-pool-id "$USER_POOL_ID" \
+aws cognito-idp admin-create-user --region <Region> --user-pool-id <UserPoolId> \
   --username demo-user --message-action SUPPRESS
-aws cognito-idp admin-set-user-password --region "$REGION" --user-pool-id "$USER_POOL_ID" \
-  --username demo-user --password "$PASSWORD" --permanent
+aws cognito-idp admin-set-user-password --region <Region> --user-pool-id <UserPoolId> \
+  --username demo-user --password '<password>' --permanent
 ```
 
-Unauthenticated requests to `/mcp` receive a `401` challenge pointing to the RFC 9728 Protected Resource Metadata document:
+Add the server directly to Claude Code with no local proxy, replacing `<McpServerUrl>`:
 
 ```sh
-curl -i -X POST "$MCP_URL"
+claude mcp add --transport http lambda-web-mcp <McpServerUrl>
+```
+
+Sign in as `demo-user` on Cognito's managed login page when prompted, then call `whoami` to see the verified Cognito username, dynamically registered `dcr_...` client ID, RFC 8707 audience, and granted scope — or try `count_primes` and `get_environment` just as in IAM mode.
+
+Requests without a valid Bearer token receive a `401` challenge pointing to the Protected Resource Metadata document:
+
+```sh
+curl -i -X POST <McpServerUrl>
 ```
 
 ```text
@@ -124,29 +115,7 @@ HTTP/1.1 401 Unauthorized
 www-authenticate: Bearer error="invalid_token", error_description="Missing Authorization header", scope="https://<endpoint>/mcp/read", resource_metadata="https://<endpoint>/.well-known/oauth-protected-resource/mcp"
 ```
 
-Inspect the Protected Resource Metadata document and Cognito's OIDC discovery document, which advertises both `registration_endpoint` (DCR) and `client_id_metadata_document_supported: true` (CIMD):
-
-```sh
-curl -s "$PRM_URL" | jq
-curl -s "$OIDC_URL" | jq '{issuer, authorization_endpoint, token_endpoint, registration_endpoint, client_id_metadata_document_supported}'
-```
-
-Add the server directly to Claude Code with no local proxy:
-
-```sh
-claude mcp add --transport http lambda-web-mcp "$MCP_URL"
-```
-
-Authenticate when prompted, sign in as `demo-user` on Cognito's managed login page, and call `whoami` to see your Cognito username, dynamically registered `dcr_...` client ID, RFC 8707 audience, and granted `<McpServerUrl>/read` scope — or call `count_primes` and `get_environment` just as in IAM mode.
-
-To list dynamically registered clients created in the pool:
-
-```sh
-aws cognito-idp list-user-pool-clients --region "$REGION" \
-  --user-pool-id "$USER_POOL_ID" --client-type DCR
-```
-
-To exercise CIMD with the built-in metadata document at `$CIMD_CLIENT_ID`, send a PKCE (`S256`) authorization request to Cognito's authorization endpoint with `client_id=$CIMD_CLIENT_ID`, `redirect_uri=http://127.0.0.1:<port>/callback`, `resource=$MCP_URL`, and `scope=$MCP_URL/read`. Cognito fetches and validates the metadata JSON against the pool's CIMD policy and issues an access token whose `client_id` is that HTTPS URL.
+You can inspect dynamically registered clients with `aws cognito-idp list-user-pool-clients --region <Region> --user-pool-id <UserPoolId> --client-type DCR`, or use `<DemoCimdClientId>` as the `client_id` in a PKCE authorization request to exercise Cognito's CIMD policy.
 
 ## Cleanup
 
