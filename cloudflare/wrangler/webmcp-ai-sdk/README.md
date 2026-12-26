@@ -63,7 +63,7 @@ pnpm wrangler delete
 
 ## Application Details
 
-- **No Playwright or Puppeteer bundle.** `src/cdp.ts` speaks raw CDP over a WebSocket acquired through the native `env.BROWSER` binding — no Playwright bundle and no external API token. Total upload size is `1,462 KiB` (`259 KiB` gzipped), compared to `6,052 KiB` (`1,190 KiB` gzipped) for [`wrangler/playwright-ai-sdk`](../playwright-ai-sdk).
+- **No Playwright or Puppeteer bundle.** `src/cdp.ts` speaks raw CDP over a WebSocket acquired through the native `env.BROWSER` binding — no Playwright bundle and no external API token. Total upload size is `1,462 KiB` (`259 KiB` gzipped), compared to `6,073 KiB` (`1,195 KiB` gzipped) for [`wrangler/playwright-ai-sdk`](../playwright-ai-sdk).
 - **Two Browser Run CDP backends (`?browser=chrome-lab` | `kitesurf`).**
   - **Chrome Lab (default):** Acquires a session via `env.BROWSER.script(..., { lab: true })`, opens a page-scoped CDP WebSocket via `env.BROWSER.connectSession(sessionId, { targetId })`, and closes the session in `finally` with `env.BROWSER.closeSession(sessionId)`.
   - **Kitesurf (`?browser=kitesurf`):** Upgrades a browser-level CDP WebSocket directly through `env.BROWSER.fetch("http://fake.host/v1/devtools/browser?browser=kitesurf", { headers: { Upgrade: "websocket" } })`, attaches to a page target via `Target.attachToTarget({ targetId, flatten: true })`, and runs the entire multi-step WebMCP loop while that WebSocket stays open — closing the socket cleans up the stateless Kitesurf instance automatically and avoids Chromium's Free-tier 1-browser-per-20s launch limit.
@@ -73,13 +73,13 @@ pnpm wrangler delete
 
 ## Comparison
 
-Measured on 2026-12-26 (and 2026-12-25 for Playwright / Quick Actions) on a test Cloudflare account (Workers Free plan, `@cf/google/gemma-4-26b-a4b-it`):
+Measured on 2026-12-26 (and 2026-12-25 for Quick Actions) on a test Cloudflare account (Workers Free plan):
 
 | Example | Browser engine | Upload (gzip) | Live test result |
 | --- | --- | --- | --- |
 | `wrangler/webmcp-ai-sdk` | Chrome Lab (raw CDP + WebMCP) | 1,462 KiB (259 KiB) | `/tools`: 2.97s (3 tools); `/`: returned `Montmartre Suites` ($160/night, breakfast); back-to-back hit Free-tier 429 |
-| `wrangler/webmcp-ai-sdk` (`?browser=kitesurf`) | Kitesurf (raw CDP + WebMCP) | 1,462 KiB (259 KiB) | `/tools`: 2.41s–2.99s (3 tools, no 429s); `/`: 49.6s, 7 steps, returned `Montmartre Suites` ($160/night, breakfast) |
-| `wrangler/playwright-ai-sdk` | Chromium (`@cloudflare/playwright`) | 6,052 KiB (1,190 KiB) | `/`: 29.8s, 8 calls, 135 Neurons on the Playwright movies demo |
+| `wrangler/webmcp-ai-sdk` (`?browser=kitesurf`) | Kitesurf (raw CDP + WebMCP) | 1,462 KiB (259 KiB) | `/tools`: 2.41s–2.99s (3 tools, no 429s); `/`: 49.6s, 7 steps, 86 Neurons, returned `Montmartre Suites` ($160/night, breakfast) |
+| `wrangler/playwright-ai-sdk` | Chromium (`@cloudflare/playwright`) | 6,073 KiB (1,195 KiB) | `/`: 9.4s–12.7s, 7 calls, 25–26 Neurons (`clef-flash` + `gemma-4-26b-a4b-it`) on the Playwright movies demo |
 | `wrangler/kitesurf-quick-actions` | Kitesurf (`env.BROWSER.quickAction`) | 3.45 KiB (1.33 KiB) | `/tree`: 5.57s; `/json`: 10.16s (one-shot, no multi-step agent loop) |
 
 Use `wrangler/webmcp-ai-sdk` when target sites expose structured `document.modelContext` tools. Use [`wrangler/playwright-ai-sdk`](../playwright-ai-sdk) for multi-step interaction on conventional sites without WebMCP, and [`wrangler/kitesurf-quick-actions`](../kitesurf-quick-actions) for one-shot extraction or screenshots from a known URL.
