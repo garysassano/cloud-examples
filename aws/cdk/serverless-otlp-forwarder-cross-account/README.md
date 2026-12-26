@@ -7,7 +7,7 @@ The `span-producer` function in the source account runs every minute and produce
 ### Related Apps
 
 - [cdk/serverless-otlp-forwarder-single-account](../serverless-otlp-forwarder-single-account) - Uses a forwarder in the same account instead of another account, comparing two single-account transports.
-- [cdk/cloudwatch-logs-otlp-delivery](../cloudwatch-logs-otlp-delivery) - Streams CloudWatch Logs and Transaction Search spans (`aws/spans`) directly to an external OTLP/HTTP endpoint using native subscription filter OTLP delivery, with no forwarder Lambda.
+- [cdk/cloudwatch-logs-otlp-delivery](../cloudwatch-logs-otlp-delivery) - Streams existing CloudWatch Logs and Transaction Search spans (`aws/spans`) to an external OTLP/HTTP endpoint via native subscription filter delivery (does not decode `otlp-stdout` spans).
 
 ## Prerequisites
 
