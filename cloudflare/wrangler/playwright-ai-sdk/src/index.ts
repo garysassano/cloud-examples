@@ -30,7 +30,7 @@ const MovieInfo = z.object({
 });
 
 const TASK = `Open ${MOVIES_APP_URL}, search for "Furiosa", open the matching movie,
-and call report_movie with its details.`;
+read the movie page text with read_page, and call report_movie with its details.`;
 
 /**
  * Replaces every page snapshot but the latest with a placeholder. Each tool
@@ -100,7 +100,12 @@ export default {
 
       const report = result.toolCalls.find((call) => call.toolName === "report_movie");
       if (!report) throw new Error(`No report after ${result.steps.length} steps`);
-      return Response.json(report.input);
+      return Response.json(report.input, {
+        headers: {
+          "X-Experiment": "interactive-controls",
+          "X-Steps": String(result.steps.length),
+        },
+      });
     } catch (error) {
       // Report the failure instead of crashing the invocation, so the caller
       // sees why the agent stopped rather than Cloudflare's error 1101.
