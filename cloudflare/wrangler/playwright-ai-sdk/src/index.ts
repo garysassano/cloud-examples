@@ -1,25 +1,20 @@
-import { type Browser, launch } from "@cloudflare/playwright";
+import { type Browser, type Page, launch } from "@cloudflare/playwright";
 import { createAI } from "agents/models/ai-sdk";
-import { type ModelMessage, generateText, hasToolCall, isStepCount, tool } from "ai";
+import { experimental_decide as decide, generateText, tool } from "ai";
 import { z } from "zod";
-import { browserTools } from "./browserTools";
+import { type ControlEntry, readControls, readPageText } from "./browserTools";
 
-// Debbie O'Brien's Playwright movies demo. It replaced demo.playwright.dev/movies,
-// whose data API no longer resolves.
+// Debbie O'Brien's Playwright movies demo.
 const MOVIES_APP_URL = "https://debs-obrien.github.io/playwright-movies-app/";
 
-// The browser may open pages only on these hosts. Images and API calls the
-// pages make themselves are not restricted.
+// The browser may open pages only on these hosts.
 const ALLOWED_HOSTS = ["debs-obrien.github.io"];
 
-// Any Workers AI model with tool calling works here. Gemma 4 26B A4B is
-// available on the Workers Free plan, has a 256k token context, and costs
-// 9,091 neurons per million input tokens, so a full run uses only a small
-// fraction of the 10,000-neuron daily free allowance.
-const MODEL = "@cf/google/gemma-4-26b-a4b-it";
-
-// Each step is one model call; this bounds the whole run.
-const MAX_STEPS = 20;
+const DECISION_MODEL = "@cf/cloudflare/clef-flash";
+const TEXT_MODEL = "@cf/google/gemma-4-26b-a4b-it";
+const MAX_STEPS = 12;
+const MAX_CLEF_CHOICES = 40;
+const INPUT_ROLES = new Set(["textbox", "searchbox", "combobox", "spinbutton"]);
 
 const MovieInfo = z.object({
   title: z.string(),
@@ -29,30 +24,8 @@ const MovieInfo = z.object({
   duration: z.number().describe("Duration in minutes"),
 });
 
-const TASK = `Open ${MOVIES_APP_URL}, search for "Furiosa", open the matching movie,
-and call report_movie with its details.`;
-
-/**
- * Replaces every page snapshot but the latest with a placeholder. Each tool
- * result is a full snapshot, and the whole conversation is sent on every step,
- * so keeping old ones would grow the input with every step for no benefit:
- * only the current page matters.
- */
-function keepLatestSnapshot(messages: ModelMessage[]): ModelMessage[] {
-  const lastTool = messages.findLastIndex((message) => message.role === "tool");
-  return messages.map((message, index) =>
-    message.role !== "tool" || index === lastTool
-      ? message
-      : {
-          ...message,
-          content: message.content.map((part) =>
-            part.type === "tool-result"
-              ? { ...part, output: { type: "text", value: "(older page snapshot removed)" } }
-              : part,
-          ),
-        },
-  );
-}
+const GOAL =
+  'Search for the movie "Furiosa", open the matching movie page, and extract its details.';
 
 function isAllowed(url: string): boolean {
   const parsed = URL.parse(url);
@@ -61,54 +34,182 @@ function isAllowed(url: string): boolean {
   return (parsed?.protocol === "http:" || parsed?.protocol === "https:") && listed;
 }
 
+function selectChoices(controls: ControlEntry[]): ControlEntry[] {
+  if (controls.length <= MAX_CLEF_CHOICES) return controls;
+  const priority = controls.filter(
+    (c) => INPUT_ROLES.has(c.role) || c.role === "search" || c.role === "button",
+  );
+  const others = controls.filter(
+    (c) => !INPUT_ROLES.has(c.role) && c.role !== "search" && c.role !== "button",
+  );
+  return [...priority, ...others].slice(0, MAX_CLEF_CHOICES);
+}
+
+async function waitQuiet(page: Page) {
+  await page.waitForLoadState("networkidle", { timeout: 3_000 }).catch(() => {});
+}
+
 export default {
   async fetch(request, env): Promise<Response> {
     if (new URL(request.url).pathname !== "/") return new Response("Not found", { status: 404 });
 
+    const ai = createAI({ binding: env.AI });
+    const decisionModel = ai.decision(DECISION_MODEL);
+    // Clef handles step planning; Gemma only supplies search text and extracts
+    // the final JSON, so disable thinking tokens to keep those two calls fast.
+    const textModel = ai(TEXT_MODEL, {
+      reasoningEffort: null,
+      chatTemplateKwargs: { enable_thinking: false },
+    });
+
     let browser: Browser | undefined;
+    const trace: string[] = [];
     try {
       browser = await launch(env.BROWSER);
       const page = await browser.newPage();
 
-      // Refuse every page-level navigation off the allowed hosts: a URL the
-      // model typed, a link it clicked, or a redirect.
       await page.route("**/*", (route) => {
-        const request = route.request();
+        const req = route.request();
         const offHost =
-          request.isNavigationRequest() &&
-          !request.frame().parentFrame() &&
-          !isAllowed(request.url());
+          req.isNavigationRequest() && !req.frame().parentFrame() && !isAllowed(req.url());
         return offHost ? route.abort("blockedbyclient") : route.continue();
       });
 
-      const result = await generateText({
-        model: createAI({ binding: env.AI })(MODEL),
-        prompt: TASK,
+      await page.goto(MOVIES_APP_URL, { waitUntil: "domcontentloaded", timeout: 15_000 });
+      await waitQuiet(page);
+
+      let reachedMoviePage = false;
+
+      for (let step = 1; step <= MAX_STEPS; step++) {
+        const controls = await readControls(page);
+        const candidates = selectChoices(controls);
+        if (candidates.length === 0) {
+          throw new Error(`No interactive controls found on ${page.url()}`);
+        }
+
+        const elementCriteria = Object.fromEntries(
+          candidates.map((c) => [String(c.id), `${c.role}${c.label ? ` "${c.label}"` : ""}`]),
+        );
+
+        const state = [
+          `Goal: ${GOAL}`,
+          `Current URL: ${page.url()}`,
+          trace.length > 0
+            ? `Steps taken so far:\n${trace.map((t) => `- ${t}`).join("\n")}`
+            : "Steps taken so far: none",
+          `Interactive elements:\n${candidates.map((c) => `[${c.id}] ${c.role}${c.label ? ` "${c.label}"` : ""}`).join("\n")}`,
+        ].join("\n\n");
+
+        const { answers } = await decide({
+          model: decisionModel,
+          state,
+          questions: {
+            action: {
+              type: "choice",
+              instructions:
+                "Choose the next browser action. Pick 'done' ONLY when the Current URL is the Furiosa movie detail page (e.g. /movie?id=...). Pick 'type' to type a search query into the search bar. Pick 'click' to click a button or movie link.",
+              criteria: {
+                click: "Click a link or button (such as a Furiosa movie card)",
+                type: "Type the search query into the search bar and submit with Enter",
+                done: "Current URL is already the Furiosa movie detail page; ready to extract movie details",
+              },
+            },
+            element: {
+              type: "choice",
+              instructions:
+                "Which numbered interactive element best advances the goal right now? (Ignored when action is 'done'.)",
+              criteria: elementCriteria,
+            },
+          },
+        });
+
+        const action = answers.action.choice;
+        const chosenId = Number(answers.element.choice);
+        const chosen = candidates.find((c) => c.id === chosenId);
+
+        if (action === "done") {
+          trace.push(`step ${step}: done (${page.url()})`);
+          reachedMoviePage = true;
+          break;
+        }
+
+        if (!chosen) {
+          throw new Error(`Decision model picked unknown element "${answers.element.choice}"`);
+        }
+
+        if (action === "type") {
+          let target = page.getByRef(chosen.ref);
+          if (!INPUT_ROLES.has(chosen.role)) {
+            await target.click({ timeout: 5_000 });
+            target = page.locator("input:visible, textarea:visible").first();
+          }
+
+          const typed = await generateText({
+            model: textModel,
+            prompt: `Goal: ${GOAL}\nCall type_text with ONLY the search value from the Goal (never the input placeholder or label).`,
+            tools: {
+              type_text: tool({
+                description: "Provide the search query or value to type into the input.",
+                inputSchema: z.object({ text: z.string().min(1) }),
+              }),
+            },
+            toolChoice: "required",
+          });
+          const typeCall = typed.toolCalls.find((call) => call.toolName === "type_text");
+          const queryText = z
+            .object({ text: z.string().min(1) })
+            .parse(typeCall?.input)
+            .text.trim();
+          await target.fill(queryText, { timeout: 5_000 });
+          await target.press("Enter", { timeout: 5_000 });
+          await waitQuiet(page);
+          trace.push(`step ${step}: type "${queryText}" into [${chosen.id}] ${chosen.role}`);
+        } else {
+          await page.getByRef(chosen.ref).click({ timeout: 5_000 });
+          await waitQuiet(page);
+          trace.push(`step ${step}: click [${chosen.id}] ${chosen.role} "${chosen.label}"`);
+        }
+      }
+
+      if (!reachedMoviePage) {
+        throw new Error(`Did not reach movie page after ${MAX_STEPS} steps: ${trace.join(" | ")}`);
+      }
+
+      // Wait for the SPA movie detail view to finish rendering before reading text.
+      await page
+        .locator("main h1")
+        .first()
+        .waitFor({ timeout: 5_000 })
+        .catch(() => {});
+      const pageText = await readPageText(page);
+      const extraction = await generateText({
+        model: textModel,
+        prompt: `Extract the movie details from this page text and call report_movie.\n\n${pageText}`,
         tools: {
-          ...browserTools(page),
-          // No execute function: the run ends when the model calls it.
           report_movie: tool({
             description: "Report the movie's details.",
             inputSchema: MovieInfo,
           }),
         },
-        // Every step is a tool call, so the model acts or reports, never chats.
         toolChoice: "required",
-        stopWhen: [hasToolCall("report_movie"), isStepCount(MAX_STEPS)],
-        prepareStep: ({ messages }) => ({ messages: keepLatestSnapshot(messages) }),
       });
 
-      const report = result.toolCalls.find((call) => call.toolName === "report_movie");
-      if (!report) throw new Error(`No report after ${result.steps.length} steps`);
-      return Response.json(report.input);
+      const report = extraction.toolCalls.find((call) => call.toolName === "report_movie");
+      if (!report) throw new Error("Extraction model did not call report_movie");
+
+      return Response.json(report.input, {
+        headers: {
+          "X-Decision-Model": DECISION_MODEL,
+          "X-Steps": String(trace.length),
+        },
+      });
     } catch (error) {
-      // Report the failure instead of crashing the invocation, so the caller
-      // sees why the agent stopped rather than Cloudflare's error 1101.
       const message = error instanceof Error ? error.message : String(error);
-      return Response.json({ error: message }, { status: 502 });
+      return Response.json(
+        { error: message, trace },
+        { status: 502, headers: { "X-Decision-Model": DECISION_MODEL } },
+      );
     } finally {
-      // Always release the browser: an open session keeps consuming browser
-      // time and a concurrency slot until it times out.
       await browser?.close();
     }
   },

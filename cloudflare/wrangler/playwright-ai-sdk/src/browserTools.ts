@@ -1,78 +1,92 @@
 import type { Page } from "@cloudflare/playwright";
-import { tool } from "ai";
-import { z } from "zod";
 
-// Larger snapshots are cut, so one page can't exhaust the model's context.
-const MAX_SNAPSHOT_CHARS = 40_000;
+const MAX_CONTROLS = 80;
+const MAX_PAGE_TEXT_CHARS = 8_000;
 
-// Playwright's private AI snapshot: the accessibility tree that Playwright MCP
-// serves, with a `[ref=e12]` tag on each element and an `aria-ref=e12`
-// selector engine to find it again. It is not in Playwright's public types.
-type SnapshottingPage = Page & { _snapshotForAI(): Promise<{ full: string }> };
+const INTERACTIVE_ROLES = new Set([
+  "button",
+  "checkbox",
+  "combobox",
+  "link",
+  "menuitem",
+  "option",
+  "radio",
+  "search",
+  "searchbox",
+  "slider",
+  "spinbutton",
+  "switch",
+  "tab",
+  "textbox",
+]);
 
-const ref = z.string().describe('Element ref from the latest snapshot, such as "e12"');
+export type ControlEntry = {
+  id: number;
+  ref: string;
+  role: string;
+  label: string;
+};
+
+// YAML quotes lines whose accessible name contains a colon, such as:
+//   - 'link "Furiosa: A Mad Max Saga" [ref=e38] [cursor=pointer]':
+const CONTROL_LINE = /^(\s*)-\s+'?([a-z]+)(?:\s+"([^"]*)")?.*\[ref=(e\d+)\]/;
+const CHILD_LABEL = /(?:"([^"]+)"|:\s+([^\s[].+))$/;
 
 /**
- * Browser tools in the style of Playwright MCP, run in-process on one page.
- * Every action answers with a fresh snapshot, so the model sees the page it
- * changed without spending a turn on reading it.
+ * Extracts a compact numbered list of interactive controls from Playwright's
+ * AI accessibility snapshot (`page.ariaSnapshot({ mode: "ai" })`). For links
+ * or buttons whose accessible name is inside a child node (such as an image
+ * alt or heading), peeks at immediate children.
  */
-export function browserTools(page: Page) {
-  const snapshot = async (): Promise<string> => {
-    const { full } = await (page as SnapshottingPage)._snapshotForAI();
-    const text = `URL: ${page.url()}\n${full}`;
-    return text.length > MAX_SNAPSHOT_CHARS
-      ? `${text.slice(0, MAX_SNAPSHOT_CHARS)}\n[truncated]`
-      : text;
-  };
-  const element = (target: string) => page.locator(`aria-ref=${target}`);
+export function extractControls(snapshot: string): ControlEntry[] {
+  const lines = snapshot.split("\n");
+  const controls: ControlEntry[] = [];
 
-  return {
-    navigate: tool({
-      description: "Open a URL in the browser.",
-      inputSchema: z.object({ url: z.string() }),
-      execute: async ({ url }) => {
-        await page.goto(url);
-        return snapshot();
-      },
-    }),
-    snapshot: tool({
-      description: "Read the current page as an accessibility tree with element refs.",
-      inputSchema: z.object({}),
-      execute: snapshot,
-    }),
-    click: tool({
-      description: "Click an element.",
-      inputSchema: z.object({ ref }),
-      execute: async ({ ref }) => {
-        await element(ref).click();
-        return snapshot();
-      },
-    }),
-    type: tool({
-      description: "Replace the text in an input, optionally pressing Enter afterwards.",
-      inputSchema: z.object({ ref, text: z.string(), submit: z.boolean().optional() }),
-      execute: async ({ ref, text, submit }) => {
-        await element(ref).fill(text);
-        if (submit) await element(ref).press("Enter");
-        return snapshot();
-      },
-    }),
-    press_key: tool({
-      description: 'Press a key on the focused element, such as "Enter", "Escape" or "ArrowDown".',
-      inputSchema: z.object({ key: z.string() }),
-      execute: async ({ key }) => {
-        await page.keyboard.press(key);
-        return snapshot();
-      },
-    }),
-    select_option: tool({
-      description: "Choose an option in a select element, by value or label.",
-      inputSchema: z.object({ ref, value: z.string() }),
-      execute: async ({ ref, value }) => {
-        await element(ref).selectOption(value);
-        return snapshot();
-      },
-    }),
-  };
+  for (let i = 0; i < lines.length && controls.length < MAX_CONTROLS; i++) {
+    const line = lines[i] ?? "";
+    const match = CONTROL_LINE.exec(line);
+    if (!match) continue;
+
+    const indent = match[1]?.length ?? 0;
+    const role = match[2] ?? "";
+    let label = (match[3] ?? "").trim();
+    const ref = match[4] ?? "";
+    if (!INTERACTIVE_ROLES.has(role) || !ref) continue;
+
+    if (!label) {
+      const parts: string[] = [];
+      for (let j = i + 1; j < lines.length && parts.length < 2; j++) {
+        const next = lines[j] ?? "";
+        const nextIndent = next.length - next.trimStart().length;
+        if (nextIndent <= indent) break;
+        const child = CHILD_LABEL.exec(next.trim());
+        const text = (child?.[1] ?? child?.[2] ?? "").replace(/\[ref=e\d+\]/g, "").trim();
+        if (text) parts.push(text);
+      }
+      label = parts.join(" — ");
+    }
+
+    controls.push({
+      id: controls.length + 1,
+      ref,
+      role,
+      label: label.slice(0, 120),
+    });
+  }
+
+  return controls;
+}
+
+export async function readControls(page: Page): Promise<ControlEntry[]> {
+  const full = await page.ariaSnapshot({ mode: "ai" });
+  return extractControls(full);
+}
+
+export async function readPageText(page: Page): Promise<string> {
+  const bodyText = await page.locator("body").innerText();
+  const clean = bodyText.replace(/\n{3,}/g, "\n\n").trim();
+  const text = `URL: ${page.url()}\n${clean}`;
+  return text.length > MAX_PAGE_TEXT_CHARS
+    ? `${text.slice(0, MAX_PAGE_TEXT_CHARS)}\n[truncated]`
+    : text;
 }
