@@ -8,11 +8,16 @@ type Listener = (event: { data?: string }) => void;
 class MockCdpSocket {
   private listeners = new Map<string, Set<Listener>>();
   public closed = false;
-  public sent: Array<{ id: number; method: string; params?: Record<string, unknown> }> = [];
+  public sent: Array<{
+    id: number;
+    method: string;
+    sessionId?: string;
+    params?: Record<string, unknown>;
+  }> = [];
 
   constructor(
     private readonly onCommand: (
-      cmd: { id: number; method: string; params?: Record<string, unknown> },
+      cmd: { id: number; method: string; sessionId?: string; params?: Record<string, unknown> },
       emit: (payload: Record<string, unknown>) => void,
     ) => void,
   ) {}
@@ -29,7 +34,12 @@ class MockCdpSocket {
   }
 
   send(raw: string) {
-    const cmd = JSON.parse(raw) as { id: number; method: string; params?: Record<string, unknown> };
+    const cmd = JSON.parse(raw) as {
+      id: number;
+      method: string;
+      sessionId?: string;
+      params?: Record<string, unknown>;
+    };
     this.sent.push(cmd);
     queueMicrotask(() => {
       this.onCommand(cmd, (payload) => this.emit("message", { data: JSON.stringify(payload) }));
@@ -289,6 +299,12 @@ describe("webmcp-ai-sdk", () => {
     );
     expect(badParam.status).toBe(400);
 
+    const badBrowser = await worker.fetch(
+      new Request("https://example.workers.dev/tools?browser=firefox"),
+      env,
+    );
+    expect(badBrowser.status).toBe(400);
+
     const postRes = await worker.fetch(
       new Request("https://example.workers.dev/", { method: "POST" }),
       env,
@@ -297,5 +313,63 @@ describe("webmcp-ai-sdk", () => {
 
     const missingRes = await worker.fetch(new Request("https://example.workers.dev/other"), env);
     expect(missingRes.status).toBe(404);
+  });
+
+  it("connects to Kitesurf via native browser.fetch and attaches to a page target", async () => {
+    const socket = new MockCdpSocket((cmd, emit) => {
+      if (cmd.method === "Target.getTargets") {
+        emit({ id: cmd.id, result: { targetInfos: [{ targetId: "page-1", type: "page" }] } });
+        return;
+      }
+      if (cmd.method === "Target.attachToTarget") {
+        emit({ id: cmd.id, result: { sessionId: "cdp-sess-1" } });
+        return;
+      }
+      if (cmd.method === "Page.enable" || cmd.method === "WebMCP.enable") {
+        emit({ id: cmd.id, result: {} });
+        return;
+      }
+      if (cmd.method === "Page.navigate") {
+        emit({ id: cmd.id, result: { frameId: "frame-k" } });
+        emit({ method: "Page.loadEventFired", params: {} });
+        emit({
+          method: "WebMCP.toolsAdded",
+          params: {
+            tools: [
+              {
+                name: "search_location",
+                description: "Search hotels",
+                frameId: "frame-k",
+                inputSchema: { type: "object", properties: { query: { type: "string" } } },
+              },
+            ],
+          },
+        });
+      }
+    });
+
+    const fetchMock = vi.fn(
+      async () => ({ ok: true, status: 101, webSocket: socket }) as unknown as Response,
+    );
+    const closeSession = vi.fn();
+    const browser = { fetch: fetchMock, closeSession } as unknown as BrowserRun;
+
+    const session = await openWebMcpSession(browser, HOTEL_DEMO_URL, {
+      browser: "kitesurf",
+      settleMs: 0,
+    });
+    try {
+      expect(session.browser).toBe("kitesurf");
+      expect(session.getTools().map((t) => t.name)).toEqual(["search_location"]);
+      expect(fetchMock).toHaveBeenCalledWith(
+        "http://fake.host/v1/devtools/browser?browser=kitesurf",
+        { headers: { Upgrade: "websocket" } },
+      );
+      expect(socket.sent.find((c) => c.method === "WebMCP.enable")?.sessionId).toBe("cdp-sess-1");
+    } finally {
+      await session.close();
+    }
+    expect(socket.closed).toBe(true);
+    expect(closeSession).not.toHaveBeenCalled();
   });
 });

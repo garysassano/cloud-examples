@@ -23,7 +23,7 @@ OUT.mkdir(parents=True, exist_ok=True)
 MODEL = {
     "title": "Workers AI WebMCP browser agent on Browser Run",
     "description": (
-        "A Worker opens a Chrome Lab session on Browser Run over raw CDP WebSocket, "
+        "A Worker opens a Chrome Lab or Kitesurf session on Browser Run over raw CDP WebSocket, "
         "discovers the page's WebMCP tools, and lets Gemma 4 26B on Workers AI invoke them."
     ),
     "nodes": [
@@ -46,7 +46,7 @@ MODEL = {
             "key": "browser",
             "icon": "browser-run",
             "title": "Browser Run",
-            "sub": "Chrome Lab (WebMCP)",
+            "sub": "Chrome Lab / Kitesurf",
             "position": [2, 0],
         },
         {

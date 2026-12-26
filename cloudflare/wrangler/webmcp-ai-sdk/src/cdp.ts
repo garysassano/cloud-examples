@@ -1,5 +1,7 @@
 import type { JSONSchema7 } from "ai";
 
+export type WebMcpBrowser = "chrome-lab" | "kitesurf";
+
 export type WebMcpTool = {
   toolId?: string;
   name: string;
@@ -11,6 +13,7 @@ export type WebMcpTool = {
 
 type CdpMessage = {
   id?: number;
+  sessionId?: string;
   method?: string;
   params?: Record<string, unknown>;
   result?: Record<string, unknown>;
@@ -25,6 +28,7 @@ type ToolRespondedEvent = {
 };
 
 export type WebMcpSession = {
+  browser: WebMcpBrowser;
   sessionId: string;
   getTools(): WebMcpTool[];
   invokeTool(name: string, input: Record<string, unknown>): Promise<unknown>;
@@ -32,6 +36,8 @@ export type WebMcpSession = {
 };
 
 export type WebMcpSessionOptions = {
+  /** Browser backend to connect to. Defaults to `"chrome-lab"`. */
+  browser?: WebMcpBrowser;
   /** Idle timeout in ms for the acquired Chrome Lab session. */
   keepAliveMs?: number;
   /** Maximum time in ms to wait for initial page load + tool registration. */
@@ -47,37 +53,36 @@ const DEFAULT_LOAD_TIMEOUT_MS = 10_000;
 const DEFAULT_SETTLE_MS = 400;
 const DEFAULT_COMMAND_TIMEOUT_MS = 25_000;
 
+function normalizeTool(raw: WebMcpTool): WebMcpTool {
+  const inputSchema =
+    typeof raw.inputSchema === "string"
+      ? (JSON.parse(raw.inputSchema) as JSONSchema7)
+      : raw.inputSchema;
+  const outputSchema =
+    typeof raw.outputSchema === "string"
+      ? (JSON.parse(raw.outputSchema) as JSONSchema7)
+      : raw.outputSchema;
+  return { ...raw, inputSchema, outputSchema };
+}
+
 /**
- * Acquires a Browser Run Chrome Lab session, connects directly to its page
- * target over CDP WebSocket, enables the WebMCP domain, navigates to `url`,
- * and tracks live `document.modelContext` tool registrations and invocations.
+ * Opens a Browser Run CDP WebSocket on either Chrome Lab (page-scoped session)
+ * or Kitesurf (browser-scoped WebSocket with `Target.attachToTarget`), enables
+ * the WebMCP domain, navigates to `url`, and tracks live `document.modelContext`
+ * tool registrations and invocations.
  */
 export async function openWebMcpSession(
   browser: BrowserRun,
   url: string,
   options: WebMcpSessionOptions = {},
 ): Promise<WebMcpSession> {
+  const engine: WebMcpBrowser = options.browser ?? "chrome-lab";
   const keepAliveMs = options.keepAliveMs ?? DEFAULT_KEEP_ALIVE_MS;
   const loadTimeoutMs = options.loadTimeoutMs ?? DEFAULT_LOAD_TIMEOUT_MS;
   const settleMs = options.settleMs ?? DEFAULT_SETTLE_MS;
   const commandTimeoutMs = options.commandTimeoutMs ?? DEFAULT_COMMAND_TIMEOUT_MS;
 
-  // Acquire a Chrome Lab session with the typed `script()` method so WebMCP
-  // is enabled without bundling Playwright or Puppeteer.
-  const initResponse = await browser.script("async () => null", {
-    lab: true,
-    keepAlive: keepAliveMs,
-  });
-
-  const sessionId = initResponse.headers.get("cf-browser-session-id");
-  const targetId = initResponse.headers.get("cf-browser-target-id");
-  if (!initResponse.ok || !sessionId || !targetId) {
-    const detail = await initResponse.text().catch(() => "");
-    throw new Error(
-      `Failed to acquire Chrome Lab session (HTTP ${initResponse.status}): ${detail || "missing session headers"}`,
-    );
-  }
-
+  let sessionId = "kitesurf";
   let socket: WebSocket | undefined;
   let closed = false;
 
@@ -89,23 +94,57 @@ export async function openWebMcpSession(
     } catch {
       // Socket may already be closed.
     }
-    try {
-      await browser.closeSession(sessionId);
-    } catch {
-      // Session may already have expired or closed.
+    if (engine === "chrome-lab" && sessionId !== "kitesurf") {
+      try {
+        await browser.closeSession(sessionId);
+      } catch {
+        // Session may already have expired or closed.
+      }
     }
   };
 
   try {
-    const connection = await browser.connectSession(sessionId, { targetId });
-    const upgrade = await connection.webSocket.fetch("http://host", {
-      headers: { Upgrade: "websocket" },
-    });
-    if (!upgrade.webSocket) {
-      throw new Error("Browser Run did not return a CDP WebSocket");
+    if (engine === "kitesurf") {
+      // Kitesurf connects directly to Browser Run's browser-level CDP endpoint
+      // through the native binding — no API token and no separate session acquire.
+      const upgrade = await browser.fetch("http://fake.host/v1/devtools/browser?browser=kitesurf", {
+        headers: { Upgrade: "websocket" },
+      });
+      if (!upgrade.webSocket) {
+        const detail = await upgrade.text().catch(() => "");
+        throw new Error(
+          `Failed to open Kitesurf CDP WebSocket (HTTP ${upgrade.status}): ${detail || "no WebSocket returned"}`,
+        );
+      }
+      socket = upgrade.webSocket;
+    } else {
+      // Acquire a Chrome Lab session with the typed `script()` method so WebMCP
+      // is enabled without bundling Playwright or Puppeteer.
+      const initResponse = await browser.script("async () => null", {
+        lab: true,
+        keepAlive: keepAliveMs,
+      });
+
+      const acquiredSessionId = initResponse.headers.get("cf-browser-session-id");
+      const targetId = initResponse.headers.get("cf-browser-target-id");
+      if (!initResponse.ok || !acquiredSessionId || !targetId) {
+        const detail = await initResponse.text().catch(() => "");
+        throw new Error(
+          `Failed to acquire Chrome Lab session (HTTP ${initResponse.status}): ${detail || "missing session headers"}`,
+        );
+      }
+      sessionId = acquiredSessionId;
+
+      const connection = await browser.connectSession(sessionId, { targetId });
+      const upgrade = await connection.webSocket.fetch("http://host", {
+        headers: { Upgrade: "websocket" },
+      });
+      if (!upgrade.webSocket) {
+        throw new Error("Browser Run did not return a CDP WebSocket");
+      }
+      socket = upgrade.webSocket;
     }
 
-    socket = upgrade.webSocket;
     socket.accept();
 
     const tools = new Map<string, WebMcpTool>();
@@ -179,7 +218,7 @@ export async function openWebMcpSession(
       if (msg.method === "WebMCP.toolsAdded") {
         const added = (params.tools as WebMcpTool[] | undefined) ?? [];
         for (const tool of added) {
-          tools.set(tool.name, tool);
+          tools.set(tool.name, normalizeTool(tool));
         }
       } else if (msg.method === "WebMCP.toolsRemoved") {
         const removed =
@@ -211,9 +250,10 @@ export async function openWebMcpSession(
       }
     });
 
-    const send = (
+    const sendRaw = (
       method: string,
       params: Record<string, unknown> = {},
+      cdpSessionId?: string,
     ): Promise<Record<string, unknown>> =>
       new Promise((resolve, reject) => {
         if (!socket) {
@@ -228,13 +268,45 @@ export async function openWebMcpSession(
 
         pendingCommands.set(id, { resolve, reject, timer });
         try {
-          socket.send(JSON.stringify({ id, method, params }));
+          const payload: Record<string, unknown> = { id, method, params };
+          if (cdpSessionId) payload.sessionId = cdpSessionId;
+          socket.send(JSON.stringify(payload));
         } catch (error) {
           clearTimeout(timer);
           pendingCommands.delete(id);
           reject(error instanceof Error ? error : new Error(String(error)));
         }
       });
+
+    // Browser-level Kitesurf sockets need an attached page target session.
+    let cdpSessionId: string | undefined;
+    if (engine === "kitesurf") {
+      const { targetInfos } = (await sendRaw("Target.getTargets")) as {
+        targetInfos?: Array<{ targetId: string; type: string }>;
+      };
+      let targetId = targetInfos?.find((t) => t.type === "page")?.targetId;
+      if (!targetId) {
+        const created = (await sendRaw("Target.createTarget", { url: "about:blank" })) as {
+          targetId?: string;
+        };
+        targetId = created.targetId;
+      }
+      if (!targetId) {
+        throw new Error("Kitesurf returned no page target");
+      }
+      const attached = (await sendRaw("Target.attachToTarget", {
+        targetId,
+        flatten: true,
+      })) as { sessionId?: string };
+      if (!attached.sessionId) {
+        throw new Error("Target.attachToTarget did not return a sessionId");
+      }
+      cdpSessionId = attached.sessionId;
+      sessionId = cdpSessionId;
+    }
+
+    const send = (method: string, params: Record<string, unknown> = {}) =>
+      sendRaw(method, params, cdpSessionId);
 
     await send("Page.enable");
     await send("WebMCP.enable");
@@ -328,6 +400,7 @@ export async function openWebMcpSession(
     };
 
     return {
+      browser: engine,
       sessionId,
       getTools: () => [...tools.values()],
       invokeTool,
