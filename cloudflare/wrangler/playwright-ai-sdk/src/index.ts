@@ -81,7 +81,7 @@ export default {
       let reachedMoviePage = false;
 
       for (let step = 1; step <= MAX_STEPS; step++) {
-        const { controls } = await readControls(page);
+        const controls = await readControls(page);
         const candidates = selectChoices(controls);
         if (candidates.length === 0) {
           throw new Error(`No interactive controls found on ${page.url()}`);
@@ -201,7 +201,6 @@ export default {
         headers: {
           "X-Decision-Model": DECISION_MODEL,
           "X-Steps": String(trace.length),
-          "X-Trace": trace.join(" ; ").slice(0, 1000),
         },
       });
     } catch (error) {
