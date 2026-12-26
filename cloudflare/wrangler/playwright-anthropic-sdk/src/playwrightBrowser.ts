@@ -40,11 +40,6 @@ const DEFAULT_DEPTH = 15;
 // Pixels per scroll-wheel notch.
 const NOTCH_PX = 100;
 
-// Playwright's private AI snapshot: the accessibility tree that Playwright MCP
-// serves, with a `[ref=e12]` tag on each element and an `aria-ref=e12`
-// selector engine to find it again. It is not in Playwright's public types.
-type SnapshottingPage = Page & { _snapshotForAI(): Promise<{ full: string }> };
-
 const KEY_NAMES: Record<string, string> = {
   return: "Enter",
   enter: "Enter",
@@ -196,13 +191,13 @@ export class PlaywrightBrowser extends BetaAbstractBrowserToolset20260801 {
   }
 
   #locate(page: Page, ref: string) {
-    return page.locator(`aria-ref=${ref.replace(/^ref_/, "")}`);
+    return page.getByRef(ref.replace(/^ref_/, ""));
   }
 
   async #snapshot(page: Page): Promise<string[]> {
-    const { full } = await (page as SnapshottingPage)._snapshotForAI();
+    const snapshot = await page.ariaSnapshot({ mode: "ai" });
     // Playwright tags elements `[ref=e12]`; the toolset's convention is `[ref_e12]`.
-    return full.replaceAll(/\[ref=([^\]]+)\]/g, "[ref_$1]").split("\n");
+    return snapshot.replaceAll(/\[ref=([^\]]+)\]/g, "[ref_$1]").split("\n");
   }
 
   protected override async navigate(

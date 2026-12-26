@@ -83,7 +83,7 @@ sequenceDiagram
 
 Two checks keep Claude on the demo's host. The SDK runs a URL policy on every `navigate` call, and a Playwright route rejects any other main-frame navigation, such as a clicked link or a redirect, to a host outside `ALLOWED_HOSTS`. Images and API requests that the page makes itself are not checked.
 
-`read_page` and `find` use Playwright's AI snapshot, the accessibility tree Playwright MCP serves, which tags each element with a ref that a later click or `form_input` can target. That method is private in Playwright (`page._snapshotForAI()`), so a Playwright upgrade can change it. `find` matches the query's words against snapshot lines rather than asking a model.
+`read_page` and `find` use Playwright's public AI aria snapshot (`page.ariaSnapshot({ mode: "ai" })`), which returns the accessibility tree with a ref on each element that a later click or `form_input` targets through `page.getByRef()`. `find` matches the query's words against snapshot lines rather than asking a model.
 
 The final answer uses structured outputs, so Claude's last message is JSON that matches `MovieInfo`. The model is `claude-opus-5-5` at `medium` effort. If a safety classifier declines a request, `fallbacks: "default"` reruns it on a fallback model.
 
