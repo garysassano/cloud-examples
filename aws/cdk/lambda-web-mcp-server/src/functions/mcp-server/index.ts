@@ -1,13 +1,21 @@
 import { randomUUID } from "node:crypto";
-import { createServer } from "node:http";
+import { type IncomingMessage, createServer } from "node:http";
 import { setImmediate } from "node:timers/promises";
 import { localhostHostValidation, toNodeHandler } from "@modelcontextprotocol/node";
-import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
+import {
+  type AuthInfo,
+  McpServer,
+  bearerAuthChallengeResponse,
+  createMcpHandler,
+} from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
+import { getOAuthRuntime, writeWebResponse } from "./auth.js";
 
-// Lambda sets the address to listen on. Without it, the server runs locally and listens on
-// loopback only, behind the SDK's guard against DNS rebinding.
+// Lambda sets the address to listen on, and OAuth deployments also set CONFIG_PARAM_NAME. Without
+// AWS_LAMBDA_HTTP_ENDPOINT, the server runs locally on loopback only, behind the SDK's guard
+// against DNS rebinding.
 const lambdaEndpoint = process.env.AWS_LAMBDA_HTTP_ENDPOINT;
+const configParamName = process.env.CONFIG_PARAM_NAME;
 const [hostname, port] = (lambdaEndpoint ?? "127.0.0.1:3000").split(":");
 const validateHost = lambdaEndpoint ? () => true : localhostHostValidation();
 
@@ -39,6 +47,12 @@ function jsonResult<T extends Record<string, unknown>>(result: T) {
     content: [{ type: "text" as const, text: JSON.stringify(result) }],
     structuredContent: result,
   };
+}
+
+function classifyClientId(clientId: string): "dcr" | "cimd" | "regular" {
+  if (clientId.startsWith("dcr_")) return "dcr";
+  if (clientId.startsWith("https://")) return "cimd";
+  return "regular";
 }
 
 // The handler builds a new server for each request, which keeps concurrent requests apart.
@@ -127,27 +141,113 @@ function buildServer(): McpServer {
     },
   );
 
+  if (configParamName) {
+    server.registerTool(
+      "whoami",
+      {
+        title: "Who am I",
+        description:
+          "Report the authenticated Cognito user, OAuth client ID (showing whether it came from " +
+          "DCR or CIMD), RFC 8707 audience, and granted scopes from the verified access token.",
+        inputSchema: z.object({}),
+        annotations: { readOnlyHint: true, openWorldHint: false },
+      },
+      async (_args, ctx) => {
+        const auth = ctx.http?.authInfo;
+        return jsonResult({
+          username: auth?.extra?.username ?? null,
+          sub: auth?.extra?.sub ?? null,
+          clientId: auth?.clientId ?? null,
+          clientRegistration: auth ? classifyClientId(auth.clientId) : null,
+          audience: auth?.resource?.href ?? null,
+          scopes: auth?.scopes ?? [],
+          expiresAt: auth?.expiresAt ? new Date(auth.expiresAt * 1000).toISOString() : null,
+        });
+      },
+    );
+  }
+
   return server;
 }
 
 const handleMcp = toNodeHandler(createMcpHandler(buildServer));
 
-const server = createServer((req, res) => {
-  const { pathname } = new URL(req.url ?? "/", "http://localhost");
-  if (pathname !== "/mcp") {
-    res.writeHead(404, { "content-type": "application/json" });
-    res.end(JSON.stringify({ error: "Not found" }));
-    return;
+function toMetadataRequest(req: IncomingMessage, origin: string): Request {
+  const headers = new Headers();
+  for (const [key, value] of Object.entries(req.headers)) {
+    if (value === undefined) continue;
+    if (Array.isArray(value)) {
+      for (const item of value) headers.append(key, item);
+    } else {
+      headers.set(key, value);
+    }
   }
-  if (!validateHost(req, res)) return;
+  return new Request(new URL(req.url ?? "/", origin), {
+    method: req.method ?? "GET",
+    headers,
+  });
+}
 
-  environment.requests++;
-  environment.inFlight++;
-  res.on("close", () => environment.inFlight--);
-  handleMcp(req, res).catch((error: unknown) => {
+const server = createServer((req, res) => {
+  void (async () => {
+    const { pathname } = new URL(req.url ?? "/", "http://localhost");
+    if (!validateHost(req, res)) return;
+
+    if (configParamName) {
+      const auth = await getOAuthRuntime(configParamName);
+
+      if (pathname.startsWith("/.well-known/")) {
+        const webReq = toMetadataRequest(req, auth.resourceServerUrl.origin);
+        const metadataRes = auth.handleWellKnown(webReq);
+        if (metadataRes) {
+          await writeWebResponse(res, metadataRes);
+          return;
+        }
+      }
+
+      if (pathname === "/cimd/demo-client.json") {
+        const webReq = toMetadataRequest(req, auth.resourceServerUrl.origin);
+        await writeWebResponse(res, auth.handleDemoCimd(webReq));
+        return;
+      }
+
+      if (pathname !== "/mcp") {
+        res.writeHead(404, { "content-type": "application/json" });
+        res.end(JSON.stringify({ error: "Not found" }));
+        return;
+      }
+
+      let authInfo: AuthInfo;
+      try {
+        authInfo = await auth.verifyAuthorizationHeader(req.headers.authorization);
+      } catch (error) {
+        const challenge = bearerAuthChallengeResponse(error, {
+          requiredScopes: [auth.requiredScope],
+          resourceMetadataUrl: auth.resourceMetadataUrl,
+        });
+        await writeWebResponse(res, challenge);
+        return;
+      }
+
+      (req as IncomingMessage & { auth?: AuthInfo }).auth = authInfo;
+    } else if (pathname !== "/mcp") {
+      res.writeHead(404, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: "Not found" }));
+      return;
+    }
+
+    environment.requests++;
+    environment.inFlight++;
+    res.on("close", () => environment.inFlight--);
+    await handleMcp(req, res);
+  })().catch((error: unknown) => {
     console.error("MCP request failed", error);
-    if (!res.headersSent) res.writeHead(500);
-    res.end();
+    if (!res.headersSent) {
+      res.writeHead(500, { "content-type": "application/json" });
+      res.end(JSON.stringify({ error: "Internal server error" }));
+    } else {
+      res.end();
+    }
   });
 });
 

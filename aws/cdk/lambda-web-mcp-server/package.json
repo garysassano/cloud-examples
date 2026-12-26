@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "cdk": "cdk",
-    "check": "pnpm lint && pnpm typecheck && pnpm synth",
+    "check": "pnpm lint && pnpm typecheck && pnpm synth && pnpm synth -c auth=oauth",
     "deploy": "cdk deploy",
     "destroy": "cdk destroy",
     "dev": "tsx watch src/functions/mcp-server/index.ts",
@@ -18,10 +18,13 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@aws-cdk/cfn-property-mixins": "catalog:",
+    "@aws-sdk/client-ssm": "catalog:",
     "@modelcontextprotocol/node": "^2.1.3",
     "@modelcontextprotocol/server": "^2.6.0",
     "aws-cdk-lib": "catalog:",
     "constructs": "catalog:",
+    "jose": "^6.3.1",
     "zod": "catalog:"
   },
   "devDependencies": {
