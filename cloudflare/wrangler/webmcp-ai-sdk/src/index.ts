@@ -9,7 +9,7 @@ import {
   tool,
 } from "ai";
 import { z } from "zod";
-import { type WebMcpSession, type WebMcpTool, openWebMcpSession } from "./cdp";
+import { type WebMcpBrowser, type WebMcpSession, type WebMcpTool, openWebMcpSession } from "./cdp";
 
 // Google Chrome Labs' official WebMCP demo (L'Atelier Hotel Chain).
 export const HOTEL_DEMO_URL = "https://googlechromelabs.github.io/webmcp-tools/demos/hotel-chain/";
@@ -150,6 +150,16 @@ function parseQueryParam(url: URL, name: string, fallback: string): string | Res
   return value;
 }
 
+function parseBrowserParam(url: URL): WebMcpBrowser | Response {
+  const raw = url.searchParams.get("browser");
+  if (!raw || raw === "chrome-lab") return "chrome-lab";
+  if (raw === "kitesurf") return "kitesurf";
+  return Response.json(
+    { error: 'Invalid "browser" parameter; expected "chrome-lab" or "kitesurf"' },
+    { status: 400 },
+  );
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     if (request.method !== "GET") {
@@ -160,6 +170,9 @@ export default {
     if (url.pathname !== "/" && url.pathname !== "/tools") {
       return Response.json({ error: "Not found" }, { status: 404 });
     }
+
+    const browserEngine = parseBrowserParam(url);
+    if (browserEngine instanceof Response) return browserEngine;
 
     let location = "Paris";
     let amenity = "breakfast";
@@ -174,7 +187,7 @@ export default {
 
     let session: WebMcpSession | undefined;
     try {
-      session = await openWebMcpSession(env.BROWSER, HOTEL_DEMO_URL);
+      session = await openWebMcpSession(env.BROWSER, HOTEL_DEMO_URL, { browser: browserEngine });
 
       if (url.pathname === "/tools") {
         const discovered = session
@@ -185,7 +198,10 @@ export default {
             inputSchema,
             outputSchema,
           }));
-        return Response.json({ url: HOTEL_DEMO_URL, tools: discovered });
+        return Response.json(
+          { url: HOTEL_DEMO_URL, browser: browserEngine, tools: discovered },
+          { headers: { "X-Browser-Engine": browserEngine } },
+        );
       }
 
       const model = createAI({ binding: env.AI })(MODEL);
@@ -198,6 +214,7 @@ export default {
 
       return Response.json(report, {
         headers: {
+          "X-Browser-Engine": browserEngine,
           "X-WebMCP-Steps": String(steps),
           "X-WebMCP-Tools-Called": toolsCalled.join(","),
         },
