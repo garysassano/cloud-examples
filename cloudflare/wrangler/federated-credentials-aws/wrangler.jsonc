@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "federated-credentials-aws",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-25",
+  "compatibility_flags": ["new_module_registry"],
+  "observability": {
+    "enabled": true,
+    "traces": { "enabled": true },
+    "issues": { "enabled": true }
+  },
+  "vars": {
+    "AWS_REGION": "eu-central-1",
+    "S3_BUCKET": "my-private-s3-bucket",
+    "S3_KEY": "hello.json"
+  },
+  "federated_credentials": [
+    {
+      "binding": "AWS",
+      "provider": "aws",
+      "role_arn": "arn:aws:iam::123456789012:role/cf-worker-s3-reader",
+      "region": "eu-central-1"
+    }
+  ]
+}
