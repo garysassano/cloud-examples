@@ -1,10 +1,6 @@
 # cdk-lambda-web-mcp-server
 
-CDK app that runs a remote [MCP](https://modelcontextprotocol.io/) server as an [AWS Lambda Web Function](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html) over stateless Streamable HTTP, with two authentication modes selected by `-c auth=iam` (default) or `-c auth=oauth`.
-
-In IAM mode (`-c auth=iam`), the endpoint uses `IamAuth`, so Lambda rejects any request that isn't signed with SigV4 by a principal allowed `lambda:InvokeWebFunctionEndpoint` before the request reaches the code. Clients such as Claude Code can't sign requests themselves, so [MCP Proxy for AWS](https://github.com/aws/mcp-proxy-for-aws) runs locally as a stdio MCP server and signs each request with your AWS credentials.
-
-In OAuth mode (`-c auth=oauth`), the same server uses Amazon Cognito as its OAuth 2.1 authorization server with [dynamic client registration (DCR)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.html), [client ID metadata documents (CIMD)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-client-id-metadata.html), and [RFC 8707 resource binding](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html). OAuth-capable MCP clients such as Claude Code connect directly to the server URL with no local proxy, discover Cognito from the server's RFC 9728 Protected Resource Metadata document, register at runtime via DCR (or identify themselves with a CIMD URL), sign in through managed login with PKCE, and send audience-bound Bearer access tokens.
+CDK app that runs a remote [MCP](https://modelcontextprotocol.io/) server as an [AWS Lambda Web Function](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html) over stateless Streamable HTTP. By default (`-c auth=iam`), clients reach it with AWS credentials through [MCP Proxy for AWS](https://github.com/aws/mcp-proxy-for-aws); with `-c auth=oauth`, OAuth-capable clients connect directly using Amazon Cognito with no local proxy.
 
 ## Prerequisites
 
@@ -166,13 +162,17 @@ Pass `-c auth=oauth` if you deployed in OAuth mode. This removes every stack res
 
 ![Architecture Diagram - IAM](./src/assets/arch-iam.svg)
 
+The endpoint uses `IamAuth`, so Lambda rejects any request that isn't signed with SigV4 by a principal allowed `lambda:InvokeWebFunctionEndpoint` before the request reaches the code. Clients such as Claude Code can't sign requests themselves, so MCP Proxy for AWS runs locally as a stdio MCP server and signs each request with your AWS credentials.
+
 ### OAuth (`-c auth=oauth`)
 
 ![Architecture Diagram - OAuth](./src/assets/arch-oauth.svg)
 
+The endpoint uses `ApplicationManaged` auth and delegates sign-in to Amazon Cognito with [dynamic client registration (DCR)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-dynamic-client-registration.html), [client ID metadata documents (CIMD)](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-client-id-metadata.html), and [RFC 8707 resource binding](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools-define-resource-servers.html). An unauthenticated MCP client receives a `401` challenge pointing to the server's RFC 9728 Protected Resource Metadata document, discovers Cognito, registers via DCR (or identifies itself with a CIMD URL), signs the user in through managed login with PKCE, and sends an audience-bound Bearer access token.
+
 ### Design Notes
 
-- **IAM vs. OAuth.** `IamAuth` moves authentication to Lambda and authorization to IAM, with no user pool or token verification code, which suits users and agents that already hold AWS credentials at the cost of running a local SigV4 proxy. OAuth mode switches the endpoint to `ApplicationManaged` and adds Amazon Cognito with open DCR, CIMD, and RFC 8707 resource binding so spec-compliant MCP clients connect directly without a proxy.
+- **IAM vs. OAuth.** `IamAuth` keeps authentication in Lambda and authorization in IAM with no user pool or token verification code, which suits users and agents that already hold AWS credentials at the cost of running a local proxy. OAuth mode trades that simplicity for direct connections from any spec-compliant MCP client.
 - **Open DCR plus CIMD.** Open DCR lets clients such as Claude Code register public authorization-code clients at runtime without pre-creating app clients; `client_credentials` is left off for open DCR so unknown callers cannot mint M2M tokens. The CIMD policy lets clients that identify themselves with an HTTPS metadata URL authenticate without creating per-client registrations in the pool.
 - **Breaking the CloudFormation cycle in OAuth mode.** Cognito's resource server and DCR allowed scopes need the Web Function's endpoint URL, while the Web Function needs the user pool's issuer URL. Writing the issuer and resource URL to a fixed-name SSM parameter that the Web Function reads once at cold start keeps the stack acyclic without a custom domain.
 - **Stateless serving.** The handler builds a new MCP server for each request, so one execution environment can serve many requests at once, and any environment can serve any request. Anything that must outlive a request, such as a session, belongs in an external store.
