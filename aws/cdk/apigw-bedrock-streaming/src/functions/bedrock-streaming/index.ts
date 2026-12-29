@@ -39,7 +39,8 @@ export const handler = awslambda.streamifyResponse<APIGatewayProxyEvent>(
         new ConverseStreamCommand({
           modelId: MODEL_ID,
           messages: [{ role: "user", content: [{ text: request.data.message }] }],
-          inferenceConfig: { maxTokens: 4096 },
+          // Amazon Ergo-1.0 draws reasoning tokens from maxTokens; AWS recommends at least 8,192.
+          inferenceConfig: { maxTokens: 8192 },
         }),
       );
       if (!response.stream) throw new Error("ConverseStream returned no stream");

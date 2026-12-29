@@ -8,13 +8,13 @@ import {
 import { PolicyStatement } from "aws-cdk-lib/aws-iam";
 import { Architecture, LoggingFormat, Runtime } from "aws-cdk-lib/aws-lambda";
 import { NodejsFunction } from "aws-cdk-lib/aws-lambda-nodejs";
-import { CfnOutput, Duration, Stack, type StackProps, Token } from "aws-cdk-lib/core";
+import { CfnOutput, Duration, Stack, type StackProps } from "aws-cdk-lib/core";
 import type { Construct } from "constructs";
 
-// Nova Micro, the cheapest text model on Bedrock, which it serves only through the US and EU
-// cross-Region inference profiles.
-const FOUNDATION_MODEL_ID = "amazon.nova-micro-v1:0";
-const GEOGRAPHIES = ["us", "eu"];
+// Amazon Ergo-1.0 through the global cross-Region inference profile (in-Region calls are not
+// supported).
+const FOUNDATION_MODEL_ID = "amazon.ergo-1.0";
+const INFERENCE_PROFILE_ID = `global.${FOUNDATION_MODEL_ID}`;
 
 // API Gateway streams a response for up to 15 minutes, past the 29s integration timeout of a
 // buffered response.
@@ -23,15 +23,6 @@ const STREAM_TIMEOUT = Duration.minutes(15);
 export class MyStack extends Stack {
   constructor(scope: Construct, id: string, props: StackProps = {}) {
     super(scope, id, props);
-
-    // The profile ID starts with the geography of the Region it is called from, such as `eu.`.
-    const geography = Token.isUnresolved(this.region) ? undefined : this.region.split("-")[0];
-    if (!geography || !GEOGRAPHIES.includes(geography)) {
-      throw new Error(
-        `Deploy to a US or EU Region to use ${FOUNDATION_MODEL_ID}, not ${this.region}`,
-      );
-    }
-    const inferenceProfileId = `${geography}.${FOUNDATION_MODEL_ID}`;
 
     //==============================================================================
     // LAMBDA
@@ -46,25 +37,28 @@ export class MyStack extends Stack {
       timeout: STREAM_TIMEOUT,
       loggingFormat: LoggingFormat.JSON,
       environment: {
-        MODEL_ID: inferenceProfileId,
+        MODEL_ID: INFERENCE_PROFILE_ID,
       },
       bundling: {
         bundleAwsSDK: true,
       },
     });
 
-    // ConverseStream needs bedrock:InvokeModelWithResponseStream on the inference profile and on the
-    // model in each Region the profile routes to. The condition limits the model statement to
-    // calls through this profile, so it needs no list of destination Regions.
+    // Global cross-Region inference requires three statements: the Regional inference profile,
+    // the foundation model in the requesting Region, and the Region-less global foundation model
+    // resource (with aws:RequestedRegion = "unspecified") for cross-Region routing.
     const inferenceProfileArn = this.formatArn({
       service: "bedrock",
       resource: "inference-profile",
-      resourceName: inferenceProfileId,
+      resourceName: INFERENCE_PROFILE_ID,
     });
     bedrockStreamingFunction.addToRolePolicy(
       new PolicyStatement({
         actions: ["bedrock:InvokeModelWithResponseStream"],
         resources: [inferenceProfileArn],
+        conditions: {
+          StringEquals: { "aws:RequestedRegion": this.region },
+        },
       }),
     );
     bedrockStreamingFunction.addToRolePolicy(
@@ -73,14 +67,36 @@ export class MyStack extends Stack {
         resources: [
           this.formatArn({
             service: "bedrock",
-            region: "*",
             account: "",
             resource: "foundation-model",
             resourceName: FOUNDATION_MODEL_ID,
           }),
         ],
         conditions: {
-          StringEquals: { "bedrock:InferenceProfileArn": inferenceProfileArn },
+          StringEquals: {
+            "aws:RequestedRegion": this.region,
+            "bedrock:InferenceProfileArn": inferenceProfileArn,
+          },
+        },
+      }),
+    );
+    bedrockStreamingFunction.addToRolePolicy(
+      new PolicyStatement({
+        actions: ["bedrock:InvokeModelWithResponseStream"],
+        resources: [
+          this.formatArn({
+            service: "bedrock",
+            region: "",
+            account: "",
+            resource: "foundation-model",
+            resourceName: FOUNDATION_MODEL_ID,
+          }),
+        ],
+        conditions: {
+          StringEquals: {
+            "aws:RequestedRegion": "unspecified",
+            "bedrock:InferenceProfileArn": inferenceProfileArn,
+          },
         },
       }),
     );
