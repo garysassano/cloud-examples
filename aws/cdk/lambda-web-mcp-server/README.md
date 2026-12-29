@@ -7,7 +7,7 @@ CDK app that runs a remote [MCP](https://modelcontextprotocol.io/) server as an 
 - **_AWS:_**
   - Must have authenticated with [Default Credentials](https://docs.aws.amazon.com/cdk/v2/guide/cli.html#cli_auth) in your local environment.
   - Must have completed the [CDK bootstrapping](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html) for the target AWS environment.
-  - The target Region must offer Web Functions. They launched in `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, and `ap-northeast-1`, and this example was also deployed to `eu-central-1` in November 2026.
+  - The target Region must support [Lambda Web Functions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html).
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages the required toolchain.
 - **_IAM mode (`-c auth=iam`):_**

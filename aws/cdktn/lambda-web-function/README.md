@@ -14,7 +14,7 @@ The frontend's endpoint is public (`ApplicationManaged`). The backend's endpoint
 
 - **_AWS:_**
   - Must have authenticated with [Default Credentials](https://registry.terraform.io/providers/hashicorp/aws/latest/docs#authentication-and-configuration) in your local environment.
-  - Must deploy to a Region that offers Web Functions. The stack uses `eu-central-1`, which was not among the five launch Regions (`us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, and `ap-northeast-1`) but served this example in October 2026; change `region` in `src/stacks/my-stack.ts` to use another.
+  - Must deploy to a Region that supports [Lambda Web Functions](https://docs.aws.amazon.com/lambda/latest/dg/web-functions.html). The stack deploys to `eu-central-1`; change `region` in `src/stacks/my-stack.ts` to use another.
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages Node, pnpm, and OpenTofu.
 

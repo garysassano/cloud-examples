@@ -7,7 +7,7 @@ CDK app that receives inbound GitHub-style webhooks directly on an [Amazon Event
 - **_AWS:_**
   - Must have authenticated with [Default Credentials](https://docs.aws.amazon.com/cdk/v2/guide/cli.html#cli_auth) in your local environment.
   - Must have completed the [CDK bootstrapping](https://docs.aws.amazon.com/cdk/v2/guide/bootstrapping.html) for the target AWS environment.
-  - The target Region must support enhanced custom event buses (for example `us-east-1`, `us-east-2`, `us-west-2`, `eu-west-1`, `eu-central-1`, or `ap-northeast-1`).
+  - The target Region must support [enhanced custom event buses](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-custom-bus-webhook-sources.html).
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages the required toolchain.
 - **_Usage tools:_**
