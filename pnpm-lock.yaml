@@ -265,6 +265,46 @@ importers:
         specifier: 'catalog:'
         version: 7.1.2
 
+  aws/cdk/agentcore-web-search:
+    dependencies:
+      '@aws-sdk/client-bedrock-agentcore':
+        specifier: ^3.1194.0
+        version: 3.1197.0
+      '@aws-sdk/client-bedrock-runtime':
+        specifier: 'catalog:'
+        version: 3.1194.0
+      aws-cdk-lib:
+        specifier: 'catalog:'
+        version: 2.279.0(constructs@10.8.1)
+      constructs:
+        specifier: 'catalog:'
+        version: 10.8.1
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 'catalog:'
+        version: 2.6.11
+      '@types/aws-lambda':
+        specifier: 'catalog:'
+        version: 8.10.166
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.12
+      aws-cdk:
+        specifier: 'catalog:'
+        version: 2.1151.0
+      esbuild:
+        specifier: 'catalog:'
+        version: 0.28.2
+      tsx:
+        specifier: 'catalog:'
+        version: 4.23.16
+      typescript:
+        specifier: 'catalog:'
+        version: 7.1.2
+      zod:
+        specifier: 'catalog:'
+        version: 4.6.7
+
   aws/cdk/apigw-bedrock-streaming:
     dependencies:
       '@aws-sdk/client-bedrock-runtime':
@@ -2190,6 +2230,10 @@ packages:
 
   '@aws-sdk/client-appsync@3.1194.0':
     resolution: {integrity: sha512-/7ZWmhx9Gb/q31BlNwd0hf7KZyhS29wQOLSBVsAf6IuYEPFBq9qaAMCF7/zU7L4VNc0AEY5u5HdayM1+9dL41A==}
+    engines: {node: '>=20.0.0'}
+
+  '@aws-sdk/client-bedrock-agentcore@3.1197.0':
+    resolution: {integrity: sha512-gMo6RvG3gihB1Z8O6PdqkVKf7Tdm2vxXEW1LMKkMRY8+2GgWwICrrKNl3dCdSsU+WPsV8L6RpHekLa18hquFXQ==}
     engines: {node: '>=20.0.0'}
 
   '@aws-sdk/client-bedrock-runtime@3.1194.0':
@@ -5870,6 +5914,17 @@ snapshots:
       tslib: 2.9.1
 
   '@aws-sdk/client-appsync@3.1194.0':
+    dependencies:
+      '@aws-sdk/core': 3.982.2
+      '@aws-sdk/credential-provider-node': 3.973.2
+      '@aws-sdk/types': 3.975.2
+      '@smithy/core': 3.43.3
+      '@smithy/fetch-http-handler': 5.8.1
+      '@smithy/node-http-handler': 4.14.2
+      '@smithy/types': 4.21.0
+      tslib: 2.9.1
+
+  '@aws-sdk/client-bedrock-agentcore@3.1197.0':
     dependencies:
       '@aws-sdk/core': 3.982.2
       '@aws-sdk/credential-provider-node': 3.973.2
