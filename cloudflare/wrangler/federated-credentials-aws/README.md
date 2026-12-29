@@ -100,10 +100,10 @@ Request the default object (`S3_KEY`) or pass an explicit `?key=`:
 
 ```sh
 # Read the default private S3 object (hello.json)
-curl -sS -i https://<worker>.workers.dev/
+xh https://<worker>.workers.dev/
 
 # Read a different key in the same bucket
-curl -sS -i "https://<worker>.workers.dev/?key=dir/report.txt"
+xh https://<worker>.workers.dev/ key==dir/report.txt
 ```
 
 The Worker preserves S3's `Content-Type` and `ETag` and adds `X-S3-Bucket` and `X-S3-Key`. A missing or unauthorized object returns S3's `404` or `403`, and an OIDC/STS exchange failure returns `502` with `{ "error": ... }`.

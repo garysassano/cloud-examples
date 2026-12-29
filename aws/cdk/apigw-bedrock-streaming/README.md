@@ -26,12 +26,11 @@ pnpm run deploy
 
 ## Usage
 
-Post a message to the `BedrockStreamingApiUrl` output; `-N` turns off curl's buffering so the answer prints as it arrives:
+Post a message to the `BedrockStreamingApiUrl` output; `--stream` turns off buffering so the answer prints as it arrives:
 
 ```sh
-curl -N -X POST <BedrockStreamingApiUrl> \
-  -H 'Content-Type: application/json' \
-  -d '{"message": "Write a 300-word story about a lighthouse."}'
+xh --stream POST <BedrockStreamingApiUrl> \
+  message="Write a 300-word story about a lighthouse."
 ```
 
 The headers arrive as soon as Bedrock accepts the stream, and the answer follows in chunks as the model writes it. A body without a non-empty `message`, or with any other field, returns `400`.

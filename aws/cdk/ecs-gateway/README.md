@@ -37,7 +37,7 @@ The first deployment takes about eight minutes, most of it spent while ECS creat
 ## Usage
 
 ```sh
-curl https://<id>.ecs.<region>.on.aws/
+xh https://<id>.ecs.<region>.on.aws/
 ```
 
 Each hostname reaches its own service, NGINX or httpd, although both resolve to the same load balancer.

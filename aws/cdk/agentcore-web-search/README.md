@@ -31,26 +31,20 @@ pnpm run deploy
 Post a question to the `WebSearchApiUrl` output. Optional request fields apply caller-enforced search guardrails (`includeDomains`, `excludeDomains`, `publishedAfter`, `publishedBefore`, `maxResults`, and `country`):
 
 ```sh
-curl -sS -X POST <WebSearchApiUrl> \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "question": "How many free monthly web search queries does Amazon Bedrock AgentCore include, and what is the price after them?",
-    "includeDomains": ["aws.amazon.com"],
-    "publishedAfter": "2026-11-01T00:00:00Z",
-    "maxResults": 5
-  }' | jq
+xh POST <WebSearchApiUrl> \
+  question="How many free monthly web search queries does Amazon Bedrock AgentCore include, and what is the price after them?" \
+  includeDomains:='["aws.amazon.com"]' \
+  publishedAfter="2026-11-01T00:00:00Z" \
+  maxResults:=5
 ```
 
 You can also ask an open web question with an ISO 3166-1 alpha-2 `country` hint and no domain filter:
 
 ```sh
-curl -sS -X POST <WebSearchApiUrl> \
-  -H 'Content-Type: application/json' \
-  -d '{
-    "question": "What is Amazon Ergo-1.0 and when was it launched?",
-    "maxResults": 3,
-    "country": "US"
-  }' | jq
+xh POST <WebSearchApiUrl> \
+  question="What is Amazon Ergo-1.0 and when was it launched?" \
+  maxResults:=3 \
+  country="US"
 ```
 
 The response returns the grounded `answer` with inline markdown links, deduplicated `sources` (`title`, `url`, `publishedAt`), the `searches` executed against `InvokeWebSearch`, and aggregated Bedrock token `usage`. Measured on 2026-12-29 in `eu-west-1` with `global.amazon.ergo-1.0` across two single-search requests (cold and warm, 2 Converse rounds each), end-to-end latency was 5.0–5.6s using ~380 uncached input tokens, ~1,500–2,300 cache-write tokens, and ~410–660 output tokens.

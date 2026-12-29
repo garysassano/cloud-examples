@@ -32,22 +32,22 @@ Open the `workers.dev` URL from the deployment output. All endpoints default to 
 
 ```sh
 # List endpoints and query parameters
-curl -sS https://<worker>.workers.dev/
+xh https://<worker>.workers.dev/
 
 # Extract typed movie JSON (uses Workers AI internally)
-curl -sS https://<worker>.workers.dev/json
+xh https://<worker>.workers.dev/json
 
 # Fetch the accessibility tree (agent-ready)
-curl -sS https://<worker>.workers.dev/tree
+xh https://<worker>.workers.dev/tree
 
 # Fetch page Markdown
-curl -sS https://<worker>.workers.dev/markdown
+xh https://<worker>.workers.dev/markdown
 
 # Capture a PNG screenshot
-curl -sS https://<worker>.workers.dev/screenshot -o furiosa.png
+xh -d -o furiosa.png https://<worker>.workers.dev/screenshot
 
 # Compare against Chromium instead of Kitesurf
-curl -sS "https://<worker>.workers.dev/tree?browser=chromium"
+xh https://<worker>.workers.dev/tree browser==chromium
 ```
 
 Every action response preserves Browser Run's `X-Browser-Ms-Used` header and adds `X-Browser-Engine: kitesurf` (or `chromium`). Pass `?url=<https-url>` to target another page on the allowlisted hosts (`debs-obrien.github.io`, `example.com`).

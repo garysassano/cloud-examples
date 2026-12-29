@@ -11,7 +11,7 @@ CDK app that receives inbound GitHub-style webhooks directly on an [Amazon Event
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages the required toolchain.
 - **_Usage tools:_**
-  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), `openssl`, and `curl` to send signed test webhooks, or a GitHub repository webhook pointing at the deployed URL.
+  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and `openssl` to send signed test webhooks, or a GitHub repository webhook pointing at the deployed URL.
 
 ## Installation
 
@@ -33,9 +33,7 @@ The stack outputs `WebhookUrl`, `WebhookSecretArn`, `EventBusArn`, `AllEventsQue
 Requests without a valid signature are rejected with `403 Forbidden`:
 
 ```sh
-curl -i -X POST "<WebhookUrl>" \
-  -H "Content-Type: application/json" \
-  -d '{"zen":"hello"}'
+xh POST "<WebhookUrl>" zen="hello"
 ```
 
 Read the auto-generated HMAC signing secret from `<WebhookSecretArn>` and send a signed GitHub `issues` webhook (or paste `<WebhookUrl>` and the secret into a GitHub repository's webhook settings with content type `application/json`):
@@ -46,12 +44,12 @@ SECRET=$(aws secretsmanager get-secret-value --region <Region> \
 BODY='{"action":"opened","issue":{"number":42,"title":"Add webhook support"}}'
 SIG=$(printf '%s' "$BODY" | openssl dgst -sha256 -hmac "$SECRET" -hex | awk '{print $NF}')
 
-curl -i -X POST "<WebhookUrl>" \
-  -H "Content-Type: application/json" \
-  -H "X-GitHub-Event: issues" \
-  -H "X-GitHub-Delivery: demo-1" \
-  -H "X-Hub-Signature-256: sha256=$SIG" \
-  --data-raw "$BODY"
+xh POST "<WebhookUrl>" \
+  Content-Type:application/json \
+  X-GitHub-Event:issues \
+  X-GitHub-Delivery:demo-1 \
+  "X-Hub-Signature-256:sha256=$SIG" \
+  --raw "$BODY"
 ```
 
 EventBridge answers `200 OK`, delivers the event with its metadata envelope to `<AllEventsQueueUrl>`, and delivers the raw payload to `<IssuesOpenedQueueUrl>`:

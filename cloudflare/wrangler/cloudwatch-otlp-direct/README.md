@@ -109,8 +109,8 @@ pnpm run deploy
 Send a normal request (which makes a traced outbound `fetch` and logs JSON events) and an error request:
 
 ```sh
-curl -sS https://<worker>.workers.dev/
-curl -sS -i https://<worker>.workers.dev/error
+xh https://<worker>.workers.dev/
+xh https://<worker>.workers.dev/error
 ```
 
 Inspect delivered logs in CloudWatch Logs:

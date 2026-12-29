@@ -12,7 +12,7 @@ A user signs in and calls the agent API with their access token. The agent sends
 - **_mise:_**
   - [Install mise](https://mise.jdx.dev/installing-mise.html), which manages the required toolchain.
 - **_Usage tools:_**
-  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html), `curl`, and [jq](https://jqlang.org/download/).
+  - The [AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
 ## Installation
 
@@ -67,7 +67,7 @@ ACCESS_TOKEN=$(aws cognito-idp initiate-auth --region eu-central-1 --client-id "
 Ask the agent for the user's orders:
 
 ```sh
-curl -s -H "Authorization: Bearer $ACCESS_TOKEN" "$AGENT_API_URL/orders" | jq
+xh -A bearer -a "$ACCESS_TOKEN" "$AGENT_API_URL/orders"
 ```
 
 The agent returns the claims of the token it exchanged for, and the orders API's answer. `<agent-client-id>` is the ID of the agent's app client:
@@ -101,7 +101,7 @@ The agent returns the claims of the token it exchanged for, and the orders API's
 The same user token sent straight to the orders API is rejected, because it isn't bound to the `orders` audience:
 
 ```sh
-curl -s -i -H "Authorization: Bearer $ACCESS_TOKEN" "$ORDERS_API_URL/orders"
+xh -A bearer -a "$ACCESS_TOKEN" "$ORDERS_API_URL/orders"
 ```
 
 ```text

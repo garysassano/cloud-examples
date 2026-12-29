@@ -78,7 +78,7 @@ Then ask Claude Code to count the primes up to 50 million. The call takes severa
 Requests that aren't signed never reach the server:
 
 ```sh
-curl -i -X POST <McpServerUrl>
+xh POST <McpServerUrl>
 ```
 
 ```text
@@ -107,7 +107,7 @@ Sign in as `demo-user` on Cognito's managed login page when prompted, then call 
 Requests without a valid Bearer token receive a `401` challenge pointing to the Protected Resource Metadata document:
 
 ```sh
-curl -i -X POST <McpServerUrl>
+xh POST <McpServerUrl>
 ```
 
 ```text

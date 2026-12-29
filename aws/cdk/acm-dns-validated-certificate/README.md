@@ -36,8 +36,8 @@ This deploys `cdk-acm-dns-validated-certificate-dev-certificates-us-east-1` firs
 Open the `Url` output in a browser, or request it:
 
 ```sh
-curl -I "https://$DOMAIN_NAME"
-curl -I "http://$DOMAIN_NAME"
+xh HEAD "https://$DOMAIN_NAME"
+xh HEAD "http://$DOMAIN_NAME"
 ```
 
 The first returns `200` and the second a `301` to HTTPS. To see the certificate CloudFront presents:

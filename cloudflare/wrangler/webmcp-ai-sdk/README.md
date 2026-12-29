@@ -34,16 +34,16 @@ Open the `workers.dev` URL from the deployment output. Both endpoints open Googl
 
 ```sh
 # Inspect the WebMCP tools registered by the page (no Workers AI call)
-curl -sS https://<worker>.workers.dev/tools
+xh https://<worker>.workers.dev/tools
 
 # Inspect WebMCP tools using Kitesurf instead of Chrome Lab
-curl -sS "https://<worker>.workers.dev/tools?browser=kitesurf"
+xh https://<worker>.workers.dev/tools browser==kitesurf
 
 # Run the Gemma 4 26B WebMCP agent (defaults to location=Paris, amenity=breakfast)
-curl -sS https://<worker>.workers.dev/
+xh https://<worker>.workers.dev/
 
 # Run the full multi-step WebMCP agent on Kitesurf
-curl -sS "https://<worker>.workers.dev/?browser=kitesurf&location=Paris&amenity=breakfast"
+xh https://<worker>.workers.dev/ browser==kitesurf location==Paris amenity==breakfast
 ```
 
 The agent response includes `X-Browser-Engine`, `X-WebMCP-Steps`, and `X-WebMCP-Tools-Called` headers so you can inspect the backend, step count, and sequence of page tools invoked. If the run fails (for example, if the Workers Free Chromium rate limit is hit on Chrome Lab), the Worker returns `502` with `{ "error": ... }` and still closes the browser session.

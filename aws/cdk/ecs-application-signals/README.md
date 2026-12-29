@@ -53,10 +53,10 @@ Set `URL` to the `ServiceUrl` output from `pnpm run deploy`, then exercise norma
 
 ```sh
 URL="http://<alb-dns-name>"
-curl -sS "$URL/orders/ord-101?amount=200&tier=gold"
-curl -sS "$URL/orders/ord-102?amount=80&tier=silver"
-curl -sS "$URL/orders/slow"
-curl -sS -i "$URL/orders/error"
+xh "$URL/orders/ord-101" amount==200 tier==gold
+xh "$URL/orders/ord-102" amount==80 tier==silver
+xh "$URL/orders/slow"
+xh "$URL/orders/error"
 ```
 
 Inspect Dynamic Instrumentation probe snapshots (`event.name = "aws.dynamic_instrumentation.snapshot"`) and Service Events exception snapshots written to `/aws/service-events/orders-api`:
